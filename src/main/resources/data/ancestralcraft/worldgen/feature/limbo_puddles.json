@@ -1,0 +1,136 @@
+{
+  "type": "minecraft:disk",
+  "half_height": 1,
+  "radius": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 2,
+    "max_inclusive": 5
+  },
+  "state_provider": {
+    "type": "minecraft:rule_based",
+    "fallback": {
+      "id": "minecraft:water"
+    },
+    "rules": []
+  },
+  "target": {
+    "type": "minecraft:all_of",
+    "predicates": [
+      {
+        "type": "minecraft:matching_blocks",
+        "blocks": [
+          "minecraft:cobbled_deepslate",
+          "minecraft:polished_deepslate",
+          "minecraft:deepslate_tiles",
+          "minecraft:deepslate",
+          "minecraft:tuff"
+        ]
+      },
+      {
+        "type": "minecraft:matching_block_tag",
+        "tag": "minecraft:air",
+        "offset": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "type": "minecraft:solid",
+        "offset": [
+          0,
+          -1,
+          0
+        ]
+      },
+      {
+        "type": "minecraft:any_of",
+        "predicates": [
+          {
+            "type": "minecraft:solid",
+            "offset": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "minecraft:matching_fluids",
+            "fluids": "minecraft:water",
+            "offset": [
+              1,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "type": "minecraft:any_of",
+        "predicates": [
+          {
+            "type": "minecraft:solid",
+            "offset": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "minecraft:matching_fluids",
+            "fluids": "minecraft:water",
+            "offset": [
+              -1,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "type": "minecraft:any_of",
+        "predicates": [
+          {
+            "type": "minecraft:solid",
+            "offset": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "type": "minecraft:matching_fluids",
+            "fluids": "minecraft:water",
+            "offset": [
+              0,
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "type": "minecraft:any_of",
+        "predicates": [
+          {
+            "type": "minecraft:solid",
+            "offset": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "minecraft:matching_fluids",
+            "fluids": "minecraft:water",
+            "offset": [
+              0,
+              0,
+              -1
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

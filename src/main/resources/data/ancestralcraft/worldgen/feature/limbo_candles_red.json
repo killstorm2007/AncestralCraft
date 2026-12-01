@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:simple_block",
+  "to_place": {
+    "id": "minecraft:red_candle",
+    "properties": {
+      "candles": "3",
+      "lit": "true"
+    }
+  }
+}

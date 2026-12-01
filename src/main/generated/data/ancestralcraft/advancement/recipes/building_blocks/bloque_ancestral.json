@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_lingote_ancestral": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ancestralcraft:lingote_ancestral"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "ancestralcraft:bloque_ancestral"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_lingote_ancestral"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ancestralcraft:bloque_ancestral"
+    ]
+  }
+}

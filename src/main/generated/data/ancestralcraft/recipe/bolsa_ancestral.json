@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": "minecraft:bundle",
+    "D": "minecraft:diamond",
+    "N": "minecraft:netherite_scrap"
+  },
+  "pattern": [
+    "NDN",
+    "DBD",
+    "NDN"
+  ],
+  "result": {
+    "id": "ancestralcraft:bolsa_ancestral"
+  }
+}

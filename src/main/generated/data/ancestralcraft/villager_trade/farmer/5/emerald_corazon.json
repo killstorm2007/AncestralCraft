@@ -1,0 +1,13 @@
+{
+  "gives": {
+    "count": 3,
+    "id": "ancestralcraft:corazon_del_limbo"
+  },
+  "max_uses": 8,
+  "reputation_discount": 0.2,
+  "wants": {
+    "count": 18,
+    "id": "minecraft:emerald"
+  },
+  "xp": 2
+}

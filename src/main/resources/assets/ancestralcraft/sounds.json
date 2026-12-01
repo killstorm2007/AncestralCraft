@@ -1,0 +1,171 @@
+{
+  "entity.fantasma.reposo": {
+    "subtitle": "subtitles.ancestralcraft.fantasma.reposo",
+    "sounds": [
+      "ancestralcraft:fantasma/reposo1",
+      "ancestralcraft:fantasma/reposo2"
+    ]
+  },
+  "entity.fantasma.dano": {
+    "subtitle": "subtitles.ancestralcraft.fantasma.dano",
+    "sounds": [
+      "ancestralcraft:fantasma/dano1",
+      "ancestralcraft:fantasma/dano2"
+    ]
+  },
+  "entity.fantasma.muerte": {
+    "subtitle": "subtitles.ancestralcraft.fantasma.muerte",
+    "sounds": [
+      "ancestralcraft:fantasma/muerte1"
+    ]
+  },
+  "entity.parca.reposo": {
+    "subtitle": "subtitles.ancestralcraft.parca.reposo",
+    "sounds": [
+      "ancestralcraft:parca/reposo1",
+      "ancestralcraft:parca/reposo2"
+    ]
+  },
+  "entity.parca.dano": {
+    "subtitle": "subtitles.ancestralcraft.parca.dano",
+    "sounds": [
+      "ancestralcraft:parca/dano1",
+      "ancestralcraft:parca/dano2"
+    ]
+  },
+  "entity.parca.muerte": {
+    "subtitle": "subtitles.ancestralcraft.parca.muerte",
+    "sounds": [
+      "ancestralcraft:parca/muerte1"
+    ]
+  },
+  "entity.parca.tajo": {
+    "subtitle": "subtitles.ancestralcraft.parca.tajo",
+    "sounds": [
+      "ancestralcraft:parca/tajo1",
+      "ancestralcraft:parca/tajo2"
+    ]
+  },
+  "entity.caballero.reposo": {
+    "subtitle": "subtitles.ancestralcraft.caballero.reposo",
+    "sounds": [
+      "ancestralcraft:caballero/reposo1",
+      "ancestralcraft:caballero/reposo2"
+    ]
+  },
+  "entity.caballero.dano": {
+    "subtitle": "subtitles.ancestralcraft.caballero.dano",
+    "sounds": [
+      "ancestralcraft:caballero/dano1",
+      "ancestralcraft:caballero/dano2"
+    ]
+  },
+  "entity.caballero.muerte": {
+    "subtitle": "subtitles.ancestralcraft.caballero.muerte",
+    "sounds": [
+      "ancestralcraft:caballero/muerte1"
+    ]
+  },
+  "entity.caballero.pasos": {
+    "subtitle": "subtitles.ancestralcraft.caballero.pasos",
+    "sounds": [
+      "ancestralcraft:caballero/pasos1",
+      "ancestralcraft:caballero/pasos2"
+    ]
+  },
+  "entity.coloso.reposo": {
+    "subtitle": "subtitles.ancestralcraft.coloso.reposo",
+    "sounds": [
+      "ancestralcraft:coloso/reposo1",
+      "ancestralcraft:coloso/reposo2"
+    ]
+  },
+  "entity.coloso.dano": {
+    "subtitle": "subtitles.ancestralcraft.coloso.dano",
+    "sounds": [
+      "ancestralcraft:coloso/dano1",
+      "ancestralcraft:coloso/dano2"
+    ]
+  },
+  "entity.coloso.muerte": {
+    "subtitle": "subtitles.ancestralcraft.coloso.muerte",
+    "sounds": [
+      "ancestralcraft:coloso/muerte1"
+    ]
+  },
+  "entity.coloso.pasos": {
+    "subtitle": "subtitles.ancestralcraft.coloso.pasos",
+    "sounds": [
+      "ancestralcraft:coloso/pasos1",
+      "ancestralcraft:coloso/pasos2"
+    ]
+  },
+  "entity.gargola.reposo": {
+    "subtitle": "subtitles.ancestralcraft.gargola.reposo",
+    "sounds": [
+      "ancestralcraft:gargola/reposo1",
+      "ancestralcraft:gargola/reposo2"
+    ]
+  },
+  "entity.gargola.dano": {
+    "subtitle": "subtitles.ancestralcraft.gargola.dano",
+    "sounds": [
+      "ancestralcraft:gargola/dano1",
+      "ancestralcraft:gargola/dano2"
+    ]
+  },
+  "entity.gargola.muerte": {
+    "subtitle": "subtitles.ancestralcraft.gargola.muerte",
+    "sounds": [
+      "ancestralcraft:gargola/muerte1"
+    ]
+  },
+  "entity.gargola.despertar": {
+    "subtitle": "subtitles.ancestralcraft.gargola.despertar",
+    "sounds": [
+      "ancestralcraft:gargola/despertar1",
+      "ancestralcraft:gargola/despertar2"
+    ]
+  },
+  "entity.hidra.rugido": {
+    "subtitle": "subtitles.ancestralcraft.hidra.rugido",
+    "sounds": [
+      "ancestralcraft:hidra/rugido1",
+      "ancestralcraft:hidra/rugido2"
+    ]
+  },
+  "entity.hidra.dano": {
+    "subtitle": "subtitles.ancestralcraft.hidra.dano",
+    "sounds": [
+      "ancestralcraft:hidra/dano1",
+      "ancestralcraft:hidra/dano2"
+    ]
+  },
+  "entity.hidra.muerte": {
+    "subtitle": "subtitles.ancestralcraft.hidra.muerte",
+    "sounds": [
+      "ancestralcraft:hidra/muerte1"
+    ]
+  },
+  "entity.hidra.aleteo": {
+    "subtitle": "subtitles.ancestralcraft.hidra.aleteo",
+    "sounds": [
+      "ancestralcraft:hidra/aleteo1",
+      "ancestralcraft:hidra/aleteo2"
+    ]
+  },
+  "entity.hidra.aliento": {
+    "subtitle": "subtitles.ancestralcraft.hidra.aliento",
+    "sounds": [
+      "ancestralcraft:hidra/aliento1",
+      "ancestralcraft:hidra/aliento2"
+    ]
+  },
+  "entity.hidra.mordida": {
+    "subtitle": "subtitles.ancestralcraft.hidra.mordida",
+    "sounds": [
+      "ancestralcraft:hidra/mordida1",
+      "ancestralcraft:hidra/mordida2"
+    ]
+  }
+}

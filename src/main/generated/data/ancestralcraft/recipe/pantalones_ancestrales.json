@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "ancestralcraft:lingote_ancestral",
+  "base": "minecraft:netherite_leggings",
+  "result": {
+    "id": "ancestralcraft:pantalones_ancestrales"
+  },
+  "template": "minecraft:netherite_upgrade_smithing_template"
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "D": "minecraft:diamond",
+    "N": "minecraft:netherite_ingot",
+    "P": "ancestralcraft:piedra_ancestral"
+  },
+  "pattern": [
+    "PDP",
+    "DND",
+    "PDP"
+  ],
+  "result": {
+    "id": "ancestralcraft:lingote_ancestral"
+  }
+}

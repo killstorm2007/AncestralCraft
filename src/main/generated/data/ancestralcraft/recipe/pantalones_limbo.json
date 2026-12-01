@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "ancestralcraft:escama_hidra",
+  "base": "ancestralcraft:pantalones_ancestrales",
+  "result": {
+    "id": "ancestralcraft:pantalones_limbo"
+  },
+  "template": "ancestralcraft:plantilla_mejora_limbo"
+}

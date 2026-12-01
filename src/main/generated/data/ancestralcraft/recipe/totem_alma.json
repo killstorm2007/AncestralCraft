@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": "ancestralcraft:esencia_amarilla",
+    "B": "ancestralcraft:esencia_blanca",
+    "C": "ancestralcraft:ceniza_limbo",
+    "N": "ancestralcraft:esencia_negra",
+    "R": "ancestralcraft:esencia_roja",
+    "T": "minecraft:totem_of_undying"
+  },
+  "pattern": [
+    "RTA",
+    "TCT",
+    "NTB"
+  ],
+  "result": {
+    "id": "ancestralcraft:totem_alma"
+  }
+}

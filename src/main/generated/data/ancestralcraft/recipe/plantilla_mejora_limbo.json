@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "ancestralcraft:esencia_blanca",
+    "C": "ancestralcraft:ceniza_limbo",
+    "N": "ancestralcraft:esencia_negra",
+    "P": "minecraft:netherite_upgrade_smithing_template",
+    "R": "ancestralcraft:esencia_roja",
+    "Y": "ancestralcraft:esencia_amarilla"
+  },
+  "pattern": [
+    "CRC",
+    "BPN",
+    "CYC"
+  ],
+  "result": {
+    "id": "ancestralcraft:plantilla_mejora_limbo"
+  }
+}

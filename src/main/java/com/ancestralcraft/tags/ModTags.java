@@ -12,6 +12,7 @@ import net.minecraft.world.level.block.Block;
 public class ModTags {
     public static class Items {
         public static final TagKey<Item> ANCESTRAL_REPAIR = createTag("ancestral_repair");
+        public static final TagKey<Item> LIMBO_REPAIR = createTag("limbo_repair");
 
         private static TagKey<Item> createTag(String name) {
             return TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(AncestralCraft.MOD_ID, name));

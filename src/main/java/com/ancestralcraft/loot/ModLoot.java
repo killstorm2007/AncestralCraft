@@ -100,16 +100,29 @@ public class ModLoot {
                                 LootPool.lootPool()
                                         .add(
                                                 LootItem.lootTableItem(
-                                                        ModItems.CORAZON_ANCESTRAL
+                                                        ModItems.CORAZON_ROJO
                                                 )
                                         )
                                         .when(
                                                 LootItemRandomChanceCondition.randomChance(
-                                                        0.01f
+                                                        0.10f
                                                 )
                                         );
 
-                        tableBuilder.withPool(corazon);
+                        LootPool.Builder corazonAmarillo =
+                                LootPool.lootPool()
+                                        .add(
+                                                LootItem.lootTableItem(
+                                                        ModItems.CORAZON_AMARILLO
+                                                )
+                                        )
+                                        .when(
+                                                LootItemRandomChanceCondition.randomChance(
+                                                        0.10f
+                                                )
+                                        );
+
+                        tableBuilder.withPool(corazonAmarillo);
 
                         // Piedra Ancestral
                         LootPool.Builder piedra =
@@ -121,11 +134,41 @@ public class ModLoot {
                                         )
                                         .when(
                                                 LootItemRandomChanceCondition.randomChance(
-                                                        0.03f
+                                                        0.08f
                                                 )
                                         );
 
                         tableBuilder.withPool(piedra);
+
+                        LootPool.Builder ceniza =
+                                LootPool.lootPool()
+                                        .add(
+                                                LootItem.lootTableItem(
+                                                        ModItems.CENIZA_LIMBO
+                                                )
+                                        )
+                                        .when(
+                                                LootItemRandomChanceCondition.randomChance(
+                                                        0.10f
+                                                )
+                                        );
+
+                        tableBuilder.withPool(ceniza);
+
+                        LootPool.Builder corazonLimbo =
+                                LootPool.lootPool()
+                                        .add(
+                                                LootItem.lootTableItem(
+                                                        ModItems.CORAZON_DEL_LIMBO
+                                                )
+                                        )
+                                        .when(
+                                                LootItemRandomChanceCondition.randomChance(
+                                                        0.10f
+                                                )
+                                        );
+
+                        tableBuilder.withPool(corazonLimbo);
                     }
 
                     // ==========================================
@@ -141,7 +184,7 @@ public class ModLoot {
                                 LootPool.lootPool()
                                         .add(
                                                 LootItem.lootTableItem(
-                                                        ModItems.CORAZON_ANCESTRAL
+                                                        ModItems.CORAZON_ROJO
                                                 )
                                         )
                                         .when(
@@ -167,6 +210,37 @@ public class ModLoot {
                                         );
 
                         tableBuilder.withPool(piedra);
+
+                        LootPool.Builder corazonLimbo =
+                                LootPool.lootPool()
+                                        .add(
+                                                LootItem.lootTableItem(
+                                                        ModItems.CORAZON_DEL_LIMBO
+                                                )
+                                        )
+                                        .when(
+                                                LootItemRandomChanceCondition.randomChance(
+                                                        0.10f
+                                                )
+                                        );
+
+                        tableBuilder.withPool(corazonLimbo);
+
+                        LootPool.Builder corazonAmarillo =
+                                LootPool.lootPool()
+                                        .add(
+                                                LootItem.lootTableItem(
+                                                        ModItems.CORAZON_AMARILLO
+                                                )
+                                        )
+                                        .when(
+                                                LootItemRandomChanceCondition.randomChance(
+                                                        0.10f
+                                                )
+                                        );
+
+                        tableBuilder.withPool(corazonAmarillo);
+
                     }
 
                     // ==========================================
@@ -182,12 +256,12 @@ public class ModLoot {
                                 LootPool.lootPool()
                                         .add(
                                                 LootItem.lootTableItem(
-                                                        ModItems.CORAZON_ANCESTRAL
+                                                        ModItems.CORAZON_ROJO
                                                 )
                                         )
                                         .when(
                                                 LootItemRandomChanceCondition.randomChance(
-                                                        0.08f
+                                                        0.10f
                                                 )
                                         );
 
@@ -203,16 +277,60 @@ public class ModLoot {
                                         )
                                         .when(
                                                 LootItemRandomChanceCondition.randomChance(
-                                                        0.05f
+                                                        0.08f
                                                 )
                                         );
 
                         tableBuilder.withPool(piedra);
+
+                        LootPool.Builder ceniza =
+                                LootPool.lootPool()
+                                        .add(
+                                                LootItem.lootTableItem(
+                                                        ModItems.CENIZA_LIMBO
+                                                )
+                                        )
+                                        .when(
+                                                LootItemRandomChanceCondition.randomChance(
+                                                        0.10f
+                                                )
+                                        );
+
+                        tableBuilder.withPool(ceniza);
+
+                        LootPool.Builder corazonLimbo =
+                                LootPool.lootPool()
+                                        .add(
+                                                LootItem.lootTableItem(
+                                                        ModItems.CORAZON_DEL_LIMBO
+                                                )
+                                        )
+                                        .when(
+                                                LootItemRandomChanceCondition.randomChance(
+                                                        0.10f
+                                                )
+                                        );
+
+                        tableBuilder.withPool(corazonLimbo);
+
+                        LootPool.Builder corazonAmarillo =
+                                LootPool.lootPool()
+                                        .add(
+                                                LootItem.lootTableItem(
+                                                        ModItems.CORAZON_AMARILLO
+                                                )
+                                        )
+                                        .when(
+                                                LootItemRandomChanceCondition.randomChance(
+                                                        0.10f
+                                                )
+                                        );
+
+                        tableBuilder.withPool(corazonAmarillo);
                     }
 
                     // ==========================================
                     // END CITY
-                    // 🪨 Piedra: 6%
                     // ==========================================
 
                     if (END_CITY.equals(key)) {
@@ -221,14 +339,15 @@ public class ModLoot {
                                 LootPool.lootPool()
                                         .add(
                                                 LootItem.lootTableItem(
-                                                        ModItems.CORAZON_ANCESTRAL
+                                                        ModItems.CORAZON_ROJO
                                                 )
                                         )
                                         .when(
                                                 LootItemRandomChanceCondition.randomChance(
-                                                        0.10f
+                                                        0.15f
                                                 )
                                         );
+                        tableBuilder.withPool(corazon);
 
                         LootPool.Builder piedra =
                                 LootPool.lootPool()
@@ -239,11 +358,26 @@ public class ModLoot {
                                         )
                                         .when(
                                                 LootItemRandomChanceCondition.randomChance(
-                                                        0.10f
+                                                        0.15f
                                                 )
                                         );
 
                         tableBuilder.withPool(piedra);
+
+                        LootPool.Builder corazonAmarillo =
+                                LootPool.lootPool()
+                                        .add(
+                                                LootItem.lootTableItem(
+                                                        ModItems.CORAZON_AMARILLO
+                                                )
+                                        )
+                                        .when(
+                                                LootItemRandomChanceCondition.randomChance(
+                                                        0.15f
+                                                )
+                                        );
+
+                        tableBuilder.withPool(corazonAmarillo);
                     }
 
                     if (TRIAL_CHAMBER_CHEST.equals(key)) {
@@ -253,12 +387,12 @@ public class ModLoot {
                                 LootPool.lootPool()
                                         .add(
                                                 LootItem.lootTableItem(
-                                                        ModItems.CORAZON_ANCESTRAL
+                                                        ModItems.CORAZON_ROJO
                                                 )
                                         )
                                         .when(
                                                 LootItemRandomChanceCondition.randomChance(
-                                                        0.10f
+                                                        0.15f
                                                 )
                                         );
 
@@ -274,11 +408,41 @@ public class ModLoot {
                                         )
                                         .when(
                                                 LootItemRandomChanceCondition.randomChance(
-                                                        0.08f
+                                                        0.10f
                                                 )
                                         );
 
                         tableBuilder.withPool(piedra);
+
+                        LootPool.Builder corazonLimbo =
+                                LootPool.lootPool()
+                                        .add(
+                                                LootItem.lootTableItem(
+                                                        ModItems.CORAZON_DEL_LIMBO
+                                                )
+                                        )
+                                        .when(
+                                                LootItemRandomChanceCondition.randomChance(
+                                                        0.15f
+                                                )
+                                        );
+
+                        tableBuilder.withPool(corazonLimbo);
+
+                        LootPool.Builder corazonAmarillo =
+                                LootPool.lootPool()
+                                        .add(
+                                                LootItem.lootTableItem(
+                                                        ModItems.CORAZON_AMARILLO
+                                                )
+                                        )
+                                        .when(
+                                                LootItemRandomChanceCondition.randomChance(
+                                                        0.15f
+                                                )
+                                        );
+
+                        tableBuilder.withPool(corazonAmarillo);
                     }
                 }
         );

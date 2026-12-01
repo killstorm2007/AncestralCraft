@@ -1,0 +1,19 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "ancestralcraft:armadura_limbo"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "ancestralcraft:armadura_limbo"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "ancestralcraft:armadura_limbo"
+      }
+    ]
+  }
+}

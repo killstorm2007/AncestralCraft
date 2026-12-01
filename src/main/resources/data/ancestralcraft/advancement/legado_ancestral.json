@@ -3,13 +3,13 @@
 
   "display": {
     "icon": {
-      "id": "ancestralcraft:corazon_ancestral"
+      "id": "ancestralcraft:corazon_rojo"
     },
     "title": {
       "text": "Legado Ancestral"
     },
     "description": {
-      "text": "Crea la Bolsa Ancestral, Crea la Armadura Ancestral y consume un Corazón Ancestral"
+      "text": "Crea la Bolsa Ancestral, Crea la Armadura Ancestral y consume un Corazón Rojo"
     },
     "frame": "challenge",
     "show_toast": true,
@@ -32,7 +32,7 @@
       "conditions": {
         "item": {
           "items": [
-            "bolsa-ancestral:corazon_ancestral"
+            "ancestralcraft:corazon_rojo"
           ]
         }
       }
@@ -42,10 +42,10 @@
       "conditions" : {
         "recipes" :
            [
-            "bolsa-ancestral:casco_ancestral",
-            "bolsa-ancestral:pechera_ancestral",
-            "bolsa-ancestral:pantalones_ancestrales",
-            "bolsa-ancestral:botas_ancestrales"
+            "ancestralcraft:casco_ancestral",
+            "ancestralcraft:pechera_ancestral",
+            "ancestralcraft:pantalones_ancestrales",
+            "ancestralcraft:botas_ancestrales"
           ]
         }
       }

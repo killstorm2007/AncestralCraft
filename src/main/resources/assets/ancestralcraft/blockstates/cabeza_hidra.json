@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "ancestralcraft:block/cabeza_hidra"
+  },
+  "facing=east": {
+   "model": "ancestralcraft:block/cabeza_hidra",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "ancestralcraft:block/cabeza_hidra",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "ancestralcraft:block/cabeza_hidra",
+   "y": 270
+  }
+ }
+}

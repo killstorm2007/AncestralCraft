@@ -3,7 +3,8 @@
 	"package": "com.ancestralcraft.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
-		"ExampleMixin"
+		"LimboArmorMixin",
+		"TotemAlmaMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

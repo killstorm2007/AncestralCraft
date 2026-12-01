@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "A": "ancestralcraft:ceniza_alma",
+    "C": "ancestralcraft:ceniza_limbo",
+    "E": "ancestralcraft:esencia_roja"
+  },
+  "pattern": [
+    "ECE",
+    "CAC",
+    "ECE"
+  ],
+  "result": {
+    "id": "ancestralcraft:sello_rojo"
+  }
+}

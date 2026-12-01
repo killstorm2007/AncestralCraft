@@ -1,0 +1,87 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ceniza": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ancestralcraft:ceniza_limbo"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_esencia_alma": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ancestralcraft:esencia_alma"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_esencia_amarilla": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ancestralcraft:esencia_amarilla"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_esencia_blanca": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ancestralcraft:esencia_blanca"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_esencia_negra": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ancestralcraft:esencia_negra"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_esencia_roja ": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ancestralcraft:esencia_roja"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "ancestralcraft:ceniza_alma"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_ceniza",
+      "has_esencia_negra",
+      "has_esencia_blanca",
+      "has_esencia_amarilla",
+      "has_esencia_roja ",
+      "has_esencia_alma"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ancestralcraft:ceniza_alma"
+    ]
+  }
+}

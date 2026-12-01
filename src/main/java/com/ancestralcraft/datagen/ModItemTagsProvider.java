@@ -25,6 +25,9 @@ public class ModItemTagsProvider extends FabricTagsProvider.ItemTagsProvider {
         tag(ModTags.Items.ANCESTRAL_REPAIR)
                 .add(ModItems.getRK(ModItems.LINGOTE_ANCESTRAL));
 
+        tag(ModTags.Items.LIMBO_REPAIR)
+                .add(ModItems.getRK(ModItems.CENIZA_LIMBO));
+
         tag(ItemTags.HEAD_ARMOR)
                 .add(ModItems.getRK(ModItems.CASCO_ANCESTRAL));
 
@@ -36,6 +39,19 @@ public class ModItemTagsProvider extends FabricTagsProvider.ItemTagsProvider {
 
         tag(ItemTags.FOOT_ARMOR)
                 .add(ModItems.getRK(ModItems.BOTAS_ANCESTRALES));
+
+        tag(ItemTags.HEAD_ARMOR)
+                .add(ModItems.getRK(ModItems.CASCO_LIMBO));
+
+        tag(ItemTags.CHEST_ARMOR)
+                .add(ModItems.getRK(ModItems.PECHERA_LIMBO));
+
+        tag(ItemTags.LEG_ARMOR)
+                .add(ModItems.getRK(ModItems.PANTALONES_LIMBO));
+
+        tag(ItemTags.FOOT_ARMOR)
+                .add(ModItems.getRK(ModItems.BOTAS_LIMBO));
+
         tag(ItemTags.PICKAXES)
                 .add(ModItems.getRK(ModItems.PICO_ANCESTRAL));
     }

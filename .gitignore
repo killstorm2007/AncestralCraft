@@ -38,3 +38,8 @@ hs_err_*.log
 replay_*.log
 *.hprof
 *.jfr
+# Local secrets written by `elevenlabs onboard`
+/.env
+
+# Claves privadas (no subir)
+ELEVENLABS_API_KEY.txt

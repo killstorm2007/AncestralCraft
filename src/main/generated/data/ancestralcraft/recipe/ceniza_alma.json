@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "A": "ancestralcraft:esencia_amarilla",
+    "B": "ancestralcraft:esencia_blanca",
+    "C": "ancestralcraft:ceniza_limbo",
+    "E": "ancestralcraft:esencia_alma",
+    "N": "ancestralcraft:esencia_negra",
+    "R": "ancestralcraft:esencia_roja"
+  },
+  "pattern": [
+    "ACR",
+    "CEC",
+    "BCN"
+  ],
+  "result": {
+    "id": "ancestralcraft:ceniza_alma"
+  }
+}

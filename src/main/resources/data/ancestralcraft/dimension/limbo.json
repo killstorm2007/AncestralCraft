@@ -1,0 +1,11 @@
+{
+  "type": "ancestralcraft:limbo",
+  "generator": {
+    "type": "minecraft:noise",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "ancestralcraft:limbo_biome"
+    },
+    "settings": "ancestralcraft:limbo"
+  }
+}

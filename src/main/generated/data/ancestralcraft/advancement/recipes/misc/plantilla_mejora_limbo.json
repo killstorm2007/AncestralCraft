@@ -1,0 +1,87 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ceniza_limbo": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ancestralcraft:ceniza_limbo"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_esencia_amarilla": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ancestralcraft:esencia_amarilla"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_esencia_blanca": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ancestralcraft:esencia_blanca"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_esencia_negra": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ancestralcraft:esencia_negra"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_esencia_roja": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ancestralcraft:esencia_roja"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_netherite_upgrade_smithing_template": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:netherite_upgrade_smithing_template"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "ancestralcraft:plantilla_mejora_limbo"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_ceniza_limbo",
+      "has_esencia_roja",
+      "has_esencia_amarilla",
+      "has_esencia_blanca",
+      "has_esencia_negra",
+      "has_netherite_upgrade_smithing_template"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ancestralcraft:plantilla_mejora_limbo"
+    ]
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "type": "minecraft:overlay",
+  "features": [
+    {
+      "feature": {
+        "type": "minecraft:single_block_pillar",
+        "block": {
+          "id": "minecraft:deepslate",
+          "properties": {
+            "axis": "y"
+          }
+        },
+        "can_replace": {
+          "type": "minecraft:matching_block_tag",
+          "tag": "minecraft:air"
+        },
+        "direction": "down",
+        "chance_to_continue": 0.9
+      },
+      "placement": []
+    },
+    {
+      "feature": {
+        "type": "minecraft:single_block_pillar",
+        "block": {
+          "id": "minecraft:cobbled_deepslate"
+        },
+        "can_replace": {
+          "type": "minecraft:matching_block_tag",
+          "tag": "minecraft:air"
+        },
+        "direction": "down",
+        "chance_to_continue": 0.72
+      },
+      "placement": [
+        {
+          "type": "minecraft:offset",
+          "x": 1,
+          "y": 0,
+          "z": 0
+        }
+      ]
+    },
+    {
+      "feature": {
+        "type": "minecraft:single_block_pillar",
+        "block": {
+          "id": "minecraft:cobbled_deepslate"
+        },
+        "can_replace": {
+          "type": "minecraft:matching_block_tag",
+          "tag": "minecraft:air"
+        },
+        "direction": "down",
+        "chance_to_continue": 0.72
+      },
+      "placement": [
+        {
+          "type": "minecraft:offset",
+          "x": -1,
+          "y": 0,
+          "z": 0
+        }
+      ]
+    },
+    {
+      "feature": {
+        "type": "minecraft:single_block_pillar",
+        "block": {
+          "id": "minecraft:cobbled_deepslate"
+        },
+        "can_replace": {
+          "type": "minecraft:matching_block_tag",
+          "tag": "minecraft:air"
+        },
+        "direction": "down",
+        "chance_to_continue": 0.72
+      },
+      "placement": [
+        {
+          "type": "minecraft:offset",
+          "x": 0,
+          "y": 0,
+          "z": 1
+        }
+      ]
+    },
+    {
+      "feature": {
+        "type": "minecraft:single_block_pillar",
+        "block": {
+          "id": "minecraft:cobbled_deepslate"
+        },
+        "can_replace": {
+          "type": "minecraft:matching_block_tag",
+          "tag": "minecraft:air"
+        },
+        "direction": "down",
+        "chance_to_continue": 0.72
+      },
+      "placement": [
+        {
+          "type": "minecraft:offset",
+          "x": 0,
+          "y": 0,
+          "z": -1
+        }
+      ]
+    }
+  ]
+}

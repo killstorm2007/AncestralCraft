@@ -1,0 +1,85 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "loop": "minecraft:ambient.soul_sand_valley.loop",
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.cave",
+        "tick_delay": 6000
+      },
+      "additions": {
+        "sound": "minecraft:ambient.soul_sand_valley.additions",
+        "tick_chance": 0.0111
+      }
+    },
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "minecraft:music.overworld.deep_dark"
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "ambient": [],
+          "axolotls": [],
+          "creature": [],
+          "misc": [],
+          "monster": [],
+          "underground_water_creature": [],
+          "water_ambient": [],
+          "water_creature": []
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:white_ash"
+          },
+          "probability": 0.02
+        }
+      ],
+      "modifier": "append"
+    },
+    "minecraft:visual/fog_color": "#0c0b10"
+  },
+  "carvers": [],
+  "downfall": 0.0,
+  "effects": {
+    "water_color": "#f4f4fa"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "ancestralcraft:limbo_ore_cobbled",
+      "ancestralcraft:limbo_ore_tuff",
+      "ancestralcraft:limbo_ore_polished"
+    ],
+    [
+      "ancestralcraft:limbo_stalactites",
+      "ancestralcraft:limbo_stalagmites"
+    ],
+    [],
+    [
+      "ancestralcraft:limbo_puddles",
+      "ancestralcraft:limbo_candles_red",
+      "ancestralcraft:limbo_candles_orange",
+      "ancestralcraft:limbo_candles_single",
+      "ancestralcraft:limbo_skulls"
+    ],
+    []
+  ],
+  "has_precipitation": false,
+  "temperature": 0.5
+}

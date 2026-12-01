@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": "ancestralcraft:corazon_del_limbo",
+    "G": "minecraft:gold_block"
+  },
+  "pattern": [
+    "GGG",
+    "GCG",
+    "GGG"
+  ],
+  "result": {
+    "id": "ancestralcraft:corazon_amarillo"
+  }
+}

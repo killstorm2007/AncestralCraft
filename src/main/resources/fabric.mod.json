@@ -3,7 +3,7 @@
 	"id": "ancestralcraft",
 	"version": "${version}",
 	"name": "AncestralCraft",
-	"description": "Agrega una mejora a la armadura de Netherite, un mejor Saco y Corazones que aumentan la vida permanentemente",
+	"description": "Adéntrate en un mundo donde los secretos ancestrales, las reliquias olvidadas y las criaturas sobrenaturales aguardan entre las sombras.",
 	"authors": [
 		"killstorm2007"
 	],
@@ -17,6 +17,9 @@
 	"entrypoints": {
 		"main": [
 			"com.ancestralcraft.AncestralCraft"
+		],
+		"client": [
+			"com.ancestralcraft.AncestralCraftClient"
 		],
 		"fabric-datagen": [
 			"com.ancestralcraft.AncestralCraftDataGenerator"

@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_corazon_limbo": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ancestralcraft:corazon_del_limbo"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_gold_block": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:gold_block"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "ancestralcraft:corazon_amarillo"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_gold_block",
+      "has_corazon_limbo"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ancestralcraft:corazon_amarillo"
+    ]
+  }
+}

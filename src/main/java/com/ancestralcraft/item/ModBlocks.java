@@ -24,17 +24,25 @@ public class ModBlocks {
                     .requiresCorrectToolForDrops()
                     .sound(SoundType.NETHERITE_BLOCK)
                     .explosionResistance(1200.0f)
-                    .pushReaction(PushReaction.IMMOVEABLE)));
+                    .pushReaction(PushReaction.IMMOVEABLE)), Descripciones.BLOQUE_ANCESTRAL);
 
-    private static Block registerBlock(String name, Function<BlockBehaviour.Properties, Block > function) {
+    public static final Block CABEZA_HIDRA = registerBlock("cabeza_hidra",
+            properties -> new com.ancestralcraft.item.custom.CabezaHidraBlock(properties.strength(1.0f)
+                    .sound(SoundType.BONE_BLOCK)
+                    .noOcclusion()
+                    .pushReaction(PushReaction.POPPED)), Descripciones.CABEZA_HIDRA);
+
+    private static Block registerBlock(String name, Function<BlockBehaviour.Properties, Block > function,
+                                       net.minecraft.world.item.component.ItemLore descripcion) {
         Block toRegister = function.apply(BlockBehaviour.Properties.of().setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(AncestralCraft.MOD_ID, name))));
-        registerBlockItem(name, toRegister);
+        registerBlockItem(name, toRegister, descripcion);
         return Registry.register(BuiltInRegistries.BLOCK, Identifier.fromNamespaceAndPath(AncestralCraft.MOD_ID, name), toRegister);
     }
 
-    private static void registerBlockItem(String name, Block block) {
+    private static void registerBlockItem(String name, Block block, net.minecraft.world.item.component.ItemLore descripcion) {
         Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(AncestralCraft.MOD_ID, name),
                 new BlockItem(block, new Item.Properties().useBlockDescriptionPrefix()
+                        .component(net.minecraft.core.component.DataComponents.LORE, descripcion)
                         .setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(AncestralCraft.MOD_ID, name)))));
     }
 

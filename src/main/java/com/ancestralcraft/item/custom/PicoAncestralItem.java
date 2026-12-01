@@ -4,6 +4,7 @@ import com.ancestralcraft.item.ModItems;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -40,10 +41,14 @@ public class PicoAncestralItem extends net.minecraft.world.item.Item {
                         return;
                     }
 
+                    if (player.isShiftKeyDown()){
+                        return;
+                    }
+
                     ROMPIENDO_3X3.set(true);
 
                     try {
-                        romper3x3(level, player, pos, pico);
+                        romper3x3(level, player, pos, pico, state.getDestroySpeed(level, pos));
                     } finally {
                         ROMPIENDO_3X3.set(false);
                     }
@@ -55,7 +60,8 @@ public class PicoAncestralItem extends net.minecraft.world.item.Item {
             Level level,
             Player player,
             BlockPos centro,
-            ItemStack pico) {
+            ItemStack pico,
+            float durezaCentro) {
 
         Direction.Axis eje = obtenerEjeDeMirada(player);
 
@@ -114,11 +120,17 @@ public class PicoAncestralItem extends net.minecraft.world.item.Item {
                     );
                 }
 
+                // Si el pico se rompió a mitad del 3x3, parar
+                if (!player.getMainHandItem().is(ModItems.PICO_ANCESTRAL)) {
+                    return;
+                }
+
                 romperBloque(
                         level,
                         player,
                         objetivo,
-                        pico
+                        pico,
+                        durezaCentro
                 );
             }
         }
@@ -128,7 +140,8 @@ public class PicoAncestralItem extends net.minecraft.world.item.Item {
             Level level,
             Player player,
             BlockPos pos,
-            ItemStack pico) {
+            ItemStack pico,
+            float durezaCentro) {
 
         BlockState state = level.getBlockState(pos);
 
@@ -146,6 +159,15 @@ public class PicoAncestralItem extends net.minecraft.world.item.Item {
         }
 
         /*
+         * No arrastrar bloques mucho más duros que el minado: picando piedra
+         * no debe caer al instante la obsidiana o los escombros ancestrales vecinos.
+         */
+        float dureza = state.getDestroySpeed(level, pos);
+        if (dureza < 0 || dureza > durezaCentro * 2 + 1) {
+            return;
+        }
+
+        /*
          * No romper bloques con entidad.
          *
          * Esto evita destruir accidentalmente:
@@ -159,20 +181,13 @@ public class PicoAncestralItem extends net.minecraft.world.item.Item {
             return;
         }
 
-        // Romper y generar los drops normales
-        boolean roto = level.destroyBlock(
-                pos,
-                true,
-                player
-        );
-
-        if (roto) {
-
-            // Gastar 1 de durabilidad
-            pico.hurtWithoutBreaking(
-                    1,
-                    player
-            );
+        /*
+         * Romper como si el jugador lo minara con el pico: así se aplican
+         * sus encantamientos (Fortuna, Toque de seda, Irrompibilidad...),
+         * suelta la experiencia del bloque y gasta durabilidad como en vanilla.
+         */
+        if (player instanceof ServerPlayer jugador) {
+            jugador.gameMode.destroyBlock(pos);
         }
     }
 
