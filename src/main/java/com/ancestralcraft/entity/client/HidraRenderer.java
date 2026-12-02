@@ -41,6 +41,37 @@ public class HidraRenderer extends MobRenderer<HidraEntity, HidraRenderState, Hi
         state.coletazo.copyFrom(entity.animColetazo);
         state.rugido.copyFrom(entity.animRugido);
         state.muerte.copyFrom(entity.animMuerte);
+        mirarAlJugador(entity, state, partialTick);
+    }
+
+    /** Cada cabeza busca al jugador desde su propia posición; si está lejos, vuelve al frente. */
+    private static void mirarAlJugador(HidraEntity hidra, HidraRenderState state, float partialTick) {
+        net.minecraft.client.player.LocalPlayer jugador = net.minecraft.client.Minecraft.getInstance().player;
+        boolean cerca = jugador != null && !state.muerta && jugador.isAlive() && !jugador.isSpectator()
+                && jugador.distanceToSqr(hidra) < 48 * 48;
+        net.minecraft.world.phys.Vec3 ojos = cerca ? jugador.getEyePosition(partialTick) : null;
+        float cuerpo = state.bodyRot;
+        for (int i = 0; i < 8; i++) {
+            float yaw = 0F;
+            float pitch = 0F;
+            if (cerca) {
+                net.minecraft.world.phys.Vec3 cabeza = com.ancestralcraft.entity.hidra.GeometriaHidra.posicion(
+                        hidra, i, com.ancestralcraft.entity.hidra.EstadoCabezas.Estado.VIVA);
+                double dx = ojos.x - cabeza.x;
+                double dy = ojos.y - cabeza.y;
+                double dz = ojos.z - cabeza.z;
+                float yawMundo = (float) (net.minecraft.util.Mth.atan2(dz, dx) * net.minecraft.util.Mth.RAD_TO_DEG) - 90F;
+                yaw = net.minecraft.util.Mth.clamp(net.minecraft.util.Mth.wrapDegrees(yawMundo - cuerpo), -75F, 75F);
+                pitch = net.minecraft.util.Mth.clamp((float) -(net.minecraft.util.Mth.atan2(dy, Math.sqrt(dx * dx + dz * dz))
+                        * net.minecraft.util.Mth.RAD_TO_DEG), -45F, 60F);
+            }
+            // Suavizado: cada cabeza gira a su ritmo (unas más rápidas que otras).
+            float rapidez = 0.08F + (i % 3) * 0.03F;
+            hidra.miradaYaw[i] += net.minecraft.util.Mth.wrapDegrees(yaw - hidra.miradaYaw[i]) * rapidez;
+            hidra.miradaPitch[i] += (pitch - hidra.miradaPitch[i]) * rapidez;
+            state.miradaYaw[i] = hidra.miradaYaw[i];
+            state.miradaPitch[i] = hidra.miradaPitch[i];
+        }
     }
 
     @Override

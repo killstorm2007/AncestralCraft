@@ -1,0 +1,48 @@
+{
+  "parent": "ancestralcraft:limbo/pasadizo",
+  "display": {
+    "icon": {
+      "id": "minecraft:deepslate_bricks"
+    },
+    "title": {
+      "text": "Cima de la atalaya"
+    },
+    "description": {
+      "text": "Sube a lo más alto de la atalaya. Pisa el sello central... si te atreves."
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "cima": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "dimension": "ancestralcraft:limbo",
+              "position": {
+                "x": {
+                  "min": -60,
+                  "max": 60
+                },
+                "y": {
+                  "min": 230,
+                  "max": 260
+                },
+                "z": {
+                  "min": 630,
+                  "max": 750
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

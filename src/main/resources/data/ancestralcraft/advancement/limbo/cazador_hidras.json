@@ -1,0 +1,32 @@
+{
+  "parent": "ancestralcraft:limbo/atalaya",
+  "display": {
+    "icon": {
+      "id": "ancestralcraft:cabeza_hidra"
+    },
+    "title": {
+      "text": "Cazador de hidras"
+    },
+    "description": {
+      "text": "Vence a la Hidra del Limbo. Quema sus muñones o volverán a crecer."
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hidra": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "ancestralcraft:hidra"
+          }
+        }
+      }
+    }
+  }
+}

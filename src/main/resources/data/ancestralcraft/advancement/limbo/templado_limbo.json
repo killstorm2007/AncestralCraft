@@ -1,0 +1,47 @@
+{
+  "parent": "ancestralcraft:limbo/cazador_hidras",
+  "display": {
+    "icon": {
+      "id": "ancestralcraft:pechera_limbo"
+    },
+    "title": {
+      "text": "Templado en el Limbo"
+    },
+    "description": {
+      "text": "Reúne las cuatro piezas de la armadura del Limbo, forjadas con escamas de Hidra."
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "armadura": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ancestralcraft:casco_limbo"
+            ]
+          },
+          {
+            "items": [
+              "ancestralcraft:pechera_limbo"
+            ]
+          },
+          {
+            "items": [
+              "ancestralcraft:pantalones_limbo"
+            ]
+          },
+          {
+            "items": [
+              "ancestralcraft:botas_limbo"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

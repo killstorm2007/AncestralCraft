@@ -35,6 +35,11 @@ public final class ModSounds {
     public static final SoundEvent HIDRA_ALIENTO = registrar("entity.hidra.aliento");
     public static final SoundEvent HIDRA_MORDIDA = registrar("entity.hidra.mordida");
 
+    /** Música de la pelea con la Hidra (dos bucles de 30 s que se alternan). */
+    public static final net.minecraft.core.Holder.Reference<SoundEvent> MUSICA_HIDRA = Registry.registerForHolder(
+            BuiltInRegistries.SOUND_EVENT, AncestralCraft.id("music.hidra"),
+            SoundEvent.createVariableRangeEvent(AncestralCraft.id("music.hidra")));
+
     private ModSounds() {
     }
 

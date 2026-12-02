@@ -1,0 +1,47 @@
+{
+  "parent": "ancestralcraft:limbo/ecos",
+  "display": {
+    "icon": {
+      "id": "ancestralcraft:sello_amarillo"
+    },
+    "title": {
+      "text": "Los cuatro sellos"
+    },
+    "description": {
+      "text": "Reúne los cuatro sellos. En el palacio de la fortaleza hay altares que los esperan."
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "sellos": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ancestralcraft:sello_negro"
+            ]
+          },
+          {
+            "items": [
+              "ancestralcraft:sello_blanco"
+            ]
+          },
+          {
+            "items": [
+              "ancestralcraft:sello_rojo"
+            ]
+          },
+          {
+            "items": [
+              "ancestralcraft:sello_amarillo"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

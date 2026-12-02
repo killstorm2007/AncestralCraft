@@ -12,6 +12,7 @@ public class AncestralCraftClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        com.ancestralcraft.client.MusicaHidraCliente.register();
         ModEntityModelLayers.registerModelLayers();
 
         EntityRenderers.register(

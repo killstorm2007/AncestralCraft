@@ -61,6 +61,9 @@ public class HidraEntity extends Monster {
     public final net.minecraft.world.entity.AnimationState animAliento = new net.minecraft.world.entity.AnimationState();
     public final net.minecraft.world.entity.AnimationState animColetazo = new net.minecraft.world.entity.AnimationState();
     public final net.minecraft.world.entity.AnimationState animRugido = new net.minecraft.world.entity.AnimationState();
+    /** Solo cliente: hacia dónde mira cada cabeza (suavizado entre fotogramas). */
+    public final float[] miradaYaw = new float[8];
+    public final float[] miradaPitch = new float[8];
     public final net.minecraft.world.entity.AnimationState animMuerte = new net.minecraft.world.entity.AnimationState();
     private static final int TICKS_MUERTE = 40;
 
@@ -346,6 +349,15 @@ public class HidraEntity extends Monster {
     @Override
     public int getAmbientSoundInterval() {
         return 240;
+    }
+
+    /** El rugido de reposo también abre las bocas (animación de rugido en los clientes). */
+    @Override
+    public void playAmbientSound() {
+        super.playAmbientSound();
+        if (level() instanceof ServerLevel server) {
+            server.broadcastEntityEvent(this, EV_RUGIDO);
+        }
     }
 
     @Override

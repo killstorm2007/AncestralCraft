@@ -1,0 +1,48 @@
+{
+  "parent": "ancestralcraft:limbo/cuatro_sellos",
+  "display": {
+    "icon": {
+      "id": "minecraft:soul_lantern"
+    },
+    "title": {
+      "text": "Más allá del trono"
+    },
+    "description": {
+      "text": "Cruza el pasadizo secreto hasta el gran lago. Al otro lado se alza la atalaya."
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "lago": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "dimension": "ancestralcraft:limbo",
+              "position": {
+                "x": {
+                  "min": -15,
+                  "max": 15
+                },
+                "y": {
+                  "min": 0,
+                  "max": 200
+                },
+                "z": {
+                  "min": 465,
+                  "max": 500
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

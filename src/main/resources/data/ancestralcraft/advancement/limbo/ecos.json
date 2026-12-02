@@ -1,0 +1,35 @@
+{
+  "parent": "ancestralcraft:limbo/desterrado",
+  "display": {
+    "icon": {
+      "id": "ancestralcraft:esencia_negra"
+    },
+    "title": {
+      "text": "Ecos del Limbo"
+    },
+    "description": {
+      "text": "Consigue una esencia de fantasma. Con ellas se forjan los sellos."
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "esencia": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ancestralcraft:esencia_negra",
+              "ancestralcraft:esencia_blanca",
+              "ancestralcraft:esencia_roja",
+              "ancestralcraft:esencia_amarilla"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

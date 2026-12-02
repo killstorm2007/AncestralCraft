@@ -167,5 +167,17 @@
       "ancestralcraft:hidra/mordida1",
       "ancestralcraft:hidra/mordida2"
     ]
+  },
+  "music.hidra": {
+    "sounds": [
+      {
+        "name": "ancestralcraft:musica/hidra1",
+        "stream": true
+      },
+      {
+        "name": "ancestralcraft:musica/hidra2",
+        "stream": true
+      }
+    ]
   }
 }

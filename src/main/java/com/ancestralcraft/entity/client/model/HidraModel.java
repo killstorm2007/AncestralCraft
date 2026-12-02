@@ -20,6 +20,7 @@ import net.minecraft.util.Mth;
 public class HidraModel extends EntityModel<HidraRenderState> {
 
     private final ModelPart[] cabezas = new ModelPart[8];
+    private final ModelPart[] mandibulas = new ModelPart[8];
     private final ModelPart[][] cuellos = new ModelPart[8][4];
     private final KeyframeAnimation reposo;
     private final KeyframeAnimation caminar;
@@ -41,6 +42,7 @@ public class HidraModel extends EntityModel<HidraRenderState> {
             cuellos[i][2] = cuellos[i][1].getChild("cuello_" + n + "_c");
             cuellos[i][3] = cuellos[i][2].getChild("cuello_" + n + "_d");
             cabezas[i] = cuellos[i][3].getChild("cabeza_" + n);
+            mandibulas[i] = cabezas[i].getChild("mandibula_" + n);
         }
         this.reposo = HidraAnimations.REPOSO.bake(root);
         this.caminar = HidraAnimations.CAMINAR.bake(root);
@@ -143,9 +145,7 @@ public class HidraModel extends EntityModel<HidraRenderState> {
         PartDefinition cabeza_1 = cuello_1_d.addOrReplaceChild("cabeza_1", CubeListBuilder.create().texOffs(132, 41).addBox(-4.5F, -4.0F, -11.0F, 9.0F, 7.5F, 11.0F, new CubeDeformation(0.0F))
         .texOffs(332, 242).addBox(-5.0F, -4.5F, -11.0F, 10.0F, 2.0F, 4.0F, new CubeDeformation(0.0F))
         .texOffs(332, 228).addBox(-3.2F, -1.5F, -20.0F, 6.4F, 4.5F, 9.0F, new CubeDeformation(0.0F))
-        .texOffs(318, 248).addBox(-3.0F, 3.5F, -19.0F, 6.0F, 3.0F, 13.0F, new CubeDeformation(0.0F))
         .texOffs(278, 150).addBox(-2.8F, 3.0F, -19.5F, 5.6F, 1.0F, 6.5F, new CubeDeformation(0.0F))
-        .texOffs(174, 223).addBox(-2.6F, 2.5F, -18.5F, 5.2F, 1.0F, 4.5F, new CubeDeformation(0.0F))
         .texOffs(362, 60).addBox(-0.7F, -7.0F, -8.0F, 1.4F, 3.0F, 3.0F, new CubeDeformation(0.0F))
         .texOffs(106, 336).addBox(-0.7F, -8.0F, -4.0F, 1.4F, 4.0F, 3.0F, new CubeDeformation(0.0F))
         .texOffs(94, 193).addBox(4.5F, -8.0F, -5.0F, 1.5F, 6.0F, 3.0F, new CubeDeformation(0.0F))
@@ -154,6 +154,9 @@ public class HidraModel extends EntityModel<HidraRenderState> {
         .texOffs(84, 240).addBox(-6.0F, -8.0F, -5.0F, 1.5F, 6.0F, 3.0F, new CubeDeformation(0.0F))
         .texOffs(162, 348).addBox(-6.0F, -8.5F, -2.0F, 1.5F, 2.0F, 7.0F, new CubeDeformation(0.0F))
         .texOffs(206, 348).addBox(-6.0F, -2.0F, -4.0F, 0.5F, 4.0F, 7.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.0F, 0.0F, -13.0F, -0.6981F, 0.0F, 0.0F));
+
+        PartDefinition mandibula_1 = cabeza_1.addOrReplaceChild("mandibula_1", CubeListBuilder.create().texOffs(318, 248).addBox(-3.0F, 0.0F, -13.0F, 6.0F, 3.0F, 13.0F, new CubeDeformation(0.0F))
+        .texOffs(174, 223).addBox(-2.6F, -1.0F, -12.5F, 5.2F, 1.0F, 4.5F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 3.5F, -6.0F));
 
         PartDefinition cuello_2_a = cuerpo.addOrReplaceChild("cuello_2_a", CubeListBuilder.create().texOffs(42, 240).addBox(-3.3F, -3.3F, -13.5F, 6.6F, 6.6F, 13.5F, new CubeDeformation(0.0F))
         .texOffs(166, 323).addBox(-0.6F, -5.8F, -9.5F, 1.2F, 2.5F, 3.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(9.2857F, -5.0F, -15.0F, -1.1519F, 1.0123F, 0.0F));
@@ -170,9 +173,7 @@ public class HidraModel extends EntityModel<HidraRenderState> {
         PartDefinition cabeza_2 = cuello_2_d.addOrReplaceChild("cabeza_2", CubeListBuilder.create().texOffs(172, 41).addBox(-4.5F, -4.0F, -11.0F, 9.0F, 7.5F, 11.0F, new CubeDeformation(0.0F))
         .texOffs(334, 99).addBox(-5.0F, -4.5F, -11.0F, 10.0F, 2.0F, 4.0F, new CubeDeformation(0.0F))
         .texOffs(190, 333).addBox(-3.2F, -1.5F, -20.0F, 6.4F, 4.5F, 9.0F, new CubeDeformation(0.0F))
-        .texOffs(318, 312).addBox(-3.0F, 3.5F, -19.0F, 6.0F, 3.0F, 13.0F, new CubeDeformation(0.0F))
         .texOffs(68, 344).addBox(-2.8F, 3.0F, -19.5F, 5.6F, 1.0F, 6.5F, new CubeDeformation(0.0F))
-        .texOffs(294, 248).addBox(-2.6F, 2.5F, -18.5F, 5.2F, 1.0F, 4.5F, new CubeDeformation(0.0F))
         .texOffs(362, 99).addBox(-0.7F, -7.0F, -8.0F, 1.4F, 3.0F, 3.0F, new CubeDeformation(0.0F))
         .texOffs(292, 345).addBox(-0.7F, -8.0F, -4.0F, 1.4F, 4.0F, 3.0F, new CubeDeformation(0.0F))
         .texOffs(280, 296).addBox(4.5F, -8.0F, -5.0F, 1.5F, 6.0F, 3.0F, new CubeDeformation(0.0F))
@@ -181,6 +182,9 @@ public class HidraModel extends EntityModel<HidraRenderState> {
         .texOffs(194, 301).addBox(-6.0F, -8.0F, -5.0F, 1.5F, 6.0F, 3.0F, new CubeDeformation(0.0F))
         .texOffs(46, 349).addBox(-6.0F, -8.5F, -2.0F, 1.5F, 2.0F, 7.0F, new CubeDeformation(0.0F))
         .texOffs(0, 350).addBox(-6.0F, -2.0F, -4.0F, 0.5F, 4.0F, 7.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.0F, 0.0F, -13.0F, -0.6981F, 0.0F, 0.0F));
+
+        PartDefinition mandibula_2 = cabeza_2.addOrReplaceChild("mandibula_2", CubeListBuilder.create().texOffs(318, 312).addBox(-3.0F, 0.0F, -13.0F, 6.0F, 3.0F, 13.0F, new CubeDeformation(0.0F))
+        .texOffs(294, 248).addBox(-2.6F, -1.0F, -12.5F, 5.2F, 1.0F, 4.5F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 3.5F, -6.0F));
 
         PartDefinition cuello_3_a = cuerpo.addOrReplaceChild("cuello_3_a", CubeListBuilder.create().texOffs(236, 255).addBox(-3.3F, -3.3F, -13.5F, 6.6F, 6.6F, 13.5F, new CubeDeformation(0.0F))
         .texOffs(364, 78).addBox(-0.6F, -5.8F, -9.5F, 1.2F, 2.5F, 3.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(5.5714F, -7.0F, -15.0F, -1.0821F, 0.6109F, 0.0F));
@@ -197,9 +201,7 @@ public class HidraModel extends EntityModel<HidraRenderState> {
         PartDefinition cabeza_3 = cuello_3_d.addOrReplaceChild("cabeza_3", CubeListBuilder.create().texOffs(210, 276).addBox(-4.5F, -4.0F, -11.0F, 9.0F, 7.5F, 11.0F, new CubeDeformation(0.0F))
         .texOffs(324, 340).addBox(-5.0F, -4.5F, -11.0F, 10.0F, 2.0F, 4.0F, new CubeDeformation(0.0F))
         .texOffs(270, 331).addBox(-3.2F, -1.5F, -20.0F, 6.4F, 4.5F, 9.0F, new CubeDeformation(0.0F))
-        .texOffs(38, 319).addBox(-3.0F, 3.5F, -19.0F, 6.0F, 3.0F, 13.0F, new CubeDeformation(0.0F))
         .texOffs(180, 347).addBox(-2.8F, 3.0F, -19.5F, 5.6F, 1.0F, 6.5F, new CubeDeformation(0.0F))
-        .texOffs(346, 221).addBox(-2.6F, 2.5F, -18.5F, 5.2F, 1.0F, 4.5F, new CubeDeformation(0.0F))
         .texOffs(30, 343).addBox(-0.7F, -7.0F, -8.0F, 1.4F, 3.0F, 3.0F, new CubeDeformation(0.0F))
         .texOffs(106, 152).addBox(-0.7F, -8.0F, -4.0F, 1.4F, 4.0F, 3.0F, new CubeDeformation(0.0F))
         .texOffs(270, 315).addBox(4.5F, -8.0F, -5.0F, 1.5F, 6.0F, 3.0F, new CubeDeformation(0.0F))
@@ -208,6 +210,9 @@ public class HidraModel extends EntityModel<HidraRenderState> {
         .texOffs(318, 264).addBox(-6.0F, -8.0F, -5.0F, 1.5F, 6.0F, 3.0F, new CubeDeformation(0.0F))
         .texOffs(80, 352).addBox(-6.0F, -8.5F, -2.0F, 1.5F, 2.0F, 7.0F, new CubeDeformation(0.0F))
         .texOffs(98, 352).addBox(-6.0F, -2.0F, -4.0F, 0.5F, 4.0F, 7.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.0F, 0.0F, -13.0F, -0.6981F, 0.0F, 0.0F));
+
+        PartDefinition mandibula_3 = cabeza_3.addOrReplaceChild("mandibula_3", CubeListBuilder.create().texOffs(38, 319).addBox(-3.0F, 0.0F, -13.0F, 6.0F, 3.0F, 13.0F, new CubeDeformation(0.0F))
+        .texOffs(346, 221).addBox(-2.6F, -1.0F, -12.5F, 5.2F, 1.0F, 4.5F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 3.5F, -6.0F));
 
         PartDefinition cuello_4_a = cuerpo.addOrReplaceChild("cuello_4_a", CubeListBuilder.create().texOffs(168, 260).addBox(-3.3F, -3.3F, -13.5F, 6.6F, 6.6F, 13.5F, new CubeDeformation(0.0F))
         .texOffs(98, 363).addBox(-0.6F, -5.8F, -9.5F, 1.2F, 2.5F, 3.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(1.8571F, -7.0F, -15.0F, -1.1519F, 0.2094F, 0.0F));
@@ -224,9 +229,7 @@ public class HidraModel extends EntityModel<HidraRenderState> {
         PartDefinition cabeza_4 = cuello_4_d.addOrReplaceChild("cabeza_4", CubeListBuilder.create().texOffs(278, 21).addBox(-4.5F, -4.0F, -11.0F, 9.0F, 7.5F, 11.0F, new CubeDeformation(0.0F))
         .texOffs(152, 342).addBox(-5.0F, -4.5F, -11.0F, 10.0F, 2.0F, 4.0F, new CubeDeformation(0.0F))
         .texOffs(334, 71).addBox(-3.2F, -1.5F, -20.0F, 6.4F, 4.5F, 9.0F, new CubeDeformation(0.0F))
-        .texOffs(0, 320).addBox(-3.0F, 3.5F, -19.0F, 6.0F, 3.0F, 13.0F, new CubeDeformation(0.0F))
         .texOffs(346, 213).addBox(-2.8F, 3.0F, -19.5F, 5.6F, 1.0F, 6.5F, new CubeDeformation(0.0F))
-        .texOffs(352, 340).addBox(-2.6F, 2.5F, -18.5F, 5.2F, 1.0F, 4.5F, new CubeDeformation(0.0F))
         .texOffs(90, 361).addBox(-0.7F, -7.0F, -8.0F, 1.4F, 3.0F, 3.0F, new CubeDeformation(0.0F))
         .texOffs(106, 329).addBox(-0.7F, -8.0F, -4.0F, 1.4F, 4.0F, 3.0F, new CubeDeformation(0.0F))
         .texOffs(16, 350).addBox(4.5F, -8.0F, -5.0F, 1.5F, 6.0F, 3.0F, new CubeDeformation(0.0F))
@@ -235,6 +238,9 @@ public class HidraModel extends EntityModel<HidraRenderState> {
         .texOffs(166, 357).addBox(-6.0F, -8.0F, -5.0F, 1.5F, 6.0F, 3.0F, new CubeDeformation(0.0F))
         .texOffs(352, 114).addBox(-6.0F, -8.5F, -2.0F, 1.5F, 2.0F, 7.0F, new CubeDeformation(0.0F))
         .texOffs(130, 352).addBox(-6.0F, -2.0F, -4.0F, 0.5F, 4.0F, 7.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.0F, 0.0F, -13.0F, -0.6981F, 0.0F, 0.0F));
+
+        PartDefinition mandibula_4 = cabeza_4.addOrReplaceChild("mandibula_4", CubeListBuilder.create().texOffs(0, 320).addBox(-3.0F, 0.0F, -13.0F, 6.0F, 3.0F, 13.0F, new CubeDeformation(0.0F))
+        .texOffs(352, 340).addBox(-2.6F, -1.0F, -12.5F, 5.2F, 1.0F, 4.5F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 3.5F, -6.0F));
 
         PartDefinition cuello_5_a = cuerpo.addOrReplaceChild("cuello_5_a", CubeListBuilder.create().texOffs(0, 261).addBox(-3.3F, -3.3F, -13.5F, 6.6F, 6.6F, 13.5F, new CubeDeformation(0.0F))
         .texOffs(122, 363).addBox(-0.6F, -5.8F, -9.5F, 1.2F, 2.5F, 3.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(-1.8571F, -7.0F, -15.0F, -1.1519F, -0.2094F, 0.0F));
@@ -251,9 +257,7 @@ public class HidraModel extends EntityModel<HidraRenderState> {
         PartDefinition cabeza_5 = cuello_5_d.addOrReplaceChild("cabeza_5", CubeListBuilder.create().texOffs(278, 255).addBox(-4.5F, -4.0F, -11.0F, 9.0F, 7.5F, 11.0F, new CubeDeformation(0.0F))
         .texOffs(342, 189).addBox(-5.0F, -4.5F, -11.0F, 10.0F, 2.0F, 4.0F, new CubeDeformation(0.0F))
         .texOffs(334, 85).addBox(-3.2F, -1.5F, -20.0F, 6.4F, 4.5F, 9.0F, new CubeDeformation(0.0F))
-        .texOffs(322, 0).addBox(-3.0F, 3.5F, -19.0F, 6.0F, 3.0F, 13.0F, new CubeDeformation(0.0F))
         .texOffs(324, 346).addBox(-2.8F, 3.0F, -19.5F, 5.6F, 1.0F, 6.5F, new CubeDeformation(0.0F))
-        .texOffs(356, 257).addBox(-2.6F, 2.5F, -18.5F, 5.2F, 1.0F, 4.5F, new CubeDeformation(0.0F))
         .texOffs(362, 48).addBox(-0.7F, -7.0F, -8.0F, 1.4F, 3.0F, 3.0F, new CubeDeformation(0.0F))
         .texOffs(68, 335).addBox(-0.7F, -8.0F, -4.0F, 1.4F, 4.0F, 3.0F, new CubeDeformation(0.0F))
         .texOffs(222, 357).addBox(4.5F, -8.0F, -5.0F, 1.5F, 6.0F, 3.0F, new CubeDeformation(0.0F))
@@ -262,6 +266,9 @@ public class HidraModel extends EntityModel<HidraRenderState> {
         .texOffs(46, 358).addBox(-6.0F, -8.0F, -5.0F, 1.5F, 6.0F, 3.0F, new CubeDeformation(0.0F))
         .texOffs(292, 353).addBox(-6.0F, -8.5F, -2.0F, 1.5F, 2.0F, 7.0F, new CubeDeformation(0.0F))
         .texOffs(310, 354).addBox(-6.0F, -2.0F, -4.0F, 0.5F, 4.0F, 7.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.0F, 0.0F, -13.0F, -0.6981F, 0.0F, 0.0F));
+
+        PartDefinition mandibula_5 = cabeza_5.addOrReplaceChild("mandibula_5", CubeListBuilder.create().texOffs(322, 0).addBox(-3.0F, 0.0F, -13.0F, 6.0F, 3.0F, 13.0F, new CubeDeformation(0.0F))
+        .texOffs(356, 257).addBox(-2.6F, -1.0F, -12.5F, 5.2F, 1.0F, 4.5F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 3.5F, -6.0F));
 
         PartDefinition cuello_6_a = cuerpo.addOrReplaceChild("cuello_6_a", CubeListBuilder.create().texOffs(42, 261).addBox(-3.3F, -3.3F, -13.5F, 6.6F, 6.6F, 13.5F, new CubeDeformation(0.0F))
         .texOffs(364, 143).addBox(-0.6F, -5.8F, -9.5F, 1.2F, 2.5F, 3.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(-5.5714F, -7.0F, -15.0F, -1.0821F, -0.6109F, 0.0F));
@@ -278,9 +285,7 @@ public class HidraModel extends EntityModel<HidraRenderState> {
         PartDefinition cabeza_6 = cuello_6_d.addOrReplaceChild("cabeza_6", CubeListBuilder.create().texOffs(0, 282).addBox(-4.5F, -4.0F, -11.0F, 9.0F, 7.5F, 11.0F, new CubeDeformation(0.0F))
         .texOffs(342, 195).addBox(-5.0F, -4.5F, -11.0F, 10.0F, 2.0F, 4.0F, new CubeDeformation(0.0F))
         .texOffs(220, 334).addBox(-3.2F, -1.5F, -20.0F, 6.4F, 4.5F, 9.0F, new CubeDeformation(0.0F))
-        .texOffs(324, 39).addBox(-3.0F, 3.5F, -19.0F, 6.0F, 3.0F, 13.0F, new CubeDeformation(0.0F))
         .texOffs(94, 344).addBox(-2.8F, 3.0F, -19.5F, 5.6F, 1.0F, 6.5F, new CubeDeformation(0.0F))
-        .texOffs(356, 333).addBox(-2.6F, 2.5F, -18.5F, 5.2F, 1.0F, 4.5F, new CubeDeformation(0.0F))
         .texOffs(362, 54).addBox(-0.7F, -7.0F, -8.0F, 1.4F, 3.0F, 3.0F, new CubeDeformation(0.0F))
         .texOffs(30, 336).addBox(-0.7F, -8.0F, -4.0F, 1.4F, 4.0F, 3.0F, new CubeDeformation(0.0F))
         .texOffs(16, 359).addBox(4.5F, -8.0F, -5.0F, 1.5F, 6.0F, 3.0F, new CubeDeformation(0.0F))
@@ -289,6 +294,9 @@ public class HidraModel extends EntityModel<HidraRenderState> {
         .texOffs(360, 0).addBox(-6.0F, -8.0F, -5.0F, 1.5F, 6.0F, 3.0F, new CubeDeformation(0.0F))
         .texOffs(274, 355).addBox(-6.0F, -8.5F, -2.0F, 1.5F, 2.0F, 7.0F, new CubeDeformation(0.0F))
         .texOffs(344, 355).addBox(-6.0F, -2.0F, -4.0F, 0.5F, 4.0F, 7.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.0F, 0.0F, -13.0F, -0.6981F, 0.0F, 0.0F));
+
+        PartDefinition mandibula_6 = cabeza_6.addOrReplaceChild("mandibula_6", CubeListBuilder.create().texOffs(324, 39).addBox(-3.0F, 0.0F, -13.0F, 6.0F, 3.0F, 13.0F, new CubeDeformation(0.0F))
+        .texOffs(356, 333).addBox(-2.6F, -1.0F, -12.5F, 5.2F, 1.0F, 4.5F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 3.5F, -6.0F));
 
         PartDefinition cuello_7_a = cuerpo.addOrReplaceChild("cuello_7_a", CubeListBuilder.create().texOffs(84, 249).addBox(-3.3F, -3.3F, -13.5F, 6.6F, 6.6F, 13.5F, new CubeDeformation(0.0F))
         .texOffs(174, 323).addBox(-0.6F, -5.8F, -9.5F, 1.2F, 2.5F, 3.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(-9.2857F, -5.0F, -15.0F, -1.1519F, -1.0123F, 0.0F));
@@ -305,9 +313,7 @@ public class HidraModel extends EntityModel<HidraRenderState> {
         PartDefinition cabeza_7 = cuello_7_d.addOrReplaceChild("cabeza_7", CubeListBuilder.create().texOffs(40, 282).addBox(-4.5F, -4.0F, -11.0F, 9.0F, 7.5F, 11.0F, new CubeDeformation(0.0F))
         .texOffs(342, 201).addBox(-5.0F, -4.5F, -11.0F, 10.0F, 2.0F, 4.0F, new CubeDeformation(0.0F))
         .texOffs(38, 335).addBox(-3.2F, -1.5F, -20.0F, 6.4F, 4.5F, 9.0F, new CubeDeformation(0.0F))
-        .texOffs(324, 55).addBox(-3.0F, 3.5F, -19.0F, 6.0F, 3.0F, 13.0F, new CubeDeformation(0.0F))
         .texOffs(120, 344).addBox(-2.8F, 3.0F, -19.5F, 5.6F, 1.0F, 6.5F, new CubeDeformation(0.0F))
-        .texOffs(146, 359).addBox(-2.6F, 2.5F, -18.5F, 5.2F, 1.0F, 4.5F, new CubeDeformation(0.0F))
         .texOffs(362, 176).addBox(-0.7F, -7.0F, -8.0F, 1.4F, 3.0F, 3.0F, new CubeDeformation(0.0F))
         .texOffs(232, 357).addBox(-0.7F, -8.0F, -4.0F, 1.4F, 4.0F, 3.0F, new CubeDeformation(0.0F))
         .texOffs(26, 360).addBox(4.5F, -8.0F, -5.0F, 1.5F, 6.0F, 3.0F, new CubeDeformation(0.0F))
@@ -316,6 +322,9 @@ public class HidraModel extends EntityModel<HidraRenderState> {
         .texOffs(36, 360).addBox(-6.0F, -8.0F, -5.0F, 1.5F, 6.0F, 3.0F, new CubeDeformation(0.0F))
         .texOffs(356, 123).addBox(-6.0F, -8.5F, -2.0F, 1.5F, 2.0F, 7.0F, new CubeDeformation(0.0F))
         .texOffs(356, 132).addBox(-6.0F, -2.0F, -4.0F, 0.5F, 4.0F, 7.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.0F, 0.0F, -13.0F, -0.6981F, 0.0F, 0.0F));
+
+        PartDefinition mandibula_7 = cabeza_7.addOrReplaceChild("mandibula_7", CubeListBuilder.create().texOffs(324, 55).addBox(-3.0F, 0.0F, -13.0F, 6.0F, 3.0F, 13.0F, new CubeDeformation(0.0F))
+        .texOffs(146, 359).addBox(-2.6F, -1.0F, -12.5F, 5.2F, 1.0F, 4.5F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 3.5F, -6.0F));
 
         PartDefinition cuello_8_a = cuerpo.addOrReplaceChild("cuello_8_a", CubeListBuilder.create().texOffs(126, 249).addBox(-3.3F, -3.3F, -13.5F, 6.6F, 6.6F, 13.5F, new CubeDeformation(0.0F))
         .texOffs(182, 323).addBox(-0.6F, -5.8F, -9.5F, 1.2F, 2.5F, 3.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(-13.0F, -5.0F, -15.0F, -1.2217F, -1.3963F, 0.0F));
@@ -332,9 +341,7 @@ public class HidraModel extends EntityModel<HidraRenderState> {
         PartDefinition cabeza_8 = cuello_8_d.addOrReplaceChild("cabeza_8", CubeListBuilder.create().texOffs(120, 290).addBox(-4.5F, -4.0F, -11.0F, 9.0F, 7.5F, 11.0F, new CubeDeformation(0.0F))
         .texOffs(342, 207).addBox(-5.0F, -4.5F, -11.0F, 10.0F, 2.0F, 4.0F, new CubeDeformation(0.0F))
         .texOffs(0, 336).addBox(-3.2F, -1.5F, -20.0F, 6.4F, 4.5F, 9.0F, new CubeDeformation(0.0F))
-        .texOffs(114, 328).addBox(-3.0F, 3.5F, -19.0F, 6.0F, 3.0F, 13.0F, new CubeDeformation(0.0F))
         .texOffs(250, 345).addBox(-2.8F, 3.0F, -19.5F, 5.6F, 1.0F, 6.5F, new CubeDeformation(0.0F))
-        .texOffs(196, 359).addBox(-2.6F, 2.5F, -18.5F, 5.2F, 1.0F, 4.5F, new CubeDeformation(0.0F))
         .texOffs(362, 182).addBox(-0.7F, -7.0F, -8.0F, 1.4F, 3.0F, 3.0F, new CubeDeformation(0.0F))
         .texOffs(56, 358).addBox(-0.7F, -8.0F, -4.0F, 1.4F, 4.0F, 3.0F, new CubeDeformation(0.0F))
         .texOffs(360, 355).addBox(4.5F, -8.0F, -5.0F, 1.5F, 6.0F, 3.0F, new CubeDeformation(0.0F))
@@ -343,6 +350,9 @@ public class HidraModel extends EntityModel<HidraRenderState> {
         .texOffs(0, 361).addBox(-6.0F, -8.0F, -5.0F, 1.5F, 6.0F, 3.0F, new CubeDeformation(0.0F))
         .texOffs(356, 313).addBox(-6.0F, -8.5F, -2.0F, 1.5F, 2.0F, 7.0F, new CubeDeformation(0.0F))
         .texOffs(356, 322).addBox(-6.0F, -2.0F, -4.0F, 0.5F, 4.0F, 7.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.0F, 0.0F, -13.0F, -0.6981F, 0.0F, 0.0F));
+
+        PartDefinition mandibula_8 = cabeza_8.addOrReplaceChild("mandibula_8", CubeListBuilder.create().texOffs(114, 328).addBox(-3.0F, 0.0F, -13.0F, 6.0F, 3.0F, 13.0F, new CubeDeformation(0.0F))
+        .texOffs(196, 359).addBox(-2.6F, -1.0F, -12.5F, 5.2F, 1.0F, 4.5F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 3.5F, -6.0F));
 
         return LayerDefinition.create(meshdefinition, 512, 512);
     }
@@ -374,24 +384,59 @@ public class HidraModel extends EntityModel<HidraRenderState> {
      * Movimiento propio de cada cuello (como serpientes, cada uno a su ritmo) y cabezas que se
      * levantan para mirar al frente y se giran hacia el objetivo de la hidra.
      */
+    /**
+     * Movimiento procedural encima de las animaciones: cada cuello se balancea a su ritmo, cada
+     * cabeza mira al jugador por su cuenta y las mandíbulas se abren al respirar, sisear,
+     * rugir, morder y echar el aliento.
+     */
     private void moverCuellos(HidraRenderState state) {
         float t = state.ageInTicks;
-        float giro = Mth.clamp(state.yRot, -60F, 60F) * Mth.DEG_TO_RAD;
-        float inclinacion = Mth.clamp(state.xRot, -40F, 50F) * Mth.DEG_TO_RAD;
+        float rugido = fraccion(state.rugido, t, 1500);
+        float mordida = fraccion(state.mordida, t, 600);
+        float aliento = fraccion(state.aliento, t, 3000);
         for (int i = 0; i < 8; i++) {
             float f = i * 0.9F;
             float lado = i < 4 ? 1F : -1F;
-            cuellos[i][0].yRot += Mth.sin(t * 0.045F + f) * 0.12F + giro * 0.15F;
-            cuellos[i][0].xRot += Mth.sin(t * 0.06F + f * 1.3F) * 0.07F;
-            cuellos[i][1].yRot += Mth.sin(t * 0.055F + f + 1.0F) * 0.14F * lado;
-            cuellos[i][1].xRot += Mth.sin(t * 0.07F + f + 0.5F) * 0.08F;
-            cuellos[i][2].xRot += Mth.sin(t * 0.08F + f + 2.0F) * 0.10F;
-            cuellos[i][2].yRot += Mth.sin(t * 0.065F + f + 2.5F) * 0.12F + giro * 0.2F;
-            cuellos[i][3].xRot += Mth.sin(t * 0.09F + f + 3.0F) * 0.08F;
-            // La cabeza se alza (unos 25°) para mirar al frente y sigue al objetivo.
-            cabezas[i].xRot += -0.45F + inclinacion * 0.6F + Mth.sin(t * 0.1F + f) * 0.06F;
-            cabezas[i].yRot += giro * 0.5F + Mth.sin(t * 0.075F + f + 1.5F) * 0.15F;
-            cabezas[i].zRot += Mth.sin(t * 0.05F + f) * 0.08F;
+            float yaw = state.miradaYaw[i] * Mth.DEG_TO_RAD;
+            float pitch = state.miradaPitch[i] * Mth.DEG_TO_RAD;
+
+            // Siseo: cada cabeza, a su ritmo, se echa atrás y abre la boca un momento.
+            float fase = (t + i * 37F) % (180F + i * 11F);
+            float siseo = fase < 26F ? Mth.sin(fase / 26F * Mth.PI) : 0F;
+
+            // Balanceo de serpiente: más amplio y desfasado entre cuellos.
+            cuellos[i][0].yRot += Mth.sin(t * 0.045F + f) * 0.18F + yaw * 0.10F;
+            cuellos[i][0].xRot += Mth.sin(t * 0.06F + f * 1.3F) * 0.10F;
+            cuellos[i][1].yRot += Mth.sin(t * 0.055F + f + 1.0F) * 0.20F * lado;
+            cuellos[i][1].xRot += Mth.sin(t * 0.07F + f + 0.5F) * 0.12F;
+            cuellos[i][2].xRot += Mth.sin(t * 0.08F + f + 2.0F) * 0.14F + pitch * 0.15F;
+            cuellos[i][2].yRot += Mth.sin(t * 0.065F + f + 2.5F) * 0.16F + yaw * 0.25F;
+            cuellos[i][3].xRot += Mth.sin(t * 0.09F + f + 3.0F) * 0.10F + pitch * 0.15F - siseo * 0.25F;
+
+            // La cabeza se alza (unos 25°) y apunta al jugador.
+            cabezas[i].xRot += -0.45F + pitch * 0.7F + Mth.sin(t * 0.1F + f) * 0.08F - siseo * 0.2F;
+            cabezas[i].yRot += yaw * 0.65F + Mth.sin(t * 0.075F + f + 1.5F) * 0.12F;
+            cabezas[i].zRot += Mth.sin(t * 0.05F + f) * 0.10F + siseo * 0.15F * lado;
+
+            // Mandíbula: respiración, siseo, rugido, mordida y aliento (la mayor apertura manda).
+            float boca = 0.05F + Mth.sin(t * 0.08F + f) * 0.04F;
+            boca = Math.max(boca, siseo * 0.55F);
+            boca = Math.max(boca, Mth.sin(rugido * Mth.PI) * 0.95F);
+            boca = Math.max(boca, Mth.sin(mordida * Mth.PI) * 0.8F);
+            if (aliento > 0F && aliento < 1F) {
+                boca = Math.max(boca, 0.65F + Mth.sin(t * 1.3F + f) * 0.08F);
+            }
+            if (state.muerta) {
+                boca = 0.6F;
+            }
+            mandibulas[i].xRot = boca;
         }
+    }
+
+    /** Progreso 0..1 de una animación de ataque que dura {@code duracionMs}, o 0 si no está en curso. */
+    private static float fraccion(net.minecraft.world.entity.AnimationState anim, float ageInTicks, float duracionMs) {
+        if (!anim.isStarted()) return 0F;
+        float k = anim.getTimeInMillis(ageInTicks) / duracionMs;
+        return k > 0F && k < 1F ? k : 0F;
     }
 }
