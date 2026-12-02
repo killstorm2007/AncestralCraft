@@ -21,6 +21,10 @@ import net.minecraft.util.Mth;
 public class ParcaModel extends EntityModel<ParcaRenderState> {
 
     private final ModelPart cabeza;
+    private final ModelPart cuerpo;
+    private final ModelPart falda;
+    private final ModelPart guadana;
+    private final ModelPart brazoIzq;
     private final KeyframeAnimation idle;
     private final KeyframeAnimation caminar;
     private final KeyframeAnimation ataque;
@@ -28,6 +32,10 @@ public class ParcaModel extends EntityModel<ParcaRenderState> {
     public ParcaModel(ModelPart root) {
         super(root);
         this.cabeza = root.getChild("cuerpo").getChild("cabeza");
+        this.cuerpo = root.getChild("cuerpo");
+        this.falda = cuerpo.getChild("falda");
+        this.guadana = cuerpo.getChild("guadana");
+        this.brazoIzq = cuerpo.getChild("brazo_izq");
         this.idle = ParcaAnimations.IDLE.bake(root);
         this.caminar = ParcaAnimations.CAMINAR.bake(root);
         this.ataque = ParcaAnimations.ATAQUE.bake(root);
@@ -96,5 +104,15 @@ public class ParcaModel extends EntityModel<ParcaRenderState> {
         this.caminar.applyWalk(state.walkAnimationPos, state.walkAnimationSpeed, 2.0F, 2.5F);
         this.idle.apply(state.idle, state.ageInTicks);
         this.ataque.apply(state.ataque, state.ageInTicks);
+        // Se desliza: la túnica ondea y arrastra al avanzar, la guadaña pesa y el cuerpo se inclina.
+        float t = state.ageInTicks;
+        float paso = Math.min(1F, state.walkAnimationSpeed);
+        cuerpo.xRot += paso * 0.15F + Mth.sin(t * 0.05F) * 0.03F;
+        cuerpo.y += Mth.sin(t * 0.07F) * 0.4F;
+        falda.xRot += paso * 0.4F + Mth.sin(t * 0.11F) * 0.07F;
+        falda.zRot += Mth.sin(t * 0.08F) * 0.05F;
+        guadana.zRot += Mth.sin(t * 0.045F) * 0.05F;
+        guadana.xRot += Mth.sin(t * 0.06F + 1F) * 0.04F;
+        brazoIzq.zRot += -0.04F + Mth.sin(t * 0.06F) * 0.05F;
     }
 }

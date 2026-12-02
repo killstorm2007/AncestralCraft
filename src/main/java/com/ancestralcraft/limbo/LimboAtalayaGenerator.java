@@ -158,6 +158,12 @@ public final class LimboAtalayaGenerator {
                 lista.add(new BlockPos(ISLA_X + (int) Math.round(Math.sin(ang) * (RADIO_ATALAYA + 1)), y,
                         ISLA_Z - (int) Math.round(Math.cos(ang) * (RADIO_ATALAYA + 1))));
             }
+            // Dentro del piso, donde pasa el jugador (lejos del hueco por donde llega la escalera).
+            for (int q = 0; q < 3; q++) {
+                double ang = q * Math.PI / 2 + Math.PI / 4;
+                lista.add(new BlockPos(ISLA_X + (int) Math.round(Math.sin(ang) * 11), y - 1,
+                        ISLA_Z - (int) Math.round(Math.cos(ang) * 11)));
+            }
         }
         return lista;
     }
@@ -170,6 +176,8 @@ public final class LimboAtalayaGenerator {
         g.setYRot((float) Math.toDegrees(ang) + 180.0F);                      // mirando hacia fuera
         g.setPosadero(pos);
         g.setPersistenceRequired();
+        // Solo donde quepa, con suelo debajo.
+        if (!level.noCollision(g) || level.getBlockState(pos.below()).getCollisionShape(level, pos.below()).isEmpty()) return;
         level.addFreshEntity(g);
     }
 

@@ -17,12 +17,28 @@ import net.minecraft.util.Mth;
 public class GargolaModel extends EntityModel<GargolaRenderState> {
 
     private final ModelPart cabeza;
+    private final ModelPart cuerpo;
+    private final ModelPart cola;
+    private final ModelPart alaDer;
+    private final ModelPart alaIzq;
+    private final ModelPart brazoDer;
+    private final ModelPart brazoIzq;
+    private final ModelPart piernaDer;
+    private final ModelPart piernaIzq;
     private final KeyframeAnimation volar;
     private final KeyframeAnimation ataque;
 
     public GargolaModel(ModelPart root) {
         super(root);
-        this.cabeza = root.getChild("cuerpo").getChild("cabeza");
+        this.cuerpo = root.getChild("cuerpo");
+        this.cabeza = cuerpo.getChild("cabeza");
+        this.cola = cuerpo.getChild("cola");
+        this.alaDer = cuerpo.getChild("ala_der");
+        this.alaIzq = cuerpo.getChild("ala_izq");
+        this.brazoDer = cuerpo.getChild("brazo_der");
+        this.brazoIzq = cuerpo.getChild("brazo_izq");
+        this.piernaDer = root.getChild("pierna_der");
+        this.piernaIzq = root.getChild("pierna_izq");
         this.volar = GargolaAnimations.VOLAR.bake(root);
         this.ataque = GargolaAnimations.ATAQUE.bake(root);
     }
@@ -77,5 +93,28 @@ public class GargolaModel extends EntityModel<GargolaRenderState> {
         this.cabeza.yRot = state.yRot * Mth.DEG_TO_RAD * 0.5F;
         this.volar.apply(state.volar, state.ageInTicks);
         this.ataque.apply(state.ataque, state.ageInTicks);
+        vuelo(state);
+    }
+
+    /**
+     * Encima de la animación de vuelo: aleteo más ancho con recogida, la cola hace de timón, las
+     * garras y las patas cuelgan bajo el cuerpo y la cabeza se ladea buscando presa.
+     */
+    private void vuelo(GargolaRenderState state) {
+        float t = state.ageInTicks;
+        float aleteo = Mth.sin(t * 0.45F);
+        alaDer.zRot += aleteo * 0.35F;
+        alaIzq.zRot -= aleteo * 0.35F;
+        alaDer.yRot += Mth.cos(t * 0.45F) * 0.12F;
+        alaIzq.yRot -= Mth.cos(t * 0.45F) * 0.12F;
+        cuerpo.y += -aleteo * 0.6F;
+        cuerpo.xRot += 0.15F + Mth.sin(t * 0.07F) * 0.05F;
+        cola.yRot += Mth.sin(t * 0.12F) * 0.3F;
+        cola.xRot += Mth.sin(t * 0.09F + 1F) * 0.15F;
+        brazoDer.xRot += -0.3F + Mth.sin(t * 0.2F) * 0.1F;
+        brazoIzq.xRot += -0.3F + Mth.sin(t * 0.2F + 1F) * 0.1F;
+        piernaDer.xRot += 0.4F + Mth.sin(t * 0.15F) * 0.1F;
+        piernaIzq.xRot += 0.4F + Mth.sin(t * 0.15F + 1.5F) * 0.1F;
+        cabeza.zRot += Mth.sin(t * 0.05F) * 0.15F;
     }
 }

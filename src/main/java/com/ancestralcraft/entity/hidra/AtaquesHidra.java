@@ -193,7 +193,11 @@ final class AtaquesHidra {
         if (jugador != null) {
             return jugador;
         }
-        // Solo para pruebas en el servidor sin jugadores: un mob marcado con la etiqueta objetivo_prueba.
+        // Solo para pruebas en el servidor sin jugadores: un mob marcado con la etiqueta objetivo_prueba
+        // (se busca una vez por segundo, no en cada tick).
+        if (hidra.tickCount % 20 != 0) {
+            return hidra.getTarget() instanceof Mob m && m.isAlive() ? m : null;
+        }
         List<Mob> prueba = server.getEntitiesOfClass(Mob.class, hidra.getBoundingBox().inflate(RANGO_FUERA_ARENA),
                 m -> m.isAlive() && m.entityTags().contains("objetivo_prueba"));
         return prueba.stream().min(Comparator.comparingDouble(m -> m.distanceToSqr(hidra))).orElse(null);

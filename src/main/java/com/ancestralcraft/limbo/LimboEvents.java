@@ -357,16 +357,16 @@ public final class LimboEvents {
                 }
             }
 
-            // Gárgolas dormidas en los posaderos libres, hasta 10 (las primeras aparecen todas juntas).
+            // Gárgolas dormidas en los posaderos libres, hasta 14 (las primeras aparecen todas juntas).
             if (contadorTicks % 200 == 0) {
                 List<BlockPos> posaderos = new ArrayList<>(LimboAtalayaGenerator.posaderos());
                 java.util.Collections.shuffle(posaderos, new java.util.Random(world.getRandom().nextLong()));
                 int gargolas = world.getEntitiesOfClass(GargolaEntity.class, zona.inflate(20)).size();
                 for (BlockPos p : posaderos) {
-                    if (gargolas >= 10) break;
+                    if (gargolas >= 14) break;
                     if (world.hasChunkAt(p)
                             && world.getEntitiesOfClass(Mob.class, new AABB(p).inflate(2)).isEmpty()
-                            && p.distSqr(player.blockPosition()) > 20 * 20) {
+                            && p.distSqr(player.blockPosition()) > 12 * 12) {
                         LimboAtalayaGenerator.generarGargola(world, p);
                         gargolas++;
                     }

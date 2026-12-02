@@ -179,5 +179,12 @@
         "stream": true
       }
     ]
+  },
+  "entity.fantasma.golpe": {
+    "subtitle": "subtitles.ancestralcraft.fantasma.golpe",
+    "sounds": [
+      "ancestralcraft:fantasma/golpe1",
+      "ancestralcraft:fantasma/golpe2"
+    ]
   }
 }

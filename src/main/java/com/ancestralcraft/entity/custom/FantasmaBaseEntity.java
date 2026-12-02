@@ -114,7 +114,22 @@ public abstract class FantasmaBaseEntity extends Monster implements FantasmaAnim
     @Override
     public boolean doHurtTarget(ServerLevel level, Entity target) {
         anunciarAtaque(level);
-        return super.doHurtTarget(level, target);
+        boolean golpeo = super.doHurtTarget(level, target);
+        if (golpeo) {
+            level.playSound(null, target.getX(), target.getY(), target.getZ(), com.ancestralcraft.sound.ModSounds.FANTASMA_GOLPE,
+                    net.minecraft.sounds.SoundSource.HOSTILE, 1.0F, 0.9F + getRandom().nextFloat() * 0.2F);
+        }
+        return golpeo;
+    }
+
+    // Flotan: sin pasos ni daño por caída.
+    @Override
+    protected void playStepSound(net.minecraft.core.BlockPos pos, net.minecraft.world.level.block.state.BlockState estado) {
+    }
+
+    @Override
+    public boolean causeFallDamage(double distancia, float multiplicador, net.minecraft.world.damagesource.DamageSource fuente) {
+        return false;
     }
 
     protected int getIntervaloAtaque() {

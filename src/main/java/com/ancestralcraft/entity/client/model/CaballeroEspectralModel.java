@@ -17,13 +17,23 @@ import net.minecraft.util.Mth;
 public class CaballeroEspectralModel extends EntityModel<CaballeroEspectralRenderState> {
 
     private final ModelPart cabeza;
+    private final ModelPart cuerpo;
+    private final ModelPart capa;
+    private final ModelPart brazoDer;
+    private final ModelPart brazoIzq;
+    private final ModelPart alabarda;
     private final KeyframeAnimation idle;
     private final KeyframeAnimation caminar;
     private final KeyframeAnimation ataque;
 
     public CaballeroEspectralModel(ModelPart root) {
         super(root);
-        this.cabeza = root.getChild("cuerpo").getChild("cabeza");
+        this.cuerpo = root.getChild("cuerpo");
+        this.cabeza = cuerpo.getChild("cabeza");
+        this.capa = cuerpo.getChild("capa");
+        this.brazoDer = cuerpo.getChild("brazo_der");
+        this.brazoIzq = cuerpo.getChild("brazo_izq");
+        this.alabarda = brazoDer.getChild("alabarda");
         this.idle = CaballeroEspectralAnimations.IDLE.bake(root);
         this.caminar = CaballeroEspectralAnimations.CAMINAR.bake(root);
         this.ataque = CaballeroEspectralAnimations.ATAQUE.bake(root);
@@ -75,5 +85,30 @@ public class CaballeroEspectralModel extends EntityModel<CaballeroEspectralRende
         this.caminar.applyWalk(state.walkAnimationPos, state.walkAnimationSpeed, 2.0F, 2.5F);
         this.idle.apply(state.idle, state.ageInTicks);
         this.ataque.apply(state.ataque, state.ageInTicks);
+        vida(state);
+    }
+
+    /**
+     * Encima de las animaciones: respira bajo la armadura, la capa ondea (más al andar), los brazos
+     * acompañan el paso con peso, la alabarda se balancea y la cabeza vigila a los lados.
+     */
+    private void vida(CaballeroEspectralRenderState state) {
+        float t = state.ageInTicks;
+        float paso = Math.min(1F, state.walkAnimationSpeed);
+        float respiro = Mth.sin(t * 0.06F);
+        cuerpo.xRot += respiro * 0.025F + paso * 0.08F;
+        cuerpo.y += respiro * 0.35F;
+        cuerpo.zRot += Mth.cos(state.walkAnimationPos * 0.6F) * paso * 0.05F;
+        capa.xRot += 0.08F + Mth.sin(t * 0.09F) * 0.06F + paso * 0.35F + Mth.sin(t * 0.4F) * paso * 0.08F;
+        capa.zRot += Mth.sin(t * 0.07F) * 0.04F;
+        brazoIzq.xRot += Mth.sin(t * 0.06F + 1F) * 0.05F;
+        brazoIzq.zRot += -0.05F - respiro * 0.03F;
+        brazoDer.zRot += 0.04F + respiro * 0.03F;
+        alabarda.xRot += Mth.sin(t * 0.05F) * 0.04F;
+        alabarda.zRot += Mth.sin(t * 0.07F + 2F) * 0.03F;
+        // Sin nadie a quien mirar, la cabeza escudriña despacio a izquierda y derecha.
+        if (Math.abs(state.yRot) < 2F) {
+            cabeza.yRot += Mth.sin(t * 0.025F) * 0.35F;
+        }
     }
 }

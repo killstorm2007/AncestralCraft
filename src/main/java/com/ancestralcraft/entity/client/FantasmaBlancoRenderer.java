@@ -45,6 +45,13 @@ public class FantasmaBlancoRenderer extends MobRenderer<
         state.ataque.copyFrom(entity.animAtaque());
     }
 
+    /** Flota: se dibuja por encima del suelo con un vaivén suave (desfasado por fantasma). */
+    @Override
+    protected void scale(FantasmaNegroRenderState state, com.mojang.blaze3d.vertex.PoseStack poseStack) {
+        float desfase = (state.x != 0 ? (float) (state.x * 0.37 + state.z * 0.61) : 0F);
+        poseStack.translate(0.0F, -(0.65F + net.minecraft.util.Mth.sin(state.ageInTicks * 0.09F + desfase) * 0.15F), 0.0F);
+    }
+
     @Override
     public Identifier getTextureLocation(
             FantasmaNegroRenderState state

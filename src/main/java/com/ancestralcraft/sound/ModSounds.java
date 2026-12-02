@@ -12,6 +12,7 @@ public final class ModSounds {
     public static final SoundEvent FANTASMA_REPOSO = registrar("entity.fantasma.reposo");
     public static final SoundEvent FANTASMA_DANO = registrar("entity.fantasma.dano");
     public static final SoundEvent FANTASMA_MUERTE = registrar("entity.fantasma.muerte");
+    public static final SoundEvent FANTASMA_GOLPE = registrar("entity.fantasma.golpe");
     public static final SoundEvent PARCA_REPOSO = registrar("entity.parca.reposo");
     public static final SoundEvent PARCA_DANO = registrar("entity.parca.dano");
     public static final SoundEvent PARCA_MUERTE = registrar("entity.parca.muerte");

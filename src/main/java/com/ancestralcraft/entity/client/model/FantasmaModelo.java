@@ -15,14 +15,38 @@ import net.minecraft.util.Mth;
  */
 public abstract class FantasmaModelo extends EntityModel<FantasmaNegroRenderState> {
 
+    private final ModelPart cuerpo;
     private final ModelPart cabeza;
+    private final ModelPart mandibula;
+    private final ModelPart[] cola = new ModelPart[3];
+    private final ModelPart[] brazos = new ModelPart[2];
+    private final ModelPart[] antebrazos = new ModelPart[2];
+    /** Piezas propias de cada fantasma (pueden faltar): jirones, cadenas, halo. */
+    private final java.util.List<ModelPart> jirones = new java.util.ArrayList<>();
+    private final java.util.List<ModelPart> cadenas = new java.util.ArrayList<>();
+    private final ModelPart halo;
     private final KeyframeAnimation idle;
     private final KeyframeAnimation mover;
     private final KeyframeAnimation ataque;
 
     protected FantasmaModelo(ModelPart root, AnimationDefinition idle, AnimationDefinition mover, AnimationDefinition ataque) {
         super(root, RenderTypes::entityTranslucent);
-        this.cabeza = root.getChild("cuerpo").getChild("cabeza");
+        this.cuerpo = root.getChild("cuerpo");
+        this.cabeza = cuerpo.getChild("cabeza");
+        this.mandibula = cabeza.getChild("mandibula");
+        this.cola[0] = cuerpo.getChild("cola1");
+        this.cola[1] = cola[0].getChild("cola2");
+        this.cola[2] = cola[1].getChild("cola3");
+        this.brazos[0] = cuerpo.getChild("brazo_der");
+        this.brazos[1] = cuerpo.getChild("brazo_izq");
+        this.antebrazos[0] = brazos[0].getChild("antebrazo_der");
+        this.antebrazos[1] = brazos[1].getChild("antebrazo_izq");
+        for (int i = 1; i <= 4; i++) {
+            if (cuerpo.hasChild("jiron_" + i)) jirones.add(cuerpo.getChild("jiron_" + i));
+        }
+        if (antebrazos[0].hasChild("cadena_der")) cadenas.add(antebrazos[0].getChild("cadena_der"));
+        if (antebrazos[1].hasChild("cadena_izq")) cadenas.add(antebrazos[1].getChild("cadena_izq"));
+        this.halo = cabeza.hasChild("halo") ? cabeza.getChild("halo") : null;
         this.idle = idle.bake(root);
         this.mover = mover.bake(root);
         this.ataque = ataque.bake(root);
@@ -39,5 +63,42 @@ public abstract class FantasmaModelo extends EntityModel<FantasmaNegroRenderStat
         this.mover.applyWalk(state.walkAnimationPos, state.walkAnimationSpeed, 2.0F, 2.5F);
         this.idle.apply(state.idle, state.ageInTicks);
         this.ataque.apply(state.ataque, state.ageInTicks);
+        flotar(state);
+    }
+
+    /**
+     * Movimiento de espectro encima de las animaciones: la cola ondula como humo y se estira hacia
+     * atrás al avanzar, los brazos flotan, la boca gime y los jirones o cadenas se mecen.
+     */
+    private void flotar(FantasmaNegroRenderState state) {
+        float t = state.ageInTicks;
+        float avance = Math.min(1F, state.walkAnimationSpeed);
+        cuerpo.xRot += avance * 0.3F + Mth.sin(t * 0.07F) * 0.04F;
+        cuerpo.zRot += Mth.sin(t * 0.055F) * 0.06F;
+        for (int i = 0; i < 3; i++) {
+            cola[i].xRot += Mth.sin(t * 0.13F - i * 0.9F) * (0.1F + i * 0.07F) + avance * (0.25F + i * 0.1F);
+            cola[i].yRot += Mth.sin(t * 0.08F - i * 0.7F) * (0.08F + i * 0.05F);
+        }
+        for (int i = 0; i < 2; i++) {
+            float lado = i == 0 ? 1F : -1F;
+            brazos[i].xRot += Mth.sin(t * 0.09F + i * 1.4F) * 0.12F - avance * 0.2F;
+            brazos[i].zRot += (Mth.sin(t * 0.06F + i) * 0.08F + 0.05F) * lado;
+            antebrazos[i].xRot += -0.12F + Mth.sin(t * 0.11F + i * 2.0F) * 0.1F;
+        }
+        // Gemido: la boca se abre y cierra despacio, a veces más.
+        mandibula.xRot += 0.06F + Math.max(0F, Mth.sin(t * 0.045F)) * 0.22F;
+        cabeza.zRot += Mth.sin(t * 0.05F + 1F) * 0.07F;
+        for (int i = 0; i < jirones.size(); i++) {
+            jirones.get(i).zRot += Mth.sin(t * 0.15F + i * 1.3F) * 0.2F;
+            jirones.get(i).xRot += Mth.sin(t * 0.11F + i) * 0.15F + avance * 0.3F;
+        }
+        for (int i = 0; i < cadenas.size(); i++) {
+            cadenas.get(i).xRot += Mth.sin(t * 0.1F + i * 2F) * 0.25F;
+            cadenas.get(i).zRot += Mth.sin(t * 0.07F + i) * 0.12F;
+        }
+        if (halo != null) {
+            halo.yRot += t * 0.04F;
+            halo.y += Mth.sin(t * 0.1F) * 0.4F;
+        }
     }
 }
