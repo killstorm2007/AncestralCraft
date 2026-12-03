@@ -257,11 +257,16 @@ public final class LimboArenaJefe {
         return Command.SINGLE_SUCCESS;
     }
 
+    /** Retira a la hidra, si la hay, y deja la arena lista para otra pelea. */
+    static void cancelar(ServerLevel limbo) {
+        estado(limbo).hidra().map(limbo::getEntity).ifPresent(Entity::discard);
+        terminar(limbo, false);
+    }
+
     private static int comandoReiniciar(CommandContext<CommandSourceStack> c) {
         ServerLevel limbo = limbo(c);
         if (limbo == null) return 0;
-        estado(limbo).hidra().map(limbo::getEntity).ifPresent(Entity::discard);
-        terminar(limbo, false);
+        cancelar(limbo);
         c.getSource().sendSuccess(() -> Component.literal("Arena reiniciada"), true);
         return Command.SINGLE_SUCCESS;
     }

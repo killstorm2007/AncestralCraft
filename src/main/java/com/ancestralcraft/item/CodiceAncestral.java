@@ -108,7 +108,12 @@ public final class CodiceAncestral {
                         "Corta sus cabezas, pero no te detengas: los muñones vuelven a crecer.\n\n"
                                 + "El fuego cierra las heridas para siempre: mechero, carga ígnea, "
                                 + "flechas en llamas o aspecto ígneo.\n\n"
-                                + "Sus escamas templan la armadura del Limbo."));
+                                + "Sus escamas templan la armadura del Limbo."),
+                pagina("VIII. Las espadas",
+                        "El lingote ancestral también afila la netherita: su tajo vuela, "
+                                + "y las cabezas de la Hidra lo temen.\n\n"
+                                + "Báñala después en escamas y las cabezas pelearán por ti. "
+                                + "Agáchate para llamarlas."));
     }
 
     private static Component pagina(String titulo, String texto) {

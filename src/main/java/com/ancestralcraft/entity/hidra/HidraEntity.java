@@ -36,7 +36,8 @@ import java.util.UUID;
 /**
  * Hidra del Limbo, jefa de la cima de la atalaya: cuerpo de 500 de vida y 8 cabezas golpeables
  * ({@link HidraCabezaEntity}). Cada cabeza viva le quita un 10 % del daño al cuerpo; las cortadas
- * dejan un muñón que renace si no se quema a tiempo.
+ * dejan un muñón que renace si no se quema a tiempo. Aguanta más cuantos más jugadores pelean
+ * ({@link EscaladoHidra}).
  */
 public class HidraEntity extends Monster {
 
@@ -68,6 +69,8 @@ public class HidraEntity extends Monster {
     private static final int TICKS_MUERTE = 40;
 
     private EstadoCabezas cabezas = new EstadoCabezas();
+    /** Máximo de jugadores vistos a la vez en la pelea: no baja si alguno muere o se aleja. */
+    private int jugadoresPelea = 1;
     private final AtaquesHidra ataques = new AtaquesHidra(this);
     private @org.jspecify.annotations.Nullable Vec3 hogar;
     private final HidraCabezaEntity[] entidadesCabeza = new HidraCabezaEntity[EstadoCabezas.CABEZAS];
@@ -145,7 +148,7 @@ public class HidraEntity extends Monster {
 
     public void danarCabeza(int i, DamageSource fuente, float cantidad) {
         if (!(level() instanceof ServerLevel server)) return;
-        if (cabezas.danar(i, cantidad, fase() == 3 ? TICKS_MUNON_FURIA : TICKS_MUNON)) {
+        if (cabezas.danar(i, cantidad / EscaladoHidra.cabeza(jugadoresPelea), fase() == 3 ? TICKS_MUNON_FURIA : TICKS_MUNON)) {
             Vec3 p = posCabeza(i);
             server.sendParticles(ParticleTypes.SOUL, p.x, p.y, p.z, 25, 0.6, 0.6, 0.6, 0.05);
             server.playSound(null, p.x, p.y, p.z, com.ancestralcraft.sound.ModSounds.HIDRA_DANO, SoundSource.HOSTILE, 2.0F, 0.8F);
@@ -207,7 +210,7 @@ public class HidraEntity extends Monster {
         }
         float curacion = cabezas.tick();
         if (curacion > 0) {
-            heal(curacion);
+            heal(curacion / EscaladoHidra.cuerpo(jugadoresPelea));   // en grupo cura lo mismo que en solitario
             server.playSound(null, getX(), getY(), getZ(), com.ancestralcraft.sound.ModSounds.HIDRA_RUGIDO, SoundSource.HOSTILE, 2.0F, 1.2F);
         }
         hogar();
@@ -217,6 +220,7 @@ public class HidraEntity extends Monster {
         barra.setProgress(getHealth() / getMaxHealth());
         if (tickCount % 20 == 0) {
             actualizarBarra(server);
+            contarJugadores(server);
         }
     }
 
@@ -239,6 +243,15 @@ public class HidraEntity extends Monster {
         }
     }
 
+    private void contarJugadores(ServerLevel server) {
+        int n = 0;
+        for (ServerPlayer jugador : server.players()) {
+            if (jugador.isAlive() && !jugador.isSpectator() && !jugador.isCreative()
+                    && ataques.enZona(jugador.position())) n++;
+        }
+        jugadoresPelea = Math.max(jugadoresPelea, EscaladoHidra.limitar(n));
+    }
+
     private void actualizarBarra(ServerLevel server) {
         for (ServerPlayer jugador : server.players()) {
             if (jugador.isAlive() && jugador.distanceToSqr(this) < RANGO_BARRA * RANGO_BARRA) {
@@ -257,7 +270,7 @@ public class HidraEntity extends Monster {
         if (fuente.is(DamageTypeTags.IS_FIRE) || fuente.is(DamageTypeTags.IS_FALL)) {
             return false;
         }
-        return super.hurtServer(level, fuente, cantidad * cabezas.factorDanoCuerpo());
+        return super.hurtServer(level, fuente, cantidad * cabezas.factorDanoCuerpo() / EscaladoHidra.cuerpo(jugadoresPelea));
     }
 
     @Override
@@ -323,6 +336,7 @@ public class HidraEntity extends Monster {
         super.addAdditionalSaveData(salida);
         salida.putIntArray("Cabezas", cabezas.guardar());
         salida.putBoolean("Volando", volando());
+        salida.putInt("JugadoresPelea", jugadoresPelea);
         Vec3 h = hogar();
         salida.putIntArray("Hogar", new int[]{(int) Math.floor(h.x), (int) Math.floor(h.y), (int) Math.floor(h.z)});
     }
@@ -332,6 +346,7 @@ public class HidraEntity extends Monster {
         super.readAdditionalSaveData(entrada);
         entrada.getIntArray("Cabezas").ifPresent(d -> cabezas = EstadoCabezas.cargar(d));
         setVolando(entrada.getBooleanOr("Volando", false));
+        jugadoresPelea = EscaladoHidra.limitar(entrada.getIntOr("JugadoresPelea", 1));
         entrada.getIntArray("Hogar").ifPresent(h -> {
             if (h.length == 3) hogar = new Vec3(h[0] + 0.5, h[1], h[2] + 0.5);
         });

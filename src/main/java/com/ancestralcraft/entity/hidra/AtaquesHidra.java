@@ -172,7 +172,7 @@ final class AtaquesHidra {
         return hidra.position().distanceTo(arena) < 110 ? arena : hidra.hogar();
     }
 
-    private boolean enZona(Vec3 p) {
+    boolean enZona(Vec3 p) {
         if (centroPelea().equals(LimboArenaJefe.centro())) {
             return LimboArenaJefe.enArena(p);
         }

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "ancestralcraft:lingote_ancestral",
+  "base": "minecraft:netherite_sword",
+  "result": {
+    "id": "ancestralcraft:espada_ancestral"
+  },
+  "template": "minecraft:netherite_upgrade_smithing_template"
+}

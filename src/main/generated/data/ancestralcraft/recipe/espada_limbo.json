@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "ancestralcraft:escama_hidra",
+  "base": "ancestralcraft:espada_ancestral",
+  "result": {
+    "id": "ancestralcraft:espada_limbo"
+  },
+  "template": "ancestralcraft:plantilla_mejora_limbo"
+}

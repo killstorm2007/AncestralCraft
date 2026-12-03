@@ -147,6 +147,9 @@ public final class LimboSantuarioGenerator {
             level.setBlock(MARCADOR, Blocks.REINFORCED_DEEPSLATE.defaultBlockState(), FLAGS);
         }
 
+        LimboDecoracion.decorarSiNecesario(level);          // también mejora los Limbos ya construidos
+        LimboInteriores.decorarSiNecesario(level);
+
         ultimoNivelVerificado = new WeakReference<>(level);
     }
 
@@ -765,6 +768,10 @@ public final class LimboSantuarioGenerator {
 
     /** Cofre con el botín de la fortaleza, dejando siempre entre 8 y 12 huecos libres. */
     static void cofre(ServerLevel level, RandomSource random, int x, int y, int z) {
+        cofre(level, random, x, y, z, BOTIN_TORRE);
+    }
+
+    static void cofre(ServerLevel level, RandomSource random, int x, int y, int z, ResourceKey<LootTable> botin) {
         BlockPos pos = new BlockPos(x, y, z);
         level.setBlock(pos, Blocks.CHEST.defaultBlockState(), FLAGS);
         if (!(level.getBlockEntity(pos) instanceof ChestBlockEntity cofre)) return;
@@ -773,7 +780,7 @@ public final class LimboSantuarioGenerator {
                 .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(pos))
                 .create(LootContextParamSets.CHEST);
         List<ItemStack> objetos = new ArrayList<>(level.getServer().reloadableRegistries()
-                .getLootTable(BOTIN_TORRE).getRandomItems(params, random.nextLong()));
+                .getLootTable(botin).getRandomItems(params, random.nextLong()));
 
         int casillas = cofre.getContainerSize();
         int maxOcupadas = casillas - (8 + random.nextInt(5));
@@ -800,6 +807,27 @@ public final class LimboSantuarioGenerator {
     // PUENTES ESTILO FORTALEZA DEL NETHER Y TORRES DEL LAGO
     // =========================================================
 
+    /** Torres del lago, relativas al centro de la fortaleza. */
+    private static final int[][] TORRES_LAGO = {{DISTANCIA_TORRE_LAGO, 0}, {-DISTANCIA_TORRE_LAGO, 0}, {0, DISTANCIA_TORRE_LAGO},
+            {DISTANCIA_TORRE_LAGO, MEDIO_PATIO}, {-DISTANCIA_TORRE_LAGO, MEDIO_PATIO},
+            {DISTANCIA_TORRE_LAGO, -MEDIO_PATIO}, {-DISTANCIA_TORRE_LAGO, -MEDIO_PATIO},
+            {MEDIO_PATIO, DISTANCIA_TORRE_LAGO}, {-MEDIO_PATIO, DISTANCIA_TORRE_LAGO},
+            {MEDIO_PATIO, RAMAL_DZ}, {-MEDIO_PATIO, RAMAL_DZ}};
+
+    /** Todas las torres con pisos: {x, z, radio, altura}. */
+    static List<int[]> torres() {
+        List<int[]> lista = new ArrayList<>();
+        for (int sx : new int[]{-1, 1}) {
+            for (int sz : new int[]{-1, 1}) {
+                lista.add(new int[]{FORTALEZA_X + sx * MEDIO_PATIO, FORTALEZA_Z + sz * MEDIO_PATIO, RADIO_TORRE, ALTURA_TORRE});
+            }
+        }
+        for (int[] t : TORRES_LAGO) {
+            lista.add(new int[]{FORTALEZA_X + t[0], FORTALEZA_Z + t[1], RADIO_TORRE_LAGO, ALTURA_TORRE_LAGO});
+        }
+        return lista;
+    }
+
     private static void construirPuentesYTorresDelLago(ServerLevel level, RandomSource random) {
         int zMuro = FORTALEZA_Z - MEDIO_PATIO;
         int d = DISTANCIA_TORRE_LAGO;
@@ -808,10 +836,7 @@ public final class LimboSantuarioGenerator {
         // Puente principal: desde la orilla norte (fin del corredor sur) hasta la puerta.
         construirPuente(level, random, true, FORTALEZA_X, FIN_CAMINO_SUR_Z, zMuro - 1);
 
-        // Torres del lago, relativas al centro de la fortaleza.
-        int[][] torres = {{d, 0}, {-d, 0}, {0, d}, {d, m}, {-d, m}, {d, -m}, {-d, -m},
-                {m, d}, {-m, d}, {m, RAMAL_DZ}, {-m, RAMAL_DZ}};
-        for (int[] t : torres) {
+        for (int[] t : TORRES_LAGO) {
             construirTorre(level, random, FORTALEZA_X + t[0], FORTALEZA_Z + t[1], r, ALTURA_TORRE_LAGO);
         }
 
@@ -2020,7 +2045,8 @@ public final class LimboSantuarioGenerator {
     static void ponerMasivo(ServerLevel level, int x, int y, int z, BlockState estado) {
         BlockPos pos = new BlockPos(x, y, z);
         if (level.getBlockState(pos) != estado) {
-            level.setBlock(pos, estado, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+            // Sin efectos al quitar cofres: si no, soltarían todo su contenido por el suelo.
+            level.setBlock(pos, estado, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_SKIP_BLOCK_ENTITY_SIDEEFFECTS);
         }
     }
 

@@ -317,6 +317,9 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         "pico_ancestral"
                 );
 
+                smithing(RecipeCategory.COMBAT, ModItems.ESPADA_ANCESTRAL, Items.NETHERITE_SWORD, "espada_ancestral");
+                smithingLimbo(RecipeCategory.COMBAT, ModItems.ESPADA_LIMBO, ModItems.ESPADA_ANCESTRAL, "espada_limbo");
+
                 smithingLimbo(
                         RecipeCategory.COMBAT,
                         ModItems.CASCO_LIMBO,

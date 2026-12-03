@@ -135,6 +135,9 @@ public class ModModelProvider extends FabricModelProvider {
                 ModelTemplates.FLAT_HANDHELD_ITEM
         );
 
+        itemModelGenerators.generateFlatItem(ModItems.ESPADA_ANCESTRAL, ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.ESPADA_LIMBO, ModelTemplates.FLAT_HANDHELD_ITEM);
+
         // Armadura ancestral
         itemModelGenerators.generateTrimmableItem(
                 ModItems.CASCO_ANCESTRAL,

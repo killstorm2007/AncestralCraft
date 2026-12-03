@@ -460,6 +460,30 @@ public class ModItems {
             )
     );
 
+    public static final Item ESPADA_ANCESTRAL = registerItem(
+            "espada_ancestral",
+            properties -> new EspadaAncestralItem(
+                    properties
+                            .sword(ModToolMaterials.ANCESTRAL, 5.0F, -2.4F)
+                            .rarity(Rarity.RARE)
+                            .fireResistant()
+                            .component(DataComponents.LORE, Descripciones.ESPADA_ANCESTRAL),
+                    false
+            )
+    );
+
+    public static final Item ESPADA_LIMBO = registerItem(
+            "espada_limbo",
+            properties -> new EspadaAncestralItem(
+                    properties
+                            .sword(ModToolMaterials.LIMBO, 6.0F, -2.4F)
+                            .rarity(Rarity.EPIC)
+                            .fireResistant()
+                            .component(DataComponents.LORE, Descripciones.ESPADA_LIMBO),
+                    true
+            )
+    );
+
     public static final Item SELLO_NEGRO = registerItem(
             "sello_negro",
             properties -> new Item(
@@ -547,6 +571,11 @@ public class ModItems {
                 .register(output -> output.accept(BOTAS_LIMBO));
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
                 .register(output -> output.accept(PICO_ANCESTRAL));
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT)
+                .register(output -> {
+                    output.accept(ESPADA_ANCESTRAL);
+                    output.accept(ESPADA_LIMBO);
+                });
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT)
                 .register(output -> output.accept(CORAZON_DEL_LIMBO));
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT)

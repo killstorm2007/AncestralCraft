@@ -52,6 +52,10 @@ public class ModItemTagsProvider extends FabricTagsProvider.ItemTagsProvider {
         tag(ItemTags.FOOT_ARMOR)
                 .add(ModItems.getRK(ModItems.BOTAS_LIMBO));
 
+        tag(ItemTags.SWORDS)
+                .add(ModItems.getRK(ModItems.ESPADA_ANCESTRAL))
+                .add(ModItems.getRK(ModItems.ESPADA_LIMBO));
+
         tag(ItemTags.PICKAXES)
                 .add(ModItems.getRK(ModItems.PICO_ANCESTRAL));
     }

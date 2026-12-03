@@ -16,6 +16,9 @@ import net.minecraft.util.Mth;
 /** Gárgola, generada desde blockbench/gargola.bbmodel. Dormida se queda en su pose de estatua. */
 public class GargolaModel extends EntityModel<GargolaRenderState> {
 
+    /** Inclinación del cuerpo en la postura base (posada). */
+    private static final float CUERPO_REPOSO = -0.3142F;
+
     private final ModelPart cabeza;
     private final ModelPart cuerpo;
     private final ModelPart cola;
@@ -116,5 +119,15 @@ public class GargolaModel extends EntityModel<GargolaRenderState> {
         piernaDer.xRot += 0.4F + Mth.sin(t * 0.15F) * 0.1F;
         piernaIzq.xRot += 0.4F + Mth.sin(t * 0.15F + 1.5F) * 0.1F;
         cabeza.zRot += Mth.sin(t * 0.05F) * 0.15F;
+        seguirCadera(piernaDer, 2.5F);
+        seguirCadera(piernaIzq, -2.5F);
+    }
+
+    /** Las patas cuelgan de la raíz: aquí se enganchan a la cadera para que no se separen al inclinarse el cuerpo. */
+    private void seguirCadera(ModelPart pierna, float lado) {
+        float giro = cuerpo.xRot - CUERPO_REPOSO;
+        float c = Mth.cos(giro);
+        float s = Mth.sin(giro);
+        pierna.setPos(cuerpo.x + lado, cuerpo.y + 2F * c - s, cuerpo.z + 2F * s + c);
     }
 }

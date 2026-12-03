@@ -43,22 +43,22 @@ public final class LimboAtalayaGenerator {
     // Isla y atalaya
     public static final int ISLA_X = 0;
     public static final int ISLA_Z = LAGO_Z + 68;
-    private static final int RADIO_ISLA = 48;
-    private static final int RADIO_MESETA = 24;
+    private static final int RADIO_ISLA = 66;
+    static final int RADIO_MESETA = 38;
     /** Superficie (donde se pisa) de la meseta y de la planta baja de la atalaya. */
     public static final int BASE_ATALAYA_Y = 101;
-    public static final int RADIO_ATALAYA = 16;
-    static final double RADIO_NUCLEO = 4.5;
-    static final double RADIO_ESCALERA = 13.5;
+    public static final int RADIO_ATALAYA = 24;
+    static final double RADIO_NUCLEO = 5.5;
+    static final double RADIO_ESCALERA = 21.5;
     /** La escalera ocupa solo la franja exterior; dentro queda un anillo libre en cada piso. */
-    static final double RADIO_ESCALERA_INT = 8.5;
+    static final double RADIO_ESCALERA_INT = 16.0;
     public static final int SUBIDA_POR_VUELTA = 22;
     public static final int VUELTAS = 6;
     /** Superficie de la arena del jefe en la cima. */
     public static final int CIMA_Y = BASE_ATALAYA_Y + SUBIDA_POR_VUELTA * VUELTAS;
     public static final int RADIO_ARENA = 56;
-    /** Ancho angular del hueco por donde sube la escalera (1,6 rad = ~3,6 bloques de altura libre). */
-    static final double VENTANA_LLEGADA = 1.6;
+    /** Ancho angular del hueco por donde sube la escalera (1,4 rad = ~2,9 bloques de altura libre). */
+    static final double VENTANA_LLEGADA = 1.4;
     // Escalinata y paso roto
     private static final int ESCALINATA_MEDIO_ANCHO = 5;
     private static final int FIN_ESCALINATA_Z = ISLA_Z - RADIO_MESETA;
@@ -66,7 +66,11 @@ public final class LimboAtalayaGenerator {
     private static final int FIN_MUELLE_Z = FIN_TUNEL_Z + 12;
 
     /** Marcador de obra terminada (bajo la arena, dentro de la roca de la isla). */
-    private static final BlockPos MARCADOR = new BlockPos(ISLA_X, 3, ISLA_Z);
+    private static final BlockPos MARCADOR = new BlockPos(ISLA_X + 1, 3, ISLA_Z);
+    /** Marcador de la primera atalaya, más estrecha: si está, se derriba y se levanta la nueva. */
+    private static final BlockPos MARCADOR_ANTIGUO = new BlockPos(ISLA_X, 3, ISLA_Z);
+    /** Dónde se deja a quien esté en el lago mientras dura la obra: junto al pozo del cuarto del tesoro. */
+    private static final net.minecraft.world.phys.Vec3 REFUGIO = new net.minecraft.world.phys.Vec3(POZO_X + 0.5, SUELO_Y + 1, 337.5);
 
     private static final ArrayDeque<Runnable> TAREAS = new ArrayDeque<>();
     private static WeakReference<ServerLevel> nivelRevisado = new WeakReference<>(null);
@@ -91,9 +95,33 @@ public final class LimboAtalayaGenerator {
             }
             return;
         }
+        evacuar(level);
         long limite = System.nanoTime() + 20_000_000L;                         // 20 ms por tick
         while (!TAREAS.isEmpty() && System.nanoTime() < limite) {
             TAREAS.poll().run();
+        }
+    }
+
+    /** Nadie puede estar en el lago mientras se talla y se construye. */
+    private static void evacuar(ServerLevel level) {
+        for (net.minecraft.server.level.ServerPlayer p : List.copyOf(level.players())) {
+            double ex = (p.getX() - LAGO_X) / (RADIO_LAGO_X + 6);
+            double ez = (p.getZ() - LAGO_Z) / (RADIO_LAGO_Z + 6);
+            if (p.isSpectator() || ex * ex + ez * ez > 1) continue;
+            p.teleportTo(REFUGIO.x, REFUGIO.y, REFUGIO.z);
+            p.resetFallDistance();
+            p.sendSystemMessage(net.minecraft.network.chat.Component.literal("La atalaya se está reconstruyendo... vuelve en un par de minutos."), true);
+        }
+    }
+
+    /** Faroles, velas y calaveras que se soltaron al derribar la obra anterior (no toca objetos de jugadores). */
+    private static void limpiarRestos(ServerLevel level) {
+        net.minecraft.world.phys.AABB lago = new net.minecraft.world.phys.AABB(LAGO_X - RADIO_LAGO_X, 0, LAGO_Z - RADIO_LAGO_Z,
+                LAGO_X + RADIO_LAGO_X, level.getMaxY(), LAGO_Z + RADIO_LAGO_Z);
+        for (net.minecraft.world.entity.item.ItemEntity i : level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, lago,
+                i -> i.getItem().is(net.minecraft.world.item.Items.SOUL_LANTERN) || i.getItem().is(net.minecraft.tags.ItemTags.CANDLES)
+                        || i.getItem().is(net.minecraft.world.item.Items.SKELETON_SKULL))) {
+            i.discard();
         }
     }
 
@@ -107,6 +135,10 @@ public final class LimboAtalayaGenerator {
 
     private static void planificar(ServerLevel level) {
         semilla = level.getSeed() ^ 0x41544C41L;
+        if (level.getBlockState(MARCADOR_ANTIGUO).is(Blocks.REINFORCED_DEEPSLATE)) {
+            AncestralCraft.LOGGER.info("Hay una atalaya antigua: se sustituye por la nueva, más amplia.");
+            LimboArenaJefe.cancelar(level);
+        }
         LimboNoise ruido = new LimboNoise(semilla);
         AncestralCraft.LOGGER.info("Construyendo el gran lago y la atalaya en segundo plano...");
 
@@ -138,7 +170,15 @@ public final class LimboAtalayaGenerator {
             final int[] isla = ISLAS[i];
             tarea(level, 9600 + i, r -> construirIslaAerea(level, r, ruido, isla));
         }
+        tarea(level, 9700, r -> LimboAtalayaDecoracion.plaza(level, r));
+        tarea(level, 9701, r -> LimboAtalayaDecoracion.ladera(level, r));
+        tarea(level, 9710, r -> LimboAtalayaDecoracion.vestibulo(level, r));
+        for (int n = 1; n < VUELTAS; n++) {
+            final int fn = n;
+            tarea(level, 9710 + n, r -> LimboAtalayaDecoracion.piso(level, r, fn));
+        }
         tarea(level, 9999, r -> {
+            limpiarRestos(level);
             level.setBlock(MARCADOR, Blocks.REINFORCED_DEEPSLATE.defaultBlockState(), 2);
             AncestralCraft.LOGGER.info("Gran lago y atalaya terminados (cima en Y={}).", CIMA_Y);
         });
@@ -161,8 +201,8 @@ public final class LimboAtalayaGenerator {
             // Dentro del piso, donde pasa el jugador (lejos del hueco por donde llega la escalera).
             for (int q = 0; q < 3; q++) {
                 double ang = q * Math.PI / 2 + Math.PI / 4;
-                lista.add(new BlockPos(ISLA_X + (int) Math.round(Math.sin(ang) * 11), y - 1,
-                        ISLA_Z - (int) Math.round(Math.cos(ang) * 11)));
+                lista.add(new BlockPos(ISLA_X + (int) Math.round(Math.sin(ang) * 9), y - 1,
+                        ISLA_Z - (int) Math.round(Math.cos(ang) * 9)));
             }
         }
         return lista;
@@ -204,14 +244,14 @@ public final class LimboAtalayaGenerator {
     /** Punto libre al azar sobre un descansillo (n = 0 es la planta baja), lejos de la llegada de la escalera. */
     public static BlockPos puntoEnDescansillo(RandomSource random, int n) {
         double ang = 0.6 + random.nextDouble() * (2 * Math.PI - 0.6 - VENTANA_LLEGADA - 0.2);
-        double rr = RADIO_NUCLEO + 3 + random.nextDouble() * 5;
+        double rr = RADIO_NUCLEO + 2 + random.nextDouble() * 6;
         return new BlockPos(ISLA_X + (int) Math.round(Math.sin(ang) * rr), BASE_ATALAYA_Y + n * SUBIDA_POR_VUELTA,
                 ISLA_Z - (int) Math.round(Math.cos(ang) * rr));
     }
 
     /** Punto en la plaza frente a la puerta de la atalaya. */
     public static BlockPos puntoEnPlaza(RandomSource random) {
-        return new BlockPos(ISLA_X + random.nextInt(11) - 5, BASE_ATALAYA_Y, ISLA_Z - RADIO_ATALAYA - 3 - random.nextInt(4));
+        return new BlockPos(ISLA_X + random.nextInt(9) - 4, BASE_ATALAYA_Y, ISLA_Z - RADIO_ATALAYA - 3 - random.nextInt(9));
     }
 
     // =========================================================
@@ -476,13 +516,25 @@ public final class LimboAtalayaGenerator {
         escaleraEspiral(level, ISLA_X, ISLA_Z, RADIO_ESCALERA_INT, RADIO_ESCALERA, BASE_ATALAYA_Y + k * SUBIDA_POR_VUELTA,
                 SUBIDA_POR_VUELTA, 1.0, 0.0,
                 Blocks.DEEPSLATE_TILES.defaultBlockState(), Blocks.DEEPSLATE_TILE_SLAB.defaultBlockState());
+        // Macizo bajo los primeros peldaños, donde no cabría nadie de pie.
+        int base = BASE_ATALAYA_Y + k * SUBIDA_POR_VUELTA;
+        int re = (int) Math.ceil(RADIO_ESCALERA);
+        for (int dx = -re; dx <= re; dx++) {
+            for (int dz = -re; dz <= re; dz++) {
+                double d = Math.sqrt(dx * dx + dz * dz);
+                double ang = anguloNorte(dx, dz);
+                if (d < RADIO_ESCALERA_INT || d > RADIO_ESCALERA || ang > 1.2) continue;
+                int hasta = (int) Math.floor(Math.round((base + SUBIDA_POR_VUELTA * ang / (2 * Math.PI)) * 2.0) / 2.0) - 2;
+                for (int y = base; y < hasta; y++) poner(level, ISLA_X + dx, y, ISLA_Z + dz, Blocks.DEEPSLATE_BRICKS.defaultBlockState());
+            }
+        }
         // Faroles en el núcleo a lo largo de la vuelta.
         for (int q = 0; q < 4; q++) {
-            double ang = q * Math.PI / 2 + Math.PI / 4;
+            double ang = q * Math.PI / 2;
             int y = BASE_ATALAYA_Y + k * SUBIDA_POR_VUELTA + (int) Math.round(SUBIDA_POR_VUELTA * (ang / (2 * Math.PI))) + 3;
             // Incrustado en la cara del núcleo, para que tenga apoyo.
-            int x = ISLA_X + (int) Math.round(Math.sin(ang) * 4);
-            int z = ISLA_Z - (int) Math.round(Math.cos(ang) * 4);
+            int x = ISLA_X + (int) Math.round(Math.sin(ang) * (RADIO_NUCLEO - 0.5));
+            int z = ISLA_Z - (int) Math.round(Math.cos(ang) * (RADIO_NUCLEO - 0.5));
             poner(level, x, y, z, Blocks.SOUL_LANTERN.defaultBlockState());
         }
         // Baranda en el borde interior de la escalera (da al hueco central), menos al arrancar la vuelta,
@@ -493,7 +545,7 @@ public final class LimboAtalayaGenerator {
                 double d = Math.sqrt(dx * dx + dz * dz);
                 if (d < RADIO_ESCALERA_INT || d >= RADIO_ESCALERA_INT + 1) continue;
                 double ang = anguloNorte(dx, dz);
-                if (ang < 0.6) continue;
+                if (ang < 0.45) continue;
                 double sup = Math.round((BASE_ATALAYA_Y + k * SUBIDA_POR_VUELTA + SUBIDA_POR_VUELTA * ang / (2 * Math.PI)) * 2.0) / 2.0;
                 poner(level, ISLA_X + dx, (int) Math.ceil(sup), ISLA_Z + dz, Blocks.DEEPSLATE_BRICK_WALL.defaultBlockState());
             }
@@ -519,8 +571,9 @@ public final class LimboAtalayaGenerator {
         int sup = BASE_ATALAYA_Y + n * SUBIDA_POR_VUELTA;
         boolean cima = n == VUELTAS;
         if (cima) return;                                                          // la cima es la arena
-        for (int dx = -14; dx <= 14; dx++) {
-            for (int dz = -14; dz <= 14; dz++) {
+        int interior = RADIO_ATALAYA - 2;
+        for (int dx = -interior; dx <= interior; dx++) {
+            for (int dz = -interior; dz <= interior; dz++) {
                 double d = Math.sqrt(dx * dx + dz * dz);
                 if (d <= RADIO_NUCLEO || d > RADIO_ATALAYA - 2) continue;
                 double ang = anguloNorte(dx, dz);
@@ -529,7 +582,7 @@ public final class LimboAtalayaGenerator {
                 int z = ISLA_Z + dz;
                 if (llegada) {
                     // Baranda a lo largo del borde del hueco (el lado por donde no se sube).
-                    if (ang < 2 * Math.PI - VENTANA_LLEGADA + 0.12) {
+                    if (ang < 2 * Math.PI - VENTANA_LLEGADA + 0.06) {
                         poner(level, x, sup, z, Blocks.DEEPSLATE_BRICK_WALL.defaultBlockState());
                     }
                     continue;
@@ -611,12 +664,13 @@ public final class LimboAtalayaGenerator {
             }
         }
         // Baranda alrededor del hueco de llegada.
-        for (int dx = -14; dx <= 14; dx++) {
-            for (int dz = -14; dz <= 14; dz++) {
+        int hueco = (int) Math.ceil(RADIO_ESCALERA);
+        for (int dx = -hueco; dx <= hueco; dx++) {
+            for (int dz = -hueco; dz <= hueco; dz++) {
                 double d = Math.sqrt(dx * dx + dz * dz);
                 if (d <= RADIO_ESCALERA_INT - 0.5 || d > RADIO_ESCALERA) continue;
                 double ang = anguloNorte(dx, dz);
-                if (ang > 2 * Math.PI - VENTANA_LLEGADA - 0.15 && ang <= 2 * Math.PI - VENTANA_LLEGADA) {
+                if (ang > 2 * Math.PI - VENTANA_LLEGADA - 0.07 && ang <= 2 * Math.PI - VENTANA_LLEGADA) {
                     poner(level, ISLA_X + dx, CIMA_Y, ISLA_Z + dz, Blocks.DEEPSLATE_BRICK_WALL.defaultBlockState());
                 }
             }
@@ -634,8 +688,8 @@ public final class LimboAtalayaGenerator {
         // Cuatro grandes braseros y cuatro obeliscos.
         for (int q = 0; q < 4; q++) {
             double ang = Math.PI / 4 + q * Math.PI / 2;
-            int bx = ISLA_X + (int) Math.round(Math.sin(ang) * 18);
-            int bz = ISLA_Z - (int) Math.round(Math.cos(ang) * 18);
+            int bx = ISLA_X + (int) Math.round(Math.sin(ang) * 26);
+            int bz = ISLA_Z - (int) Math.round(Math.cos(ang) * 26);
             for (int ddx = -1; ddx <= 1; ddx++) {
                 for (int ddz = -1; ddz <= 1; ddz++) {
                     poner(level, bx + ddx, CIMA_Y, bz + ddz, Blocks.CHISELED_DEEPSLATE.defaultBlockState());

@@ -267,6 +267,44 @@ public final class Descripciones {
             punto("Se repara con Lingote Ancestral", GRIS)
     );
 
+    public static final ItemLore ESPADA_ANCESTRAL = lore(
+            ambiente("Su filo corta incluso lo que no toca."),
+            vacio(),
+            texto("Clic derecho: Tajo ancestral", VERDE),
+            punto("Media luna que atraviesa enemigos", BLANCO),
+            stat("Daño", "10", BLANCO),
+            stat("Alcance", "12 bloques", BLANCO),
+            stat("Espera", "6 s", BLANCO),
+            vacio(),
+            punto("Doble daño a las cabezas de la Hidra", ORO),
+            stat("Durabilidad", "3000", BLANCO),
+            punto("No se quema en fuego ni lava", GRIS),
+            punto("Se repara con Lingote Ancestral", GRIS),
+            vacio(),
+            texto("Mejórala a Espada del Limbo con la", MORADO),
+            texto("Plantilla del Limbo y Escama de Hidra.", MORADO)
+    );
+
+    public static final ItemLore ESPADA_LIMBO = lore(
+            ambiente("La Hidra aún muerde desde dentro del acero."),
+            vacio(),
+            texto("Clic derecho: Tajo del Limbo", VERDE),
+            stat("Daño", "14", BLANCO),
+            stat("Alcance", "16 bloques", BLANCO),
+            stat("Espera", "6 s", BLANCO),
+            vacio(),
+            texto("Agachado + clic derecho: Cabezas de la Hidra", AQUA),
+            punto("3 cabezas muerden a los monstruos cercanos", BLANCO),
+            stat("Duración", "10 s", BLANCO),
+            stat("Espera", "30 s", BLANCO),
+            vacio(),
+            punto("Doble daño a las cabezas de la Hidra", ORO),
+            punto("y quema sus muñones al cortarlas", ORO),
+            stat("Durabilidad", "5000", BLANCO),
+            punto("No se quema en fuego ni lava", GRIS),
+            punto("Se repara con Ceniza del Limbo", GRIS)
+    );
+
     public static final ItemLore BOLSA = lore(
             ambiente("Cabe más dentro que fuera."),
             vacio(),

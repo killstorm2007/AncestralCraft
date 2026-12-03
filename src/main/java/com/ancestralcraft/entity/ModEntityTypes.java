@@ -216,6 +216,28 @@ public final class ModEntityTypes {
                             .noSave()
             );
 
+    public static final EntityType<com.ancestralcraft.entity.espada.TajoEntity> TAJO =
+            registrar(
+                    entityKey("tajo"),
+                    EntityType.Builder.<com.ancestralcraft.entity.espada.TajoEntity>of(com.ancestralcraft.entity.espada.TajoEntity::new, MobCategory.MISC)
+                            .sized(0.6F, 0.3F)
+                            .clientTrackingRange(6)
+                            .updateInterval(1)
+                            .noSave()
+                            .noSummon()
+            );
+
+    public static final EntityType<com.ancestralcraft.entity.espada.CabezaEspectralEntity> CABEZA_ESPECTRAL =
+            registrar(
+                    entityKey("cabeza_espectral"),
+                    EntityType.Builder.<com.ancestralcraft.entity.espada.CabezaEspectralEntity>of(com.ancestralcraft.entity.espada.CabezaEspectralEntity::new, MobCategory.MISC)
+                            .sized(0.6F, 0.6F)
+                            .clientTrackingRange(6)
+                            .updateInterval(1)
+                            .noSave()
+                            .noSummon()
+            );
+
     public static final EntityType<ColosoEntity> COLOSO =
             registrar(
                     entityKey("coloso"),

@@ -56,7 +56,7 @@ def limpiar():
     c(L + "kill @e[tag=objetivo_prueba]")
 
 
-c(L + "forceload add -80 610 80 770")
+c(L + "forceload add -100 590 100 790")
 time.sleep(3)
 limpiar()
 time.sleep(1)
@@ -65,9 +65,9 @@ limpiar()
 # Arena: inicio, barrotes, doble inicio, aire libre.
 ok("iniciar", "invocada" in c("ancestralcraft hidra iniciar"))
 ok("doble iniciar bloqueado", "activa" in c("ancestralcraft hidra iniciar") and cuenta("@e[type=ancestralcraft:hidra,x=0,y=233,z=690,distance=..90]") == 1)
-ok("barrotes puestos", "passed" in c(L + "execute if block -6 232 682 minecraft:iron_bars"))
+ok("barrotes puestos", "passed" in c(L + "execute if block -13 232 677 minecraft:iron_bars"))
 ok("cielo abierto sobre la arena", "passed" in c(L + "execute if block 0 380 690 minecraft:air"))
-ok("isla aérea norte", "failed" in c(L + "execute if block 0 226 630 minecraft:air"))
+ok("isla aérea norte", "failed" in c(L + "execute if block 0 226 614 minecraft:air"))
 time.sleep(4)
 ok("8 cabezas", cuenta("@e[type=ancestralcraft:hidra_cabeza,x=0,y=233,z=690,distance=..90]") == 8)
 ok("vida 500", num(c(L + "data get entity " + H + " Health")) == 500.0)
@@ -102,7 +102,7 @@ time.sleep(3)
 ok("escamas en el centro", cuenta('@e[type=item,x=0,y=233,z=690,distance=..90,nbt={Item:{id:"ancestralcraft:escama_hidra"}}]') == 1)
 ok("cabeza trofeo", cuenta('@e[type=item,x=0,y=233,z=690,distance=..90,nbt={Item:{id:"ancestralcraft:cabeza_hidra"}}]') == 1)
 ok("sin cabezas huérfanas", cuenta("@e[type=ancestralcraft:hidra_cabeza,x=0,y=233,z=690,distance=..90]") == 0)
-ok("barrotes quitados", "failed" in c(L + "execute if block -6 232 682 minecraft:iron_bars"))
+ok("barrotes quitados", "failed" in c(L + "execute if block -13 232 677 minecraft:iron_bars"))
 ok("enfriamiento", "enfriamiento" in c("ancestralcraft hidra iniciar respetar_enfriamiento"))
 
 # Ataques con hidra quieta (NoAI) y objetivo de prueba.
@@ -137,4 +137,16 @@ for _ in range(10):
         prev = h
 ok("garras 27", garras)
 limpiar()
+# Escalado por jugadores (valor guardado en la hidra, sin jugadores reales).
+for n, cuerpo, cabeza in ((1, 480.0, 30.0), (4, 492.86, 44.21)):
+    c(L + "summon ancestralcraft:hidra 0 233 690 {NoAI:1b,JugadoresPelea:%d}" % n)
+    time.sleep(2)
+    c(L + "damage " + H + " 100 minecraft:magic")
+    c(L + "damage @e[type=ancestralcraft:hidra_cabeza,limit=1,x=0,y=233,z=690,distance=..90] 30 minecraft:player_attack")
+    v = num(c(L + "data get entity " + H + " Health"))
+    r = c(L + "data get entity " + H + " Cabezas")
+    ok("escalado cuerpo %d" % n, v is not None and abs(v - cuerpo) < 0.1, str(v))
+    ok("escalado cabeza %d" % n, str(round(cabeza * 100)) in r, r[-120:])
+    limpiar()
+    time.sleep(1)
 print("FALLOS:", fallos)

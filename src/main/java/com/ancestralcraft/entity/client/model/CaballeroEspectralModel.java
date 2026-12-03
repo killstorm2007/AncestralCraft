@@ -1,6 +1,8 @@
 package com.ancestralcraft.entity.client.model;
 
 import com.ancestralcraft.entity.client.animation.CaballeroEspectralAnimations;
+import com.ancestralcraft.entity.client.animation.Empunadura;
+import com.ancestralcraft.entity.client.animation.Empunadura.Postura;
 import com.ancestralcraft.entity.client.state.CaballeroEspectralRenderState;
 import net.minecraft.client.animation.KeyframeAnimation;
 import net.minecraft.client.model.EntityModel;
@@ -12,9 +14,16 @@ import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
+import org.joml.Matrix3f;
+import org.joml.Vector3f;
+
+import static com.ancestralcraft.entity.client.animation.Empunadura.postura;
 
 /** Caballero espectral, generado desde blockbench/caballero_espectral.bbmodel. */
 public class CaballeroEspectralModel extends EntityModel<CaballeroEspectralRenderState> {
+
+    /** Centro del guantelete derecho dentro del brazo. */
+    private static final Vector3f MANO = new Vector3f(1F, 11.5F, 0F);
 
     private final ModelPart cabeza;
     private final ModelPart cuerpo;
@@ -25,6 +34,21 @@ public class CaballeroEspectralModel extends EntityModel<CaballeroEspectralRende
     private final KeyframeAnimation idle;
     private final KeyframeAnimation caminar;
     private final KeyframeAnimation ataque;
+
+    /**
+     * Golpe de alabarda: la alza junto a la cabeza, la descarga al frente a dos manos y la recoge.
+     * Los brazos son de una pieza, así que el centro de cada postura es la dirección del brazo derecho.
+     */
+    private static final Postura[] GOLPE = {
+            postura(0.00, 0.16, 0.74, -0.65, 0.04, -1, -0.04, 0, 0, -1, 1.5, 0),
+            postura(0.26, 0.10, -0.25, -0.96, 0.22, -0.86, 0.40, 0, -0.4, -1, 3, 0),
+            postura(0.34, 0.10, -0.32, -0.94, 0.22, -0.82, 0.50, 0, -0.5, -1, 3, 0),
+            postura(0.42, -0.05, 0.10, -0.98, 0.05, -0.60, -0.80, 0, 0.7, -0.7, 14.5, 0.6),
+            postura(0.50, -0.25, 0.42, -0.88, -0.15, -0.12, -0.98, 0, 1, 0.1, 14.5, 1),
+            postura(0.60, -0.25, 0.46, -0.86, -0.18, -0.10, -0.97, 0, 1, 0.1, 14.5, 1),
+            postura(0.76, 0.02, 0.60, -0.80, 0.05, -0.75, -0.66, 0, 0.6, -0.8, 12, 0.2),
+            postura(0.92, 0.16, 0.74, -0.65, 0.04, -1, -0.04, 0, 0, -1, 1.5, 0)
+    };
 
     public CaballeroEspectralModel(ModelPart root) {
         super(root);
@@ -103,12 +127,46 @@ public class CaballeroEspectralModel extends EntityModel<CaballeroEspectralRende
         capa.zRot += Mth.sin(t * 0.07F) * 0.04F;
         brazoIzq.xRot += Mth.sin(t * 0.06F + 1F) * 0.05F;
         brazoIzq.zRot += -0.05F - respiro * 0.03F;
-        brazoDer.zRot += 0.04F + respiro * 0.03F;
-        alabarda.xRot += Mth.sin(t * 0.05F) * 0.04F;
-        alabarda.zRot += Mth.sin(t * 0.07F + 2F) * 0.03F;
+        empunar(state, respiro, paso);
         // Sin nadie a quien mirar, la cabeza escudriña despacio a izquierda y derecha.
         if (Math.abs(state.yRot) < 2F) {
             cabeza.yRot += Mth.sin(t * 0.025F) * 0.35F;
         }
+    }
+
+    /** Adelanta el brazo derecho con la alabarda por delante del hombro; al golpear, la izquierda ayuda. */
+    private void empunar(CaballeroEspectralRenderState state, float respiro, float paso) {
+        float t = state.ageInTicks;
+        float segundo = state.ataque.isStarted() ? state.ataque.getTimeInMillis(t) / 1000F : 0F;
+        Postura p = Empunadura.en(GOLPE, segundo);
+        float compas = Mth.sin(state.walkAnimationPos * 0.6F) * paso * 0.05F;
+        Vector3f dirBrazo = new Vector3f(p.centro()).normalize().rotateX(respiro * 0.02F + compas);
+        Matrix3f giroBrazo = Empunadura.orientacion(new Vector3f(dirBrazo).negate(), new Vector3f(1, 0, 0));
+        Empunadura.girar(brazoDer, giroBrazo);
+
+        Vector3f punta = new Vector3f(p.punta()).rotateX(Mth.sin(t * 0.05F) * 0.02F).rotateZ(Mth.sin(t * 0.07F + 2F) * 0.02F);
+        // El filo del hacha está en -z local: el eje X local es perpendicular a la punta y al filo.
+        Vector3f ladoArma = new Vector3f(punta).cross(p.hoja()).normalize();
+        Matrix3f giroArma = Empunadura.orientacion(punta, ladoArma);
+        Matrix3f aBrazo = giroBrazo.transpose(new Matrix3f());
+        Empunadura.girar(alabarda, new Matrix3f(aBrazo).mul(giroArma));
+        Vector3f origen = aBrazo.transform(new Vector3f(punta).mul(p.agarre())).add(MANO);
+        alabarda.setPos(origen.x, origen.y, origen.z);
+
+        if (p.apoyo() > 0) {
+            Vector3f mano = giroBrazo.transform(new Vector3f(MANO)).add(brazoDer.x, brazoDer.y, brazoDer.z);
+            apoyar(mano, punta, p.apoyo());
+        }
+    }
+
+    /** Lleva la mano izquierda al punto del asta que le queda justo a la distancia del brazo. */
+    private void apoyar(Vector3f mano, Vector3f punta, float peso) {
+        Vector3f o = new Vector3f(mano).sub(brazoIzq.x, brazoIzq.y, brazoIzq.z);
+        float b = o.dot(punta);
+        float disc = b * b - o.lengthSquared() + MANO.y * MANO.y;
+        float s = disc > 0 ? -b + Mth.sqrt(disc) : -b;
+        Vector3f dir = new Vector3f(punta).mul(Math.max(4.5F, s)).add(o).normalize();
+        Vector3f actual = new Vector3f(0, 1, 0).rotateX(brazoIzq.xRot).rotateY(brazoIzq.yRot).rotateZ(brazoIzq.zRot);
+        Empunadura.girar(brazoIzq, Empunadura.orientacion(actual.lerp(dir, peso).negate(), new Vector3f(1, 0, 0)));
     }
 }

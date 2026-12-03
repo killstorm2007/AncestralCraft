@@ -46,6 +46,8 @@ public class AncestralCraftClient implements ClientModInitializer {
         EntityRenderers.register(ModEntityTypes.HIDRA, com.ancestralcraft.entity.client.HidraRenderer::new);
         EntityRenderers.register(ModEntityTypes.HIDRA_CABEZA, net.minecraft.client.renderer.entity.NoopRenderer::new);
         EntityRenderers.register(ModEntityTypes.BOLA_ALIENTO_HIDRA, net.minecraft.client.renderer.entity.NoopRenderer::new);
+        EntityRenderers.register(ModEntityTypes.TAJO, com.ancestralcraft.entity.client.TajoRenderer::new);
+        EntityRenderers.register(ModEntityTypes.CABEZA_ESPECTRAL, com.ancestralcraft.entity.client.CabezaEspectralRenderer::new);
 
         AncestralCraft.LOGGER.info(
                 "Renderizadores de los fantasmas registrados."

@@ -1,5 +1,7 @@
 package com.ancestralcraft.entity.client.model;
 
+import com.ancestralcraft.entity.client.animation.Empunadura;
+import com.ancestralcraft.entity.client.animation.Empunadura.Postura;
 import com.ancestralcraft.entity.client.animation.ParcaAnimations;
 import com.ancestralcraft.entity.client.state.ParcaRenderState;
 import net.minecraft.client.animation.KeyframeAnimation;
@@ -12,6 +14,10 @@ import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
+import org.joml.Matrix3f;
+import org.joml.Vector3f;
+
+import static com.ancestralcraft.entity.client.animation.Empunadura.postura;
 
 /**
  * Modelo de la Parca, generado desde blockbench/parca.bbmodel.
@@ -24,10 +30,27 @@ public class ParcaModel extends EntityModel<ParcaRenderState> {
     private final ModelPart cuerpo;
     private final ModelPart falda;
     private final ModelPart guadana;
+    private final ModelPart brazoDer;
+    private final ModelPart antebrazoDer;
     private final ModelPart brazoIzq;
+    private final ModelPart antebrazoIzq;
     private final KeyframeAnimation idle;
     private final KeyframeAnimation caminar;
     private final KeyframeAnimation ataque;
+
+    /** Siega: alza la guadaña junto al hombro, la descarga al frente y la recoge. Nunca cruza el cuerpo. */
+    private static final Postura[] SIEGA = {
+            postura(0.00, 0, 4.5, -7.5, 0.70, -0.70, -0.05, 0.67, 0.74, 0, 4, 3),
+            postura(0.25, 3.5, -0.5, -7.5, 0.55, -0.82, 0.10, 0.3, 0.2, -1, 23.5, 3),
+            postura(0.33, 3.5, -1.0, -7.5, 0.55, -0.80, 0.14, 0.3, 0.2, -1, 23.5, 3),
+            postura(0.39, 2.5, 2.0, -6.2, 0.20, -0.50, -0.84, 0, 0.7, -0.7, 25, 2.2),
+            postura(0.46, 1.5, 4.3, -5.3, -0.30, -0.22, -0.93, -0.9, 0.4, 0.1, 25, 2.2),
+            postura(0.57, 1.5, 4.6, -5.3, -0.45, -0.20, -0.87, -0.9, 0.4, 0.1, 25, 2.2),
+            postura(0.68, 1.5, 4.4, -5.8, 0.10, -0.45, -0.88, 0.2, 0.8, -0.4, 25, 2.2),
+            postura(0.77, 1.0, 3.5, -7.0, 0.45, -0.75, -0.48, 0.5, 0.8, -0.2, 24, 3),
+            postura(0.85, 0.5, 4.0, -7.5, 0.65, -0.74, -0.15, 0.6, 0.8, -0.1, 10, 3),
+            postura(0.95, 0, 4.5, -7.5, 0.70, -0.70, -0.05, 0.67, 0.74, 0, 4, 3)
+    };
 
     public ParcaModel(ModelPart root) {
         super(root);
@@ -35,7 +58,10 @@ public class ParcaModel extends EntityModel<ParcaRenderState> {
         this.cuerpo = root.getChild("cuerpo");
         this.falda = cuerpo.getChild("falda");
         this.guadana = cuerpo.getChild("guadana");
+        this.brazoDer = cuerpo.getChild("brazo_der");
+        this.antebrazoDer = brazoDer.getChild("antebrazo_der");
         this.brazoIzq = cuerpo.getChild("brazo_izq");
+        this.antebrazoIzq = brazoIzq.getChild("antebrazo_izq");
         this.idle = ParcaAnimations.IDLE.bake(root);
         this.caminar = ParcaAnimations.CAMINAR.bake(root);
         this.ataque = ParcaAnimations.ATAQUE.bake(root);
@@ -111,8 +137,29 @@ public class ParcaModel extends EntityModel<ParcaRenderState> {
         cuerpo.y += Mth.sin(t * 0.07F) * 0.4F;
         falda.xRot += paso * 0.4F + Mth.sin(t * 0.11F) * 0.07F;
         falda.zRot += Mth.sin(t * 0.08F) * 0.05F;
-        guadana.zRot += Mth.sin(t * 0.045F) * 0.05F;
-        guadana.xRot += Mth.sin(t * 0.06F + 1F) * 0.04F;
-        brazoIzq.zRot += -0.04F + Mth.sin(t * 0.06F) * 0.05F;
+        empunar(state);
+    }
+
+    /** Coloca la guadaña y lleva las dos manos al mango. */
+    private void empunar(ParcaRenderState state) {
+        float t = state.ageInTicks;
+        float segundo = state.ataque.isStarted() ? state.ataque.getTimeInMillis(t) / 1000F : 0F;
+        Postura p = Empunadura.en(SIEGA, segundo);
+        // En reposo la guadaña pesa y se mece un poco; al andar, al compás del paso.
+        float vaiven = Mth.sin(t * 0.045F) * 0.04F + Mth.sin(state.walkAnimationPos * 0.5F) * Math.min(1F, state.walkAnimationSpeed) * 0.05F;
+        Vector3f punta = new Vector3f(p.punta()).rotateZ(vaiven);
+        Matrix3f giro = Empunadura.orientacion(punta, new Vector3f(p.hoja()).rotateZ(vaiven));
+        Vector3f centro = new Vector3f(p.centro()).add(0, Mth.sin(t * 0.06F) * 0.3F, 0);
+        Vector3f origen = new Vector3f(punta).mul(p.agarre()).add(centro);
+        guadana.setPos(origen.x, origen.y, origen.z);
+        Empunadura.girar(guadana, giro);
+        Vector3f alta = new Vector3f(punta).mul(p.apoyo()).add(centro);
+        Vector3f baja = new Vector3f(punta).mul(-p.apoyo()).add(centro);
+        // El codo izquierdo sube al alzar la guadaña y el derecho al descargarla: así no se alinean con el mango.
+        float siega = Mth.clamp((-punta.z - 0.2F) * 2F, 0F, 1F);
+        Empunadura.brazo(brazoDer, antebrazoDer, 6F, 5.5F, alta,
+                new Vector3f(1F, 0.6F, 0.5F).lerp(new Vector3f(0.6F, -1F, 0.2F), siega));
+        Empunadura.brazo(brazoIzq, antebrazoIzq, 6F, 5.5F, baja,
+                new Vector3f(-1F, 0.6F, 0.5F).lerp(new Vector3f(-1F, -0.7F, 0.3F), Mth.clamp((p.agarre() - 5F) / 8F, 0F, 1F) * (1F - siega)));
     }
 }

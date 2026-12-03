@@ -317,8 +317,8 @@ public final class LimboEvents {
     private static void guardiasAtalaya(ServerLevel world) {
         int ix = LimboAtalayaGenerator.ISLA_X;
         int iz = LimboAtalayaGenerator.ISLA_Z;
-        AABB zona = new AABB(ix - 40, LimboAtalayaGenerator.BASE_ATALAYA_Y - 10, iz - 40,
-                ix + 40, LimboAtalayaGenerator.CIMA_Y + 10, iz + 40);
+        AABB zona = new AABB(ix - 48, LimboAtalayaGenerator.BASE_ATALAYA_Y - 10, iz - 48,
+                ix + 48, LimboAtalayaGenerator.CIMA_Y + 10, iz + 48);
         for (ServerPlayer player : world.players()) {
             if (!zona.contains(player.position()) || player.isSpectator()) continue;
             if (LimboArenaJefe.peleaActiva(world) && LimboArenaJefe.enArena(player.position())) continue;
@@ -328,7 +328,7 @@ public final class LimboEvents {
                 double y = player.getY() - LimboAtalayaGenerator.BASE_ATALAYA_Y;
                 double dx = player.getX() - ix;
                 double dz = player.getZ() - iz;
-                boolean dentro = dx * dx + dz * dz < 15 * 15 && y > -2;
+                boolean dentro = dx * dx + dz * dz < LimboAtalayaGenerator.RADIO_ATALAYA * LimboAtalayaGenerator.RADIO_ATALAYA && y > -2;
                 int n = -1;
                 BlockPos centro;
                 if (dentro) {
@@ -336,9 +336,9 @@ public final class LimboEvents {
                             (int) Math.round(y / LimboAtalayaGenerator.SUBIDA_POR_VUELTA)));
                     centro = new BlockPos(ix, LimboAtalayaGenerator.BASE_ATALAYA_Y + n * LimboAtalayaGenerator.SUBIDA_POR_VUELTA, iz);
                 } else {
-                    centro = new BlockPos(ix, LimboAtalayaGenerator.BASE_ATALAYA_Y, iz - LimboAtalayaGenerator.RADIO_ATALAYA - 5);
+                    centro = new BlockPos(ix, LimboAtalayaGenerator.BASE_ATALAYA_Y, iz - LimboAtalayaGenerator.RADIO_ATALAYA - 7);
                 }
-                AABB rellano = new AABB(centro).inflate(15, 4, 15).move(0, 2, 0);
+                AABB rellano = new AABB(centro).inflate(LimboAtalayaGenerator.RADIO_ATALAYA, 4, LimboAtalayaGenerator.RADIO_ATALAYA).move(0, 2, 0);
                 if (world.getEntitiesOfClass(CaballeroEspectralEntity.class, rellano, LimboEvents::esCaballero).size() < 2) {
                     for (int intento = 0; intento < 6; intento++) {
                         BlockPos p = n >= 0 ? LimboAtalayaGenerator.puntoEnDescansillo(world.getRandom(), n)

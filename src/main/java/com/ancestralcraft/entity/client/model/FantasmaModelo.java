@@ -76,7 +76,7 @@ public abstract class FantasmaModelo extends EntityModel<FantasmaNegroRenderStat
         cuerpo.xRot += avance * 0.3F + Mth.sin(t * 0.07F) * 0.04F;
         cuerpo.zRot += Mth.sin(t * 0.055F) * 0.06F;
         for (int i = 0; i < 3; i++) {
-            cola[i].xRot += Mth.sin(t * 0.13F - i * 0.9F) * (0.1F + i * 0.07F) + avance * (0.25F + i * 0.1F);
+            cola[i].xRot += Mth.sin(t * 0.13F - i * 0.9F) * (0.1F + i * 0.07F) + avance * 0.1F;
             cola[i].yRot += Mth.sin(t * 0.08F - i * 0.7F) * (0.08F + i * 0.05F);
         }
         for (int i = 0; i < 2; i++) {
@@ -86,7 +86,10 @@ public abstract class FantasmaModelo extends EntityModel<FantasmaNegroRenderStat
             antebrazos[i].xRot += -0.12F + Mth.sin(t * 0.11F + i * 2.0F) * 0.1F;
         }
         // Gemido: la boca se abre y cierra despacio, a veces más.
-        mandibula.xRot += 0.06F + Math.max(0F, Mth.sin(t * 0.045F)) * 0.22F;
+        // La mandíbula baja en vez de girar hacia fuera, para que no se despegue de la cara.
+        float boca = Math.max(0F, -mandibula.xRot) + Math.max(0F, Mth.sin(t * 0.045F)) * 0.22F;
+        mandibula.xRot = -boca * 0.2F;
+        mandibula.y += boca * 2.6F;
         cabeza.zRot += Mth.sin(t * 0.05F + 1F) * 0.07F;
         for (int i = 0; i < jirones.size(); i++) {
             jirones.get(i).zRot += Mth.sin(t * 0.15F + i * 1.3F) * 0.2F;

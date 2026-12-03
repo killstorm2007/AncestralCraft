@@ -45,6 +45,9 @@ public final class ModEntityModelLayers {
     public static final ModelLayerLocation HIDRA =
             new ModelLayerLocation(AncestralCraft.id("hidra"), "main");
 
+    public static final ModelLayerLocation TAJO =
+            new ModelLayerLocation(AncestralCraft.id("tajo"), "main");
+
     private ModEntityModelLayers() {
     }
 
@@ -77,6 +80,7 @@ public final class ModEntityModelLayers {
         ModelLayerRegistry.registerModelLayer(CABALLERO_ESPECTRAL, CaballeroEspectralModel::createLayer);
         ModelLayerRegistry.registerModelLayer(GARGOLA, GargolaModel::createLayer);
         ModelLayerRegistry.registerModelLayer(HIDRA, HidraModel::createLayer);
+        ModelLayerRegistry.registerModelLayer(TAJO, com.ancestralcraft.entity.client.TajoRenderer::createLayer);
 
     }
 }

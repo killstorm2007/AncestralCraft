@@ -1,5 +1,6 @@
 package com.ancestralcraft.entity.hidra;
 
+import com.ancestralcraft.item.custom.EspadaAncestralItem;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -90,7 +91,13 @@ public class HidraCabezaEntity extends Entity {
         if (e != EstadoCabezas.Estado.VIVA || fuente.is(DamageTypeTags.IS_FIRE)) {
             return false;
         }
-        cuerpo.danarCabeza(indice, fuente, cantidad);
+        // Cortacabezas: las espadas del mod hacen el doble de daño y la del Limbo cauteriza el corte.
+        ItemStack arma = fuente.getWeaponItem();
+        EspadaAncestralItem espada = arma != null && arma.getItem() instanceof EspadaAncestralItem esp ? esp : null;
+        cuerpo.danarCabeza(indice, fuente, espada == null ? cantidad : cantidad * 2);
+        if (espada != null && espada.quemaMunones() && estado() == EstadoCabezas.Estado.MUNON) {
+            cuerpo.quemarMunon(indice);
+        }
         return true;
     }
 

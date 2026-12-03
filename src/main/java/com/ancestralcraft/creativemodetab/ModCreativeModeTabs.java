@@ -30,6 +30,8 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.PIEDRA_ANCESTRAL);
                         output.accept(ModItems.BOLSA);
                         output.accept(ModItems.PICO_ANCESTRAL);
+                        output.accept(ModItems.ESPADA_ANCESTRAL);
+                        output.accept(ModItems.ESPADA_LIMBO);
                         output.accept(ModBlocks.BLOQUE_ANCESTRAL);
                         output.accept(ModItems.CORAZON_DEL_LIMBO);
                         output.accept(ModItems.ESENCIA_NEGRA);
