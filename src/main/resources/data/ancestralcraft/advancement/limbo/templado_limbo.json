@@ -5,10 +5,10 @@
       "id": "ancestralcraft:pechera_limbo"
     },
     "title": {
-      "text": "Templado en el Limbo"
+      "translate": "advancement.ancestralcraft.limbo.templado_limbo"
     },
     "description": {
-      "text": "Reúne las cuatro piezas de la armadura del Limbo, forjadas con escamas de Hidra."
+      "translate": "advancement.ancestralcraft.limbo.templado_limbo.desc"
     },
     "frame": "challenge",
     "show_toast": true,

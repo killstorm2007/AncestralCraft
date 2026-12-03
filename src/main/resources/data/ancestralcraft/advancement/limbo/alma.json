@@ -1,0 +1,30 @@
+{
+  "parent": "ancestralcraft:limbo/ecos",
+  "display": {
+    "icon": {
+      "id": "ancestralcraft:totem_alma"
+    },
+    "title": {
+      "translate": "advancement.ancestralcraft.limbo.alma"
+    },
+    "description": {
+      "translate": "advancement.ancestralcraft.limbo.alma.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "totem": {
+      "trigger": "minecraft:used_totem",
+      "conditions": {
+        "item": {
+          "items": [
+            "ancestralcraft:totem_alma"
+          ]
+        }
+      }
+    }
+  }
+}

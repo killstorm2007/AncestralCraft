@@ -5,10 +5,10 @@
       "id": "ancestralcraft:esencia_negra"
     },
     "title": {
-      "text": "Ecos del Limbo"
+      "translate": "advancement.ancestralcraft.limbo.ecos"
     },
     "description": {
-      "text": "Consigue una esencia de fantasma. Con ellas se forjan los sellos."
+      "translate": "advancement.ancestralcraft.limbo.ecos.desc"
     },
     "frame": "task",
     "show_toast": true,

@@ -5,14 +5,19 @@ import com.mojang.serialization.Codec;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.ChatFormatting;
+import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.Filterable;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.WrittenBookContent;
@@ -21,7 +26,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Códice Ancestral: libro escrito con la guía de progresión del mod (pistas, no soluciones).
+ * Códice Ancestral: guía del mod en un libro, con índice, capítulos y una página que sigue el progreso.
  * Cada jugador lo recibe una sola vez al entrar al mundo; con /codice puede pedir otro.
  */
 public final class CodiceAncestral {
@@ -34,6 +39,33 @@ public final class CodiceAncestral {
     private CodiceAncestral() {
     }
 
+    private static final String TITULO = "Códice Ancestral";
+    private static final String AUTOR = "Los Antiguos";
+    private static final String CLAVE = "codice.ancestralcraft.";
+
+    /** Capítulo de la guía: sus textos están en el idioma, en {@code codice.ancestralcraft.<id>}. */
+    private record Capitulo(String id, int paginas) {
+    }
+
+    private static final List<Capitulo> CAPITULOS = List.of(
+            new Capitulo("ancestral", 2),
+            new Capitulo("corazones", 1),
+            new Capitulo("parca", 1),
+            new Capitulo("limbo", 2),
+            new Capitulo("fantasmas", 1),
+            new Capitulo("alma", 2),
+            new Capitulo("sellos", 1),
+            new Capitulo("fortaleza", 2),
+            new Capitulo("atalaya", 1),
+            new Capitulo("hidra", 2),
+            new Capitulo("espadas", 1),
+            new Capitulo("templar", 1));
+
+    /** Logros que marca la página «Tu camino», en el orden en que suelen conseguirse. */
+    private static final List<String> CAMINO = List.of(
+            "espada_ancestral", "armadura_ancestral", "limbo/desterrado", "limbo/ecos", "limbo/alma", "limbo/cuatro_sellos",
+            "limbo/tesoro", "limbo/atalaya", "limbo/cazador_hidras", "limbo/leyenda");
+
     public static void register() {
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
             ServerPlayer jugador = handler.getPlayer();
@@ -42,82 +74,96 @@ public final class CodiceAncestral {
                 jugador.setAttached(RECIBIDO, true);
             }
         });
+        // Al abrirlo se actualiza: marca los pasos hechos y pone al día los códices de versiones anteriores.
+        UseItemCallback.EVENT.register((jugador, mundo, mano) -> {
+            ItemStack libro = jugador.getItemInHand(mano);
+            if (jugador instanceof ServerPlayer sp && esCodice(libro)) {
+                escribir(libro, sp);
+                sp.containerMenu.broadcastChanges();
+            }
+            return InteractionResult.PASS;
+        });
         CommandRegistrationCallback.EVENT.register((dispatcher, contexto, seleccion) -> dispatcher.register(
                 Commands.literal("codice").executes(c -> {
                     ServerPlayer jugador = c.getSource().getPlayerOrException();
                     dar(jugador);
-                    c.getSource().sendSuccess(() -> Component.literal("Recibes un Códice Ancestral."), false);
+                    c.getSource().sendSuccess(() -> Component.translatable("msg.ancestralcraft.codice_recibido"), false);
                     return 1;
                 })));
     }
 
     public static void dar(ServerPlayer jugador) {
-        ItemStack libro = crear();
+        ItemStack libro = new ItemStack(Items.WRITTEN_BOOK);
+        escribir(libro, jugador);
         if (!jugador.getInventory().add(libro)) {
             jugador.drop(libro, false, net.minecraft.util.Prediction.PREDICTED);
         }
     }
 
-    public static ItemStack crear() {
-        ItemStack libro = new ItemStack(Items.WRITTEN_BOOK);
+    private static boolean esCodice(ItemStack libro) {
+        WrittenBookContent w = libro.get(DataComponents.WRITTEN_BOOK_CONTENT);
+        return w != null && w.author().equals(AUTOR) && w.title().raw().equals(TITULO);
+    }
+
+    static void escribir(ItemStack libro, ServerPlayer jugador) {
         List<Filterable<Component>> paginas = new ArrayList<>();
-        for (Component p : paginas()) {
-            paginas.add(Filterable.passThrough(p));
+        paginas.add(Filterable.passThrough(indice()));
+        paginas.add(Filterable.passThrough(camino(jugador)));
+        for (Capitulo c : CAPITULOS) {
+            for (int n = 1; n <= c.paginas; n++) {
+                paginas.add(Filterable.passThrough(cabecera(CLAVE + c.id).append("\n\n")
+                        .append(negro(Component.translatable(CLAVE + c.id + "." + n)))));
+            }
         }
-        libro.set(DataComponents.WRITTEN_BOOK_CONTENT, new WrittenBookContent(
-                Filterable.passThrough("Códice Ancestral"), "Los Antiguos", 0, paginas, true));
-        return libro;
+        libro.set(DataComponents.WRITTEN_BOOK_CONTENT,
+                new WrittenBookContent(Filterable.passThrough(TITULO), AUTOR, 0, paginas, true));
+        libro.set(DataComponents.CUSTOM_NAME, Component.translatable(CLAVE + "titulo").withStyle(s -> s.withItalic(false)));
     }
 
-    private static List<Component> paginas() {
-        return List.of(
-                pagina("Códice Ancestral",
-                        "Quien lea esto ha despertado algo antiguo.\n\n"
-                                + "Estas páginas no dan respuestas: dan pistas. "
-                                + "El resto, viajero, tendrás que descubrirlo."),
-                pagina("I. Lo ancestral",
-                        "En los cofres de las ruinas más profundas (ciudades antiguas, bastiones, "
-                                + "cámaras de prueba) duerme la piedra ancestral.\n\n"
-                                + "Fundida en lingotes, forja un pico que parte la roca en 3×3, "
-                                + "una armadura y una bolsa sin fondo."),
-                pagina("II. Corazones",
-                        "Algunos cofres raros guardan Corazones Rojos: cada uno te da un corazón "
-                                + "más, para siempre.\n\n"
-                                + "Cuida lo que ganes. Hay lugares que se cobran la vida "
-                                + "de otra manera."),
-                pagina("III. La Parca",
-                        "Nunca rompas un lecho de descanso.\n\n"
-                                + "Dicen que quien lo hace atrae a la Parca, y que su guadaña no mata: "
-                                + "destierra. Al Limbo.\n\n"
-                                + "Si quieres ir... ya sabes cómo llamarla."),
-                pagina("IV. El Limbo",
-                        "Allí no se puede picar ni construir.\n\n"
-                                + "Su agua roba corazones: evítala.\n\n"
-                                + "Una luz rosa marca el camino al abismo: lánzate a él para volver.\n\n"
-                                + "Los fantasmas dejan esencias al caer."),
-                pagina("V. Los sellos",
-                        "Las esencias de cada color, unidas con ceniza, forman los cuatro sellos.\n\n"
-                                + "Tras el trono del palacio de la fortaleza hay cuatro altares "
-                                + "que los esperan. Las velas te dirán cuál va en cada uno."),
-                pagina("VI. La atalaya",
-                        "Más allá del muro, un gran lago y una atalaya vigilada por caballeros, "
-                                + "colosos y gárgolas de piedra.\n\n"
-                                + "En su cima, un sello en el suelo. Quien lo pise despertará "
-                                + "a la Hidra."),
-                pagina("VII. La Hidra",
-                        "Corta sus cabezas, pero no te detengas: los muñones vuelven a crecer.\n\n"
-                                + "El fuego cierra las heridas para siempre: mechero, carga ígnea, "
-                                + "flechas en llamas o aspecto ígneo.\n\n"
-                                + "Sus escamas templan la armadura del Limbo."),
-                pagina("VIII. Las espadas",
-                        "El lingote ancestral también afila la netherita: su tajo vuela, "
-                                + "y las cabezas de la Hidra lo temen.\n\n"
-                                + "Báñala después en escamas y las cabezas pelearán por ti. "
-                                + "Agáchate para llamarlas."));
+    private static MutableComponent negro(MutableComponent c) {
+        return c.withStyle(s -> s.withBold(false).withColor(ChatFormatting.BLACK).withUnderlined(false));
     }
 
-    private static Component pagina(String titulo, String texto) {
-        MutableComponent c = Component.literal(titulo + "\n\n").withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.BOLD);
-        return c.append(Component.literal(texto).withStyle(s -> s.withBold(false).withColor(ChatFormatting.BLACK)));
+    /** Título de página: al pulsarlo se vuelve al índice. */
+    private static MutableComponent cabecera(String clave) {
+        return Component.empty().append(Component.translatable(clave).withStyle(s -> s.withColor(ChatFormatting.DARK_PURPLE).withBold(true)
+                .withClickEvent(new ClickEvent.ChangePage(1))
+                .withHoverEvent(new HoverEvent.ShowText(Component.translatable(CLAVE + "volver")))));
+    }
+
+    private static Component indice() {
+        MutableComponent p = Component.empty().append(Component.translatable(CLAVE + "titulo")
+                .withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.BOLD));
+        p.append("\n").append(enlace("camino", 2));
+        int pagina = 3;
+        for (Capitulo c : CAPITULOS) {
+            p.append("\n").append(enlace(c.id, pagina));
+            pagina += c.paginas;
+        }
+        return p;
+    }
+
+    private static Component enlace(String id, int pagina) {
+        return Component.literal("• ").append(Component.translatable(CLAVE + id)).withStyle(s -> s.withColor(ChatFormatting.DARK_BLUE)
+                .withClickEvent(new ClickEvent.ChangePage(pagina))
+                .withHoverEvent(new HoverEvent.ShowText(Component.translatable(CLAVE + "intro"))));
+    }
+
+    /** Lista de pasos con los ya conseguidos marcados y el siguiente destacado; al pasar el cursor, la pista. */
+    private static Component camino(ServerPlayer jugador) {
+        MutableComponent p = cabecera(CLAVE + "camino");
+        boolean siguiente = true;
+        for (String paso : CAMINO) {
+            AdvancementHolder logro = jugador.level().getServer().getAdvancements().get(AncestralCraft.id(paso));
+            boolean hecho = logro != null && jugador.getAdvancements().getOrStartProgress(logro).isDone();
+            boolean toca = !hecho && siguiente;
+            if (toca) siguiente = false;
+            String clave = "advancement.ancestralcraft." + paso.replace('/', '.');
+            p.append("\n").append(Component.literal(hecho ? "✔ " : toca ? "➤ " : "○ ").append(Component.translatable(clave))
+                    .withStyle(s -> s.withBold(false)
+                            .withColor(hecho ? ChatFormatting.DARK_GREEN : toca ? ChatFormatting.DARK_RED : ChatFormatting.DARK_GRAY)
+                            .withHoverEvent(new HoverEvent.ShowText(Component.translatable(clave + ".desc")))));
+        }
+        return p.append("\n\n").append(negro(Component.translatable(CLAVE + "camino_intro")));
     }
 }

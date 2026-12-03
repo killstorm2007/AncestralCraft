@@ -5,10 +5,10 @@
       "id": "minecraft:red_bed"
     },
     "title": {
-      "text": "Desterrado"
+      "translate": "advancement.ancestralcraft.limbo.desterrado"
     },
     "description": {
-      "text": "La Parca te ha llevado al Limbo. Busca la luz rosa: lleva a la salida."
+      "translate": "advancement.ancestralcraft.limbo.desterrado.desc"
     },
     "frame": "task",
     "show_toast": true,

@@ -45,7 +45,7 @@ public final class LimboDiagnostico {
 
     private static int comandoRescatar(CommandContext<CommandSourceStack> c) {
         boolean tallo = LimboRescate.asegurarSalida(c.getSource().getLevel(), BlockPos.containing(c.getSource().getPosition()));
-        c.getSource().sendSuccess(() -> Component.literal(tallo ? "Rampa tallada." : "Sin cambios (no es un pozo, o no hay camino)."), false);
+        c.getSource().sendSuccess(() -> Component.translatable(tallo ? "msg.ancestralcraft.rampa_tallada" : "msg.ancestralcraft.rampa_nada"), false);
         return tallo ? 1 : 0;
     }
 

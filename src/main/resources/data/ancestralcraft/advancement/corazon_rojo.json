@@ -5,10 +5,10 @@
       "id": "ancestralcraft:corazon_rojo"
     },
     "title": {
-      "text": "El Poder Ancestral"
+      "translate": "advancement.ancestralcraft.corazon_rojo"
     },
     "description": {
-      "text": "Consume un Corazón Rojo"
+      "translate": "advancement.ancestralcraft.corazon_rojo.desc"
     },
     "frame": "challenge",
     "show_toast": true,

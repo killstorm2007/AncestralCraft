@@ -61,7 +61,7 @@ public final class LimboRescate {
         }
         ancla[2] = ahora;                                         // no repetir hasta dentro de otro rato
         if (asegurarSalida(level, player.blockPosition())) {
-            player.sendSystemMessage(Component.literal("Las almas abren un camino en la roca para sacarte del pozo."));
+            player.sendSystemMessage(Component.translatable("msg.ancestralcraft.rescate"));
         }
     }
 

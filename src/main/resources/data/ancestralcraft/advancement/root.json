@@ -4,10 +4,10 @@
       "id": "ancestralcraft:bolsa_ancestral"
     },
     "title": {
-      "text": "Bolsa Ancestral"
+      "translate": "advancement.ancestralcraft.root"
     },
     "description": {
-      "text": "Descubre los secretos de los objetos ancestrales"
+      "translate": "advancement.ancestralcraft.root.desc"
     },
     "background": "ancestralcraft:textures/block/bloque_ancestral.png",
     "frame": "task",

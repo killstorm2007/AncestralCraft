@@ -179,9 +179,7 @@ public final class LimboEvents {
         player.setDeltaMovement(0.0, 0.0, 0.0);
 
         player.sendSystemMessage(
-                net.minecraft.network.chat.Component.literal(
-                        "Has escapado del Limbo."
-                )
+                net.minecraft.network.chat.Component.translatable("msg.ancestralcraft.escapado")
         );
 
         AncestralCraft.LOGGER.info(

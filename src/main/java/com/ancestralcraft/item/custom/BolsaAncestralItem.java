@@ -34,7 +34,7 @@ public class BolsaAncestralItem extends Item {
 
                 @Override
                 public Component getDisplayName() {
-                    return Component.literal("Bolsa Ancestral");
+                    return Component.translatable("item.ancestralcraft.bolsa_ancestral");
                 }
 
                 @Override

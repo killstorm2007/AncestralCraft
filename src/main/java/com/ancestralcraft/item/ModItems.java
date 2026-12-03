@@ -293,7 +293,7 @@ public class ModItems {
                     properties
                             .stacksTo(64)
                             .rarity(Rarity.UNCOMMON)
-                            .component(DataComponents.LORE, Descripciones.esencia("Rojo", "Fantasma Rojo"))
+                            .component(DataComponents.LORE, Descripciones.esencia("rojo"))
             )
     );
 
@@ -302,7 +302,7 @@ public class ModItems {
                     properties
                             .stacksTo(64)
                             .rarity(Rarity.UNCOMMON)
-                            .component(DataComponents.LORE, Descripciones.esencia("Amarillo", "Fantasma Amarillo"))
+                            .component(DataComponents.LORE, Descripciones.esencia("amarillo"))
             )
     );
 
@@ -311,7 +311,7 @@ public class ModItems {
                     properties
                             .stacksTo(64)
                             .rarity(Rarity.UNCOMMON)
-                            .component(DataComponents.LORE, Descripciones.esencia("Blanco", "Fantasma Blanco"))
+                            .component(DataComponents.LORE, Descripciones.esencia("blanco"))
             )
     );
 
@@ -320,7 +320,7 @@ public class ModItems {
                     properties
                             .stacksTo(64)
                             .rarity(Rarity.UNCOMMON)
-                            .component(DataComponents.LORE, Descripciones.esencia("Negro", "Fantasma Negro"))
+                            .component(DataComponents.LORE, Descripciones.esencia("negro"))
             )
     );
 
@@ -490,7 +490,7 @@ public class ModItems {
                     properties
                             .stacksTo(1)
                             .rarity(Rarity.EPIC)
-                            .component(DataComponents.LORE, Descripciones.sello("Negro", 0x9A9AAA))
+                            .component(DataComponents.LORE, Descripciones.sello("negro", "esencia_negra", 0x9A9AAA))
             )
     );
 
@@ -500,7 +500,7 @@ public class ModItems {
                     properties
                             .stacksTo(1)
                             .rarity(Rarity.EPIC)
-                            .component(DataComponents.LORE, Descripciones.sello("Blanco", 0xF4F4FA))
+                            .component(DataComponents.LORE, Descripciones.sello("blanco", "esencia_blanca", 0xF4F4FA))
             )
     );
 
@@ -510,7 +510,7 @@ public class ModItems {
                     properties
                             .stacksTo(1)
                             .rarity(Rarity.EPIC)
-                            .component(DataComponents.LORE, Descripciones.sello("Rojo", 0xFF5555))
+                            .component(DataComponents.LORE, Descripciones.sello("rojo", "esencia_roja", 0xFF5555))
             )
     );
 
@@ -520,7 +520,7 @@ public class ModItems {
                     properties
                             .stacksTo(1)
                             .rarity(Rarity.EPIC)
-                            .component(DataComponents.LORE, Descripciones.sello("Amarillo", 0xFFE14D))
+                            .component(DataComponents.LORE, Descripciones.sello("amarillo", "esencia_amarilla", 0xFFE14D))
             )
     );
 

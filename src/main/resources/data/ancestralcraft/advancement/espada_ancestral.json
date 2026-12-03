@@ -1,0 +1,32 @@
+{
+  "parent": "ancestralcraft:root",
+  "display": {
+    "icon": {
+      "id": "ancestralcraft:espada_ancestral"
+    },
+    "title": {
+      "translate": "advancement.ancestralcraft.espada_ancestral"
+    },
+    "description": {
+      "translate": "advancement.ancestralcraft.espada_ancestral.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "espada": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ancestralcraft:espada_ancestral"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -239,21 +239,21 @@ public final class LimboArenaJefe {
         if (limbo == null) return 0;
         Estado e = estado(limbo);
         if (e.activa()) {
-            c.getSource().sendFailure(Component.literal("Ya hay una pelea activa"));
+            c.getSource().sendFailure(Component.translatable("msg.ancestralcraft.pelea_activa"));
             return 0;
         }
         if (limbo.getGameTime() < e.finEnfriamiento()) {
             if (respetarEnfriamiento) {
-                c.getSource().sendFailure(Component.literal("En enfriamiento"));
+                c.getSource().sendFailure(Component.translatable("msg.ancestralcraft.enfriamiento"));
                 return 0;
             }
             guardar(limbo, Estado.INICIAL);
         }
         if (!iniciar(limbo)) {
-            c.getSource().sendFailure(Component.literal("No se pudo invocar a la hidra"));
+            c.getSource().sendFailure(Component.translatable("msg.ancestralcraft.hidra_error"));
             return 0;
         }
-        c.getSource().sendSuccess(() -> Component.literal("Hidra invocada"), true);
+        c.getSource().sendSuccess(() -> Component.translatable("msg.ancestralcraft.hidra_invocada"), true);
         return Command.SINGLE_SUCCESS;
     }
 
@@ -267,7 +267,7 @@ public final class LimboArenaJefe {
         ServerLevel limbo = limbo(c);
         if (limbo == null) return 0;
         cancelar(limbo);
-        c.getSource().sendSuccess(() -> Component.literal("Arena reiniciada"), true);
+        c.getSource().sendSuccess(() -> Component.translatable("msg.ancestralcraft.arena_reiniciada"), true);
         return Command.SINGLE_SUCCESS;
     }
 }

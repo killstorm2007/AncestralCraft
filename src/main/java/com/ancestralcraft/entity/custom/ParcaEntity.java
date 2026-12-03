@@ -183,7 +183,7 @@ public class ParcaEntity extends Monster {
         BlockPos destino = LimboSantuarioGenerator.buscarPuntoAleatorio(limbo, this.getRandom());
 
         player.sendSystemMessage(
-                Component.literal("La Parca te ha desterrado al Limbo.")
+                Component.translatable("msg.ancestralcraft.desterrado")
         );
 
         player.teleportTo(

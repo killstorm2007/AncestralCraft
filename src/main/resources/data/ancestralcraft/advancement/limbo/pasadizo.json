@@ -1,14 +1,14 @@
 {
-  "parent": "ancestralcraft:limbo/cuatro_sellos",
+  "parent": "ancestralcraft:limbo/tesoro",
   "display": {
     "icon": {
       "id": "minecraft:soul_lantern"
     },
     "title": {
-      "text": "Más allá del trono"
+      "translate": "advancement.ancestralcraft.limbo.pasadizo"
     },
     "description": {
-      "text": "Cruza el pasadizo secreto hasta el gran lago. Al otro lado se alza la atalaya."
+      "translate": "advancement.ancestralcraft.limbo.pasadizo.desc"
     },
     "frame": "task",
     "show_toast": true,

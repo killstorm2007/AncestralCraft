@@ -214,7 +214,7 @@
                   ]
                 },
                 "minecraft:item_name": {
-                  "text": "Poción de Velocidad III"
+                  "translate": "item.ancestralcraft.pocion_velocidad"
                 }
               }
             }
@@ -238,7 +238,7 @@
                   ]
                 },
                 "minecraft:item_name": {
-                  "text": "Poción de Regeneración III"
+                  "translate": "item.ancestralcraft.pocion_regeneracion"
                 }
               }
             }
@@ -262,7 +262,7 @@
                   ]
                 },
                 "minecraft:item_name": {
-                  "text": "Poción de Curación Instantánea III"
+                  "translate": "item.ancestralcraft.pocion_curacion"
                 }
               }
             }

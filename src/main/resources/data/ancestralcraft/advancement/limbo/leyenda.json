@@ -1,0 +1,52 @@
+{
+  "parent": "ancestralcraft:limbo/templado_limbo",
+  "display": {
+    "icon": {
+      "id": "ancestralcraft:cabeza_hidra"
+    },
+    "title": {
+      "translate": "advancement.ancestralcraft.limbo.leyenda"
+    },
+    "description": {
+      "translate": "advancement.ancestralcraft.limbo.leyenda.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "equipo": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ancestralcraft:espada_limbo"
+            ]
+          },
+          {
+            "items": [
+              "ancestralcraft:casco_limbo"
+            ]
+          },
+          {
+            "items": [
+              "ancestralcraft:pechera_limbo"
+            ]
+          },
+          {
+            "items": [
+              "ancestralcraft:pantalones_limbo"
+            ]
+          },
+          {
+            "items": [
+              "ancestralcraft:botas_limbo"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -110,7 +110,7 @@ public final class LimboAtalayaGenerator {
             if (p.isSpectator() || ex * ex + ez * ez > 1) continue;
             p.teleportTo(REFUGIO.x, REFUGIO.y, REFUGIO.z);
             p.resetFallDistance();
-            p.sendSystemMessage(net.minecraft.network.chat.Component.literal("La atalaya se está reconstruyendo... vuelve en un par de minutos."), true);
+            p.sendSystemMessage(net.minecraft.network.chat.Component.translatable("msg.ancestralcraft.atalaya_obras"), true);
         }
     }
 

@@ -5,10 +5,10 @@
       "id": "ancestralcraft:pechera_ancestral"
     },
     "title": {
-      "text": "Armadura Ancestral"
+      "translate": "advancement.ancestralcraft.armadura_ancestral"
     },
     "description": {
-      "text": "Crea la Armadura Ancestral"
+      "translate": "advancement.ancestralcraft.armadura_ancestral.desc"
     },
     "frame": "challenge",
     "show_toast": true,
@@ -16,14 +16,30 @@
     "hidden": false
   },
   "criteria": {
-    "crear_bolsa": {
-      "trigger": "minecraft:recipe_crafted",
+    "armadura": {
+      "trigger": "minecraft:inventory_changed",
       "conditions": {
-        "recipes": [
-          "ancestralcraft:casco_ancestral",
-          "ancestralcraft:pechera_ancestral",
-          "ancestralcraft:pantalones_ancestrales",
-          "ancestralcraft:botas_ancestrales"
+        "items": [
+          {
+            "items": [
+              "ancestralcraft:casco_ancestral"
+            ]
+          },
+          {
+            "items": [
+              "ancestralcraft:pechera_ancestral"
+            ]
+          },
+          {
+            "items": [
+              "ancestralcraft:pantalones_ancestrales"
+            ]
+          },
+          {
+            "items": [
+              "ancestralcraft:botas_ancestrales"
+            ]
+          }
         ]
       }
     }

@@ -5,10 +5,10 @@
       "id": "minecraft:deepslate_bricks"
     },
     "title": {
-      "text": "Cima de la atalaya"
+      "translate": "advancement.ancestralcraft.limbo.atalaya"
     },
     "description": {
-      "text": "Sube a lo más alto de la atalaya. Pisa el sello central... si te atreves."
+      "translate": "advancement.ancestralcraft.limbo.atalaya.desc"
     },
     "frame": "goal",
     "show_toast": true,

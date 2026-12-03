@@ -43,6 +43,10 @@ public class CorazonRojoItem extends Item {
                 1.2F
         );
 
+        // No es un consumible de Minecraft: hay que avisar a mano para que cuente en los logros.
+        if (player instanceof net.minecraft.server.level.ServerPlayer jugador) {
+            net.minecraft.advancements.triggers.CriteriaTriggers.CONSUME_ITEM.trigger(jugador, stack);
+        }
         stack.shrink(1);
 
         return InteractionResult.SUCCESS;

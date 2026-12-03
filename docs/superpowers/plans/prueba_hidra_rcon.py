@@ -63,8 +63,8 @@ time.sleep(1)
 limpiar()
 
 # Arena: inicio, barrotes, doble inicio, aire libre.
-ok("iniciar", "invocada" in c("ancestralcraft hidra iniciar"))
-ok("doble iniciar bloqueado", "activa" in c("ancestralcraft hidra iniciar") and cuenta("@e[type=ancestralcraft:hidra,x=0,y=233,z=690,distance=..90]") == 1)
+ok("iniciar", "summoned" in c("ancestralcraft hidra iniciar"))
+ok("doble iniciar bloqueado", "active" in c("ancestralcraft hidra iniciar") and cuenta("@e[type=ancestralcraft:hidra,x=0,y=233,z=690,distance=..90]") == 1)
 ok("barrotes puestos", "passed" in c(L + "execute if block -13 232 677 minecraft:iron_bars"))
 ok("cielo abierto sobre la arena", "passed" in c(L + "execute if block 0 380 690 minecraft:air"))
 ok("isla aérea norte", "failed" in c(L + "execute if block 0 226 614 minecraft:air"))
@@ -103,7 +103,7 @@ ok("escamas en el centro", cuenta('@e[type=item,x=0,y=233,z=690,distance=..90,nb
 ok("cabeza trofeo", cuenta('@e[type=item,x=0,y=233,z=690,distance=..90,nbt={Item:{id:"ancestralcraft:cabeza_hidra"}}]') == 1)
 ok("sin cabezas huérfanas", cuenta("@e[type=ancestralcraft:hidra_cabeza,x=0,y=233,z=690,distance=..90]") == 0)
 ok("barrotes quitados", "failed" in c(L + "execute if block -13 232 677 minecraft:iron_bars"))
-ok("enfriamiento", "enfriamiento" in c("ancestralcraft hidra iniciar respetar_enfriamiento"))
+ok("enfriamiento", "cooldown" in c("ancestralcraft hidra iniciar respetar_enfriamiento"))
 
 # Ataques con hidra quieta (NoAI) y objetivo de prueba.
 limpiar()

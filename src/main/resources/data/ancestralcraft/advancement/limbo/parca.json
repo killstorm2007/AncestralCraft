@@ -1,0 +1,32 @@
+{
+  "parent": "ancestralcraft:limbo/desterrado",
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_hoe"
+    },
+    "title": {
+      "translate": "advancement.ancestralcraft.limbo.parca"
+    },
+    "description": {
+      "translate": "advancement.ancestralcraft.limbo.parca.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "parca": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "ancestralcraft:parca"
+          }
+        }
+      }
+    }
+  }
+}

@@ -5,10 +5,10 @@
       "id": "ancestralcraft:sello_amarillo"
     },
     "title": {
-      "text": "Los cuatro sellos"
+      "translate": "advancement.ancestralcraft.limbo.cuatro_sellos"
     },
     "description": {
-      "text": "Reúne los cuatro sellos. En el palacio de la fortaleza hay altares que los esperan."
+      "translate": "advancement.ancestralcraft.limbo.cuatro_sellos.desc"
     },
     "frame": "goal",
     "show_toast": true,

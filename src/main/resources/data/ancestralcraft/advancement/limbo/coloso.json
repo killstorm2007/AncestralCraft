@@ -1,0 +1,32 @@
+{
+  "parent": "ancestralcraft:limbo/pasadizo",
+  "display": {
+    "icon": {
+      "id": "minecraft:chiseled_deepslate"
+    },
+    "title": {
+      "translate": "advancement.ancestralcraft.limbo.coloso"
+    },
+    "description": {
+      "translate": "advancement.ancestralcraft.limbo.coloso.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "coloso": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "ancestralcraft:coloso"
+          }
+        }
+      }
+    }
+  }
+}

@@ -30,7 +30,6 @@ import static com.ancestralcraft.limbo.LimboSantuarioGenerator.*;
 public final class LimboAltares {
 
     private static final ResourceKey<Level> LIMBO = ResourceKey.create(Registries.DIMENSION, AncestralCraft.id("limbo"));
-    private static final String[] NOMBRES = {"Negro", "Blanco", "Rojo", "Amarillo"};
 
     private LimboAltares() {
     }
@@ -50,14 +49,14 @@ public final class LimboAltares {
 
             ItemStack enMano = player.getItemInHand(hand);
             if (lleno(level, i)) {
-                jugador.sendSystemMessage(Component.literal("Este altar ya tiene su sello."), true);
+                jugador.sendSystemMessage(Component.translatable("msg.ancestralcraft.altar_lleno"), true);
                 return InteractionResult.SUCCESS;
             }
             if (!enMano.is(sello(i))) {
-                String aviso = esSello(enMano)
-                        ? "Este altar rechaza ese sello. Pide el Sello " + NOMBRES[i] + "."
-                        : "Un hueco con forma de sello... las velas son de color " + COLORES_ALTAR[i] + ".";
-                jugador.sendSystemMessage(Component.literal(aviso), true);
+                Component aviso = esSello(enMano)
+                        ? Component.translatable("msg.ancestralcraft.altar_rechaza", nombreSello(i))
+                        : Component.translatable("msg.ancestralcraft.altar_vacio", Component.translatable("color.ancestralcraft." + COLORES_ALTAR[i]));
+                jugador.sendSystemMessage(aviso, true);
                 return InteractionResult.SUCCESS;
             }
 
@@ -130,7 +129,7 @@ public final class LimboAltares {
         level.playSound(null, h, SoundEvents.RESPAWN_ANCHOR_CHARGE, SoundSource.BLOCKS, 1.2F, 0.7F);
         int colocados = 0;
         for (int k = 0; k < ALTARES.length; k++) if (lleno(level, k)) colocados++;
-        avisar(level, h, "El Sello " + NOMBRES[i] + " arde en su altar (" + colocados + "/4).");
+        avisar(level, h, Component.translatable("msg.ancestralcraft.altar_arde", nombreSello(i), colocados));
     }
 
     private static void abrirPasadizo(ServerLevel level) {
@@ -147,13 +146,17 @@ public final class LimboAltares {
         level.sendParticles(ParticleTypes.SCULK_SOUL, centro.getX() + 0.5, centro.getY(), centro.getZ() + 0.5, 60, 1.2, 1.5, 0.6, 0.05);
         level.playSound(null, centro, SoundEvents.WARDEN_EMERGE, SoundSource.BLOCKS, 2.0F, 0.6F);
         level.playSound(null, centro, SoundEvents.RESPAWN_ANCHOR_DEPLETE.value(), SoundSource.BLOCKS, 2.0F, 0.5F);
-        avisar(level, centro, "El muro tras el trono se desmorona... un pasadizo desciende hacia las profundidades.");
+        avisar(level, centro, Component.translatable("msg.ancestralcraft.pasadizo"));
     }
 
-    private static void avisar(ServerLevel level, BlockPos pos, String texto) {
+    private static Component nombreSello(int i) {
+        return Component.translatable("item.ancestralcraft.sello_" + COLORES_ALTAR[i]);
+    }
+
+    private static void avisar(ServerLevel level, BlockPos pos, Component texto) {
         for (ServerPlayer p : level.players()) {
             if (p.blockPosition().distSqr(pos) < 96 * 96) {
-                p.sendSystemMessage(Component.literal(texto));
+                p.sendSystemMessage(texto);
             }
         }
     }

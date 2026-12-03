@@ -5,10 +5,10 @@
       "id": "ancestralcraft:cabeza_hidra"
     },
     "title": {
-      "text": "Cazador de hidras"
+      "translate": "advancement.ancestralcraft.limbo.cazador_hidras"
     },
     "description": {
-      "text": "Vence a la Hidra del Limbo. Quema sus muñones o volverán a crecer."
+      "translate": "advancement.ancestralcraft.limbo.cazador_hidras.desc"
     },
     "frame": "challenge",
     "show_toast": true,

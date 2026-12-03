@@ -70,7 +70,7 @@ public final class ParcaInvocacion {
         level.sendParticles(ParticleTypes.SOUL, x, lugar.getY() + 1.2, z, 40, 0.4, 1.0, 0.4, 0.03);
         level.sendParticles(ParticleTypes.LARGE_SMOKE, x, lugar.getY() + 0.5, z, 20, 0.5, 0.6, 0.5, 0.01);
         level.playSound(null, lugar, SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 0.6F, 0.6F);
-        jugador.sendSystemMessage(Component.literal("Has profanado un lecho de descanso... La Parca viene por ti."));
+        jugador.sendSystemMessage(Component.translatable("msg.ancestralcraft.profanado"));
     }
 
     /** Busca un sitio con suelo firme y dos bloques libres a 3–6 bloques de la cama. */

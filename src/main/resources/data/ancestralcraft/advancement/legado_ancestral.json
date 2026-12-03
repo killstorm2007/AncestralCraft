@@ -1,32 +1,84 @@
 {
   "parent": "ancestralcraft:bolsa_ancestral",
-
   "display": {
     "icon": {
       "id": "ancestralcraft:corazon_rojo"
     },
     "title": {
-      "text": "Legado Ancestral"
+      "translate": "advancement.ancestralcraft.legado_ancestral"
     },
     "description": {
-      "text": "Crea la Bolsa Ancestral, Crea la Armadura Ancestral y consume un Corazón Rojo"
+      "translate": "advancement.ancestralcraft.legado_ancestral.desc"
     },
     "frame": "challenge",
     "show_toast": true,
     "announce_to_chat": true,
     "hidden": false
   },
-
   "criteria": {
     "bolsa": {
-      "trigger": "minecraft:recipe_crafted",
+      "trigger": "minecraft:inventory_changed",
       "conditions": {
-        "recipes": [
-          "ancestralcraft:bolsa_ancestral"
+        "items": [
+          {
+            "items": [
+              "ancestralcraft:bolsa_ancestral"
+            ]
+          }
         ]
       }
     },
-
+    "pico": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ancestralcraft:pico_ancestral"
+            ]
+          }
+        ]
+      }
+    },
+    "espada": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ancestralcraft:espada_ancestral"
+            ]
+          }
+        ]
+      }
+    },
+    "armadura": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ancestralcraft:casco_ancestral"
+            ]
+          },
+          {
+            "items": [
+              "ancestralcraft:pechera_ancestral"
+            ]
+          },
+          {
+            "items": [
+              "ancestralcraft:pantalones_ancestrales"
+            ]
+          },
+          {
+            "items": [
+              "ancestralcraft:botas_ancestrales"
+            ]
+          }
+        ]
+      }
+    },
     "corazon": {
       "trigger": "minecraft:consume_item",
       "conditions": {
@@ -36,33 +88,8 @@
           ]
         }
       }
-    },
-    "armadura": {
-      "trigger": "minecraft:recipe_crafted",
-      "conditions" : {
-        "recipes" :
-           [
-            "ancestralcraft:casco_ancestral",
-            "ancestralcraft:pechera_ancestral",
-            "ancestralcraft:pantalones_ancestrales",
-            "ancestralcraft:botas_ancestrales"
-          ]
-        }
-      }
-    },
-
-  "requirements": [
-    [
-      "bolsa"
-    ],
-    [
-      "corazon"
-    ],
-    [
-      "armadura"
-    ]
-  ],
-
+    }
+  },
   "rewards": {
     "experience": 100
   }

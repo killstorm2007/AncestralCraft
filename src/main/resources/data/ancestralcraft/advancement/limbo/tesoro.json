@@ -1,0 +1,48 @@
+{
+  "parent": "ancestralcraft:limbo/cuatro_sellos",
+  "display": {
+    "icon": {
+      "id": "minecraft:gold_block"
+    },
+    "title": {
+      "translate": "advancement.ancestralcraft.limbo.tesoro"
+    },
+    "description": {
+      "translate": "advancement.ancestralcraft.limbo.tesoro.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "sala": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "dimension": "ancestralcraft:limbo",
+              "position": {
+                "x": {
+                  "min": -15,
+                  "max": 15
+                },
+                "y": {
+                  "min": 63,
+                  "max": 78
+                },
+                "z": {
+                  "min": 337,
+                  "max": 346
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -4,7 +4,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.item.component.ItemLore;
 
-import java.util.ArrayList;
 import java.util.List;
 
 /** Textos de descripción (lore) de todos los objetos del mod, con un formato común. */
@@ -22,25 +21,33 @@ public final class Descripciones {
     private Descripciones() {
     }
 
-    private static MutableComponent texto(String s, int color) {
-        return Component.literal(s).withStyle(st -> st.withColor(color).withItalic(false));
+    // Los textos van en los archivos de idioma: aquí solo se escriben sus claves.
+
+    private static MutableComponent texto(String clave, int color, Object... args) {
+        return Component.translatable(clave, args).withStyle(st -> st.withColor(color).withItalic(false));
     }
 
     /** Frase de ambientación, en cursiva gris. */
-    private static MutableComponent ambiente(String s) {
-        return Component.literal(s).withStyle(st -> st.withColor(0x8C8C9C).withItalic(true));
+    private static MutableComponent ambiente(String clave, Object... args) {
+        return Component.translatable(clave, args).withStyle(st -> st.withColor(0x8C8C9C).withItalic(true));
     }
 
-    private static MutableComponent titulo(String s, int color) {
-        return Component.literal(s).withStyle(st -> st.withColor(color).withItalic(false).withBold(true));
+    private static MutableComponent titulo(String clave, int color) {
+        return Component.translatable(clave).withStyle(st -> st.withColor(color).withItalic(false).withBold(true));
     }
 
-    private static MutableComponent stat(String nombre, String valor, int color) {
-        return texto(" • " + nombre + ": ", GRIS).append(texto(valor, color));
+    private static MutableComponent suelto(String s, int color) {
+        return Component.literal(s).withStyle(st -> st.withColor(color).withItalic(false));
     }
 
-    private static MutableComponent punto(String s, int color) {
-        return texto(" • " + s, color);
+    /** El valor puede ser una clave de idioma o un número tal cual. */
+    private static MutableComponent stat(String clave, String valor, int color) {
+        return suelto(" • ", GRIS).append(texto(clave, GRIS)).append(suelto(": ", GRIS))
+                .append(valor.startsWith("desc.") ? texto(valor, color) : suelto(valor, color));
+    }
+
+    private static MutableComponent punto(String clave, int color) {
+        return suelto(" • ", color).append(texto(clave, color));
     }
 
     private static MutableComponent vacio() {
@@ -57,39 +64,39 @@ public final class Descripciones {
 
     public static ItemLore armaduraAncestral(int durabilidad) {
         return lore(
-                ambiente("Forjada con Lingotes Ancestrales sobre netherita."),
+                ambiente("desc.ancestralcraft.forjada_con_lingotes_ancestrales_sobre_nethe"),
                 vacio(),
-                titulo("Armadura Ancestral completa (4 piezas):", ORO),
-                stat("Armadura", "26", BLANCO),
-                stat("Dureza", "16", BLANCO),
-                stat("Resistencia al empuje", "100%", BLANCO),
-                stat("Salud máxima", "+4 (+2 ❤)", ROJO),
-                stat("Encantabilidad", "20", BLANCO),
+                titulo("desc.ancestralcraft.armadura_ancestral_completa_4_piezas", ORO),
+                stat("desc.ancestralcraft.armadura", "26", BLANCO),
+                stat("desc.ancestralcraft.dureza", "16", BLANCO),
+                stat("desc.ancestralcraft.resistencia_al_empuje", "100%", BLANCO),
+                stat("desc.ancestralcraft.salud_maxima", "+4 (+2 ❤)", ROJO),
+                stat("desc.ancestralcraft.encantabilidad", "20", BLANCO),
                 vacio(),
-                stat("Durabilidad de esta pieza", String.valueOf(durabilidad), BLANCO),
-                punto("No se quema en fuego ni lava", GRIS),
-                punto("Se repara con Lingote Ancestral", GRIS),
+                stat("desc.ancestralcraft.durabilidad_de_esta_pieza", String.valueOf(durabilidad), BLANCO),
+                punto("desc.ancestralcraft.no_se_quema_en_fuego_ni_lava", GRIS),
+                punto("desc.ancestralcraft.se_repara_con_lingote_ancestral", GRIS),
                 vacio(),
-                texto("Mejórala a Armadura del Limbo con la", MORADO),
-                texto("Plantilla del Limbo y Escama de Hidra.", MORADO)
+                texto("desc.ancestralcraft.mejorala_a_armadura_del_limbo_con_la", MORADO),
+                texto("desc.ancestralcraft.plantilla_del_limbo_y_escama_de_hidra", MORADO)
         );
     }
 
     public static ItemLore armaduraLimbo(int durabilidad) {
         return lore(
-                ambiente("Templada con escamas de la Hidra del Limbo."),
+                ambiente("desc.ancestralcraft.templada_con_escamas_de_la_hidra_del_limbo"),
                 vacio(),
-                titulo("Armadura del Limbo completa (4 piezas):", AQUA),
-                stat("Armadura", "34 (máximo efectivo: 30)", BLANCO),
-                stat("Dureza", "20", BLANCO),
-                stat("Resistencia al empuje", "100%", BLANCO),
-                stat("Salud máxima", "+8 (+4 ❤)", ROJO),
-                stat("Encantabilidad", "25", BLANCO),
-                stat("Bono de set", "-30% de daño de criaturas del Limbo", MORADO),
+                titulo("desc.ancestralcraft.armadura_del_limbo_completa_4_piezas", AQUA),
+                stat("desc.ancestralcraft.armadura", "desc.ancestralcraft.34_maximo_efectivo_30", BLANCO),
+                stat("desc.ancestralcraft.dureza", "20", BLANCO),
+                stat("desc.ancestralcraft.resistencia_al_empuje", "100%", BLANCO),
+                stat("desc.ancestralcraft.salud_maxima", "+8 (+4 ❤)", ROJO),
+                stat("desc.ancestralcraft.encantabilidad", "25", BLANCO),
+                stat("desc.ancestralcraft.bono_de_set", "desc.ancestralcraft.30_de_dano_de_criaturas_del_limbo", MORADO),
                 vacio(),
-                stat("Durabilidad de esta pieza", String.valueOf(durabilidad), BLANCO),
-                punto("No se quema en fuego ni lava", GRIS),
-                punto("Se repara con Lingote Ancestral", GRIS)
+                stat("desc.ancestralcraft.durabilidad_de_esta_pieza", String.valueOf(durabilidad), BLANCO),
+                punto("desc.ancestralcraft.no_se_quema_en_fuego_ni_lava", GRIS),
+                punto("desc.ancestralcraft.se_repara_con_lingote_ancestral", GRIS)
         );
     }
 
@@ -98,108 +105,111 @@ public final class Descripciones {
     // =========================================================
 
     public static final ItemLore PIEDRA_ANCESTRAL = lore(
-            ambiente("Fragmento de una civilización olvidada."),
+            ambiente("desc.ancestralcraft.fragmento_de_una_civilizacion_olvidada"),
             vacio(),
-            texto("Se encuentra en cofres de:", GRIS),
-            punto("Ancient City, Bastiones, End City", BLANCO),
-            punto("y Trial Chambers", BLANCO),
+            texto("desc.ancestralcraft.se_encuentra_en_cofres_de", GRIS),
+            punto("desc.ancestralcraft.ciudades_antiguas_bastiones_ciudades_del_end", BLANCO),
+            punto("desc.ancestralcraft.y_camaras_de_prueba", BLANCO),
             vacio(),
-            texto("Sirve para forjar Lingotes Ancestrales.", VERDE)
+            texto("desc.ancestralcraft.sirve_para_forjar_lingotes_ancestrales", VERDE)
     );
 
     public static final ItemLore LINGOTE_ANCESTRAL = lore(
-            ambiente("Metal antiguo que nunca pierde su brillo."),
+            ambiente("desc.ancestralcraft.metal_antiguo_que_nunca_pierde_su_brillo"),
             vacio(),
-            texto("Receta: 4 Piedras Ancestrales, 4 diamantes", GRIS),
-            texto("y 1 lingote de netherita.", GRIS),
+            texto("desc.ancestralcraft.receta_4_piedras_ancestrales_4_diamantes", GRIS),
+            texto("desc.ancestralcraft.y_1_lingote_de_netherita", GRIS),
             vacio(),
-            texto("Sirve para:", VERDE),
-            punto("Mejorar equipo de netherita a Ancestral", BLANCO),
-            punto("  (mesa de herrería + plantilla de netherita)", GRIS),
-            punto("Reparar el equipo Ancestral y del Limbo", BLANCO),
-            punto("Crear el Bloque Ancestral (9 lingotes)", BLANCO)
+            texto("desc.ancestralcraft.sirve_para", VERDE),
+            punto("desc.ancestralcraft.mejorar_equipo_de_netherita_a_ancestral", BLANCO),
+            punto("desc.ancestralcraft.mesa_de_herreria_plantilla_de_netherita", GRIS),
+            punto("desc.ancestralcraft.reparar_el_equipo_ancestral_y_la_armadura_de", BLANCO),
+            punto("desc.ancestralcraft.crear_el_bloque_ancestral_9_lingotes", BLANCO)
     );
 
     public static final ItemLore BLOQUE_ANCESTRAL = lore(
-            ambiente("Nueve Lingotes Ancestrales fundidos en uno."),
+            ambiente("desc.ancestralcraft.nueve_lingotes_ancestrales_fundidos_en_uno"),
             vacio(),
-            punto("Resistencia a explosiones: 1200", BLANCO),
-            punto("Los pistones no pueden moverlo", BLANCO),
-            punto("Requiere pico de diamante o superior", GRIS)
+            punto("desc.ancestralcraft.resistencia_a_explosiones_1200", BLANCO),
+            punto("desc.ancestralcraft.los_pistones_no_pueden_moverlo", BLANCO),
+            punto("desc.ancestralcraft.requiere_pico_de_diamante_o_superior", GRIS)
     );
 
-    public static ItemLore esencia(String color, String fantasma) {
+    /** {@code color}: negro, blanco, rojo o amarillo. */
+    public static ItemLore esencia(String color) {
+        Component fantasma = Component.translatable("entity.ancestralcraft.fantasma_" + color);
         return lore(
-                ambiente("Lo que queda de un " + fantasma + "."),
+                ambiente("desc.ancestralcraft.resto_de", fantasma),
                 vacio(),
-                texto("Se obtiene al derrotar a un " + fantasma, GRIS),
-                texto("en la dimensión del Limbo.", GRIS),
+                texto("desc.ancestralcraft.derrotar_a", GRIS, fantasma),
+                texto("desc.ancestralcraft.en_la_dimension_del_limbo", GRIS),
                 vacio(),
-                texto("Sirve para crear:", VERDE),
-                punto("Sello " + color, BLANCO),
-                punto("Ceniza de Alma y Tótem de Alma", BLANCO),
-                punto("Plantilla del Limbo", BLANCO)
+                texto("desc.ancestralcraft.sirve_para_crear", VERDE),
+                punto("item.ancestralcraft.sello_" + color, BLANCO),
+                punto("desc.ancestralcraft.ceniza_de_alma_y_totem_de_alma", BLANCO),
+                punto("desc.ancestralcraft.plantilla_del_limbo", BLANCO)
         );
     }
 
     public static final ItemLore CENIZA_LIMBO = lore(
-            ambiente("Polvo de las almas que nunca salieron del Limbo."),
+            ambiente("desc.ancestralcraft.polvo_de_las_almas_que_nunca_salieron_del_li"),
             vacio(),
-            texto("Se encuentra en cofres de:", GRIS),
-            punto("Ancient City y Bastiones", BLANCO),
-            punto("Torres de la Fortaleza del Limbo", BLANCO),
+            texto("desc.ancestralcraft.se_encuentra_en_cofres_de", GRIS),
+            punto("desc.ancestralcraft.ciudades_antiguas_y_bastiones", BLANCO),
+            punto("desc.ancestralcraft.torres_de_la_fortaleza_del_limbo", BLANCO),
             vacio(),
-            texto("Sirve para crear:", VERDE),
-            punto("Ceniza de Alma, Tótem de Alma", BLANCO),
-            punto("los 4 Sellos y la Plantilla del Limbo", BLANCO)
+            texto("desc.ancestralcraft.sirve_para_crear", VERDE),
+            punto("desc.ancestralcraft.ceniza_de_alma_totem_de_alma", BLANCO),
+            punto("desc.ancestralcraft.los_4_sellos_y_la_plantilla_del_limbo", BLANCO)
     );
 
     public static final ItemLore ESENCIA_ALMA = lore(
-            ambiente("Un pedazo de tu propia alma."),
+            ambiente("desc.ancestralcraft.un_pedazo_de_tu_propia_alma"),
             vacio(),
-            texto("Se obtiene al activarse un Tótem de Alma", GRIS),
-            texto("(2 por cada uso).", GRIS),
+            texto("desc.ancestralcraft.se_obtiene_al_activarse_un_totem_de_alma", GRIS),
+            texto("desc.ancestralcraft.2_por_cada_uso", GRIS),
             vacio(),
-            texto("Sirve para crear Ceniza de Alma.", VERDE)
+            texto("desc.ancestralcraft.sirve_para_crear_ceniza_de_alma", VERDE)
     );
 
     public static final ItemLore CENIZA_ALMA = lore(
-            ambiente("Las cuatro esencias fundidas con tu alma."),
+            ambiente("desc.ancestralcraft.las_cuatro_esencias_fundidas_con_tu_alma"),
             vacio(),
-            texto("Receta: 1 esencia de cada color, 4 Cenizas", GRIS),
-            texto("del Limbo y 1 Esencia del Alma.", GRIS),
+            texto("desc.ancestralcraft.receta_1_esencia_de_cada_color_4_cenizas", GRIS),
+            texto("desc.ancestralcraft.del_limbo_y_1_esencia_del_alma", GRIS),
             vacio(),
-            texto("Sirve para:", VERDE),
-            punto("Crear los 4 Sellos de los altares", BLANCO)
+            texto("desc.ancestralcraft.sirve_para", VERDE),
+            punto("desc.ancestralcraft.crear_los_4_sellos_de_los_altares", BLANCO)
     );
 
     public static final ItemLore CABEZA_HIDRA = lore(
-            ambiente("Sus ojos todavía brillan con fuego del alma."),
+            ambiente("desc.ancestralcraft.sus_ojos_todavia_brillan_con_fuego_del_alma"),
             vacio(),
-            texto("Trofeo: la suelta la Hidra del Limbo al morir.", GRIS),
-            texto("Se coloca mirando hacia quien la pone.", GRIS)
+            texto("desc.ancestralcraft.trofeo_la_suelta_la_hidra_del_limbo_al_morir", GRIS),
+            texto("desc.ancestralcraft.se_coloca_mirando_hacia_quien_la_pone", GRIS)
     );
 
     public static final ItemLore ESCAMA_HIDRA = lore(
-            ambiente("Fría como el abismo y dura como la obsidiana."),
+            ambiente("desc.ancestralcraft.fria_como_el_abismo_y_dura_como_la_obsidiana"),
             vacio(),
-            texto("La suelta la Hidra del Limbo, jefa de la", GRIS),
-            texto("cima de la atalaya (más si quemas sus muñones).", GRIS),
+            texto("desc.ancestralcraft.la_suelta_la_hidra_del_limbo_jefa_de_la", GRIS),
+            texto("desc.ancestralcraft.cima_de_la_atalaya_mas_si_quemas_sus_munones", GRIS),
             vacio(),
-            texto("Sirve para:", VERDE),
-            punto("Mejorar la armadura Ancestral a la del Limbo", BLANCO),
-            punto("(con la Plantilla del Limbo, en la herrería)", GRIS)
+            texto("desc.ancestralcraft.sirve_para", VERDE),
+            punto("desc.ancestralcraft.mejorar_a_nivel_del_limbo_la_armadura_ancest", BLANCO),
+            punto("desc.ancestralcraft.y_la_espada_ancestral", BLANCO),
+            punto("desc.ancestralcraft.con_la_plantilla_del_limbo_en_la_herreria", GRIS)
     );
 
     public static final ItemLore PLANTILLA_LIMBO = lore(
-            ambiente("Plantilla de herrería grabada con runas del Limbo."),
+            ambiente("desc.ancestralcraft.plantilla_de_herreria_grabada_con_runas_del"),
             vacio(),
-            stat("Se aplica a", "Armadura Ancestral", BLANCO),
-            stat("Material", "Escama de Hidra", BLANCO),
-            stat("Resultado", "Armadura del Limbo", AQUA),
+            stat("desc.ancestralcraft.se_aplica_a", "desc.ancestralcraft.armadura_y_espada_ancestrales", BLANCO),
+            stat("desc.ancestralcraft.material", "desc.ancestralcraft.escama_de_hidra", BLANCO),
+            stat("desc.ancestralcraft.resultado", "desc.ancestralcraft.equipo_del_limbo", AQUA),
             vacio(),
-            texto("Receta: plantilla de netherita, 4 Cenizas", GRIS),
-            texto("del Limbo y 1 esencia de cada color.", GRIS)
+            texto("desc.ancestralcraft.receta_plantilla_de_netherita_4_cenizas", GRIS),
+            texto("desc.ancestralcraft.del_limbo_y_1_esencia_de_cada_color", GRIS)
     );
 
     // =========================================================
@@ -207,46 +217,46 @@ public final class Descripciones {
     // =========================================================
 
     public static final ItemLore CORAZON_ROJO = lore(
-            ambiente("Late con una fuerza que no es tuya."),
+            ambiente("desc.ancestralcraft.late_con_una_fuerza_que_no_es_tuya"),
             vacio(),
-            texto("Al usarlo:", VERDE),
-            punto("+1 ❤ de salud máxima permanente", ROJO),
-            stat("Límite", "50 ❤ (100 de salud)", BLANCO),
+            texto("desc.ancestralcraft.al_usarlo", VERDE),
+            punto("desc.ancestralcraft.1_de_salud_maxima_permanente", ROJO),
+            stat("desc.ancestralcraft.limite", "desc.ancestralcraft.50_100_de_salud", BLANCO),
             vacio(),
-            texto("Se encuentra en cofres de estructuras raras", GRIS),
-            texto("y de la Fortaleza del Limbo.", GRIS)
+            texto("desc.ancestralcraft.se_encuentra_en_cofres_de_estructuras_raras", GRIS),
+            texto("desc.ancestralcraft.y_de_la_fortaleza_del_limbo", GRIS)
     );
 
     public static final ItemLore CORAZON_DEL_LIMBO = lore(
-            ambiente("El Limbo devuelve lo que te quitó... y lo que te dio."),
+            ambiente("desc.ancestralcraft.el_limbo_devuelve_lo_que_te_quito_y_lo_que_t"),
             vacio(),
-            texto("Al comerlo:", VERDE),
-            punto("Tu salud máxima vuelve a 10 ❤", BLANCO),
-            punto("Recuperas los corazones perdidos en el agua", BLANCO),
-            punto("  del Limbo y con los Tótems de Alma", BLANCO),
-            punto("Te cura por completo", BLANCO),
+            texto("desc.ancestralcraft.al_comerlo", VERDE),
+            punto("desc.ancestralcraft.tu_salud_maxima_vuelve_a_10", BLANCO),
+            punto("desc.ancestralcraft.recuperas_los_corazones_perdidos_en_el_agua", BLANCO),
+            punto("desc.ancestralcraft.del_limbo_y_con_los_totems_de_alma", BLANCO),
+            punto("desc.ancestralcraft.te_cura_por_completo", BLANCO),
             vacio(),
-            texto("⚠ También elimina los corazones ganados", ROJO),
-            texto("   con Corazones Rojos.", ROJO)
+            texto("desc.ancestralcraft.tambien_elimina_los_corazones_ganados", ROJO),
+            texto("desc.ancestralcraft.con_corazones_rojos", ROJO)
     );
 
     public static final ItemLore CORAZON_AMARILLO = lore(
-            ambiente("Un corazón lleno de energía dorada."),
+            ambiente("desc.ancestralcraft.un_corazon_lleno_de_energia_dorada"),
             vacio(),
-            texto("Al comerlo:", VERDE),
-            stat("Absorción V", "+10 ❤ dorados durante 2:00", AMARILLO),
+            texto("desc.ancestralcraft.al_comerlo", VERDE),
+            stat("desc.ancestralcraft.absorcion_v", "desc.ancestralcraft.10_dorados_durante_2_00", AMARILLO),
             vacio(),
-            texto("Receta: Corazón del Limbo rodeado", GRIS),
-            texto("de 8 bloques de oro.", GRIS)
+            texto("desc.ancestralcraft.receta_corazon_del_limbo_rodeado", GRIS),
+            texto("desc.ancestralcraft.de_8_bloques_de_oro", GRIS)
     );
 
     public static final ItemLore TOTEM_ALMA = lore(
-            ambiente("Tu alma paga el precio de seguir vivo."),
+            ambiente("desc.ancestralcraft.tu_alma_paga_el_precio_de_seguir_vivo"),
             vacio(),
-            texto("Al morir con él en la mano:", VERDE),
-            punto("Te salva como un Tótem de la Inmortalidad", BLANCO),
-            punto("Pierdes 1 ❤ de salud máxima permanente", ROJO),
-            punto("Recibes 2 Esencias del Alma", ORO)
+            texto("desc.ancestralcraft.al_morir_con_el_en_la_mano", VERDE),
+            punto("desc.ancestralcraft.te_salva_como_un_totem_de_la_inmortalidad", BLANCO),
+            punto("desc.ancestralcraft.pierdes_1_de_salud_maxima_permanente", ROJO),
+            punto("desc.ancestralcraft.recibes_2_esencias_del_alma", ORO)
     );
 
     // =========================================================
@@ -254,88 +264,79 @@ public final class Descripciones {
     // =========================================================
 
     public static final ItemLore PICO_ANCESTRAL = lore(
-            ambiente("Parte la roca como si fuera arena."),
+            ambiente("desc.ancestralcraft.parte_la_roca_como_si_fuera_arena"),
             vacio(),
-            texto("Habilidad:", VERDE),
-            punto("Mina un área de 3×3 en cada golpe", BLANCO),
-            punto("Agáchate para minar un solo bloque", GRIS),
+            texto("desc.ancestralcraft.habilidad", VERDE),
+            punto("desc.ancestralcraft.mina_un_area_de_33_en_cada_golpe", BLANCO),
+            punto("desc.ancestralcraft.agachate_para_minar_un_solo_bloque", GRIS),
             vacio(),
-            stat("Velocidad de minado", "11 (netherita: 9)", BLANCO),
-            stat("Durabilidad", "3000", BLANCO),
-            stat("Encantabilidad", "20", BLANCO),
-            punto("No se quema en fuego ni lava", GRIS),
-            punto("Se repara con Lingote Ancestral", GRIS)
+            stat("desc.ancestralcraft.velocidad_de_minado", "desc.ancestralcraft.11_netherita_9", BLANCO),
+            stat("desc.ancestralcraft.durabilidad", "3000", BLANCO),
+            stat("desc.ancestralcraft.encantabilidad", "20", BLANCO),
+            punto("desc.ancestralcraft.no_se_quema_en_fuego_ni_lava", GRIS),
+            punto("desc.ancestralcraft.se_repara_con_lingote_ancestral", GRIS)
     );
 
     public static final ItemLore ESPADA_ANCESTRAL = lore(
-            ambiente("Su filo corta incluso lo que no toca."),
+            ambiente("desc.ancestralcraft.su_filo_corta_incluso_lo_que_no_toca"),
             vacio(),
-            texto("Clic derecho: Tajo ancestral", VERDE),
-            punto("Media luna que atraviesa enemigos", BLANCO),
-            stat("Daño", "10", BLANCO),
-            stat("Alcance", "12 bloques", BLANCO),
-            stat("Espera", "6 s", BLANCO),
+            texto("desc.ancestralcraft.clic_derecho_tajo_ancestral", VERDE),
+            punto("desc.ancestralcraft.media_luna_que_atraviesa_enemigos", BLANCO),
+            stat("desc.ancestralcraft.dano", "10", BLANCO),
+            stat("desc.ancestralcraft.alcance", "desc.ancestralcraft.12_bloques", BLANCO),
+            stat("desc.ancestralcraft.espera", "6 s", BLANCO),
             vacio(),
-            punto("Doble daño a las cabezas de la Hidra", ORO),
-            stat("Durabilidad", "3000", BLANCO),
-            punto("No se quema en fuego ni lava", GRIS),
-            punto("Se repara con Lingote Ancestral", GRIS),
+            punto("desc.ancestralcraft.doble_dano_a_las_cabezas_de_la_hidra", ORO),
+            stat("desc.ancestralcraft.durabilidad", "3000", BLANCO),
+            punto("desc.ancestralcraft.no_se_quema_en_fuego_ni_lava", GRIS),
+            punto("desc.ancestralcraft.se_repara_con_lingote_ancestral", GRIS),
             vacio(),
-            texto("Mejórala a Espada del Limbo con la", MORADO),
-            texto("Plantilla del Limbo y Escama de Hidra.", MORADO)
+            texto("desc.ancestralcraft.mejorala_a_espada_del_limbo_con_la", MORADO),
+            texto("desc.ancestralcraft.plantilla_del_limbo_y_escama_de_hidra", MORADO)
     );
 
     public static final ItemLore ESPADA_LIMBO = lore(
-            ambiente("La Hidra aún muerde desde dentro del acero."),
+            ambiente("desc.ancestralcraft.la_hidra_aun_muerde_desde_dentro_del_acero"),
             vacio(),
-            texto("Clic derecho: Tajo del Limbo", VERDE),
-            stat("Daño", "14", BLANCO),
-            stat("Alcance", "16 bloques", BLANCO),
-            stat("Espera", "6 s", BLANCO),
+            texto("desc.ancestralcraft.clic_derecho_tajo_del_limbo", VERDE),
+            stat("desc.ancestralcraft.dano", "14", BLANCO),
+            stat("desc.ancestralcraft.alcance", "desc.ancestralcraft.16_bloques", BLANCO),
+            stat("desc.ancestralcraft.espera", "6 s", BLANCO),
             vacio(),
-            texto("Agachado + clic derecho: Cabezas de la Hidra", AQUA),
-            punto("3 cabezas muerden a los monstruos cercanos", BLANCO),
-            stat("Duración", "10 s", BLANCO),
-            stat("Espera", "30 s", BLANCO),
+            texto("desc.ancestralcraft.agachado_clic_derecho_cabezas_de_la_hidra", AQUA),
+            punto("desc.ancestralcraft.3_cabezas_muerden_a_los_monstruos_cercanos", BLANCO),
+            stat("desc.ancestralcraft.duracion", "10 s", BLANCO),
+            stat("desc.ancestralcraft.espera", "30 s", BLANCO),
             vacio(),
-            punto("Doble daño a las cabezas de la Hidra", ORO),
-            punto("y quema sus muñones al cortarlas", ORO),
-            stat("Durabilidad", "5000", BLANCO),
-            punto("No se quema en fuego ni lava", GRIS),
-            punto("Se repara con Ceniza del Limbo", GRIS)
+            punto("desc.ancestralcraft.doble_dano_a_las_cabezas_de_la_hidra", ORO),
+            punto("desc.ancestralcraft.y_quema_sus_munones_al_cortarlas", ORO),
+            stat("desc.ancestralcraft.durabilidad", "5000", BLANCO),
+            punto("desc.ancestralcraft.no_se_quema_en_fuego_ni_lava", GRIS),
+            punto("desc.ancestralcraft.se_repara_con_ceniza_del_limbo", GRIS)
     );
 
     public static final ItemLore BOLSA = lore(
-            ambiente("Cabe más dentro que fuera."),
+            ambiente("desc.ancestralcraft.cabe_mas_dentro_que_fuera"),
             vacio(),
-            texto("Clic derecho para abrirla.", VERDE),
-            stat("Capacidad", "27 espacios", ORO),
-            punto("Guarda objetos sin ocupar tu inventario", BLANCO),
-            punto("No se quema en fuego ni lava", GRIS)
+            texto("desc.ancestralcraft.clic_derecho_para_abrirla", VERDE),
+            stat("desc.ancestralcraft.capacidad", "desc.ancestralcraft.27_espacios", ORO),
+            punto("desc.ancestralcraft.guarda_objetos_sin_ocupar_tu_inventario", BLANCO),
+            punto("desc.ancestralcraft.no_se_quema_en_fuego_ni_lava", GRIS)
     );
 
-    public static ItemLore sello(String color, int colorTexto) {
-        List<Component> lineas = new ArrayList<>(List.of(
-                ambiente("Un sello que vibra cerca de su altar."),
+    /** {@code color}: negro, blanco, rojo o amarillo; {@code esencia}: nombre de la esencia de ese color. */
+    public static ItemLore sello(String color, String esencia, int colorTexto) {
+        return lore(
+                ambiente("desc.ancestralcraft.un_sello_que_vibra_cerca_de_su_altar"),
                 vacio(),
-                texto("Colócalo con clic derecho en el altar " + color.toLowerCase(), colorTexto),
-                texto("del palacio de la Fortaleza del Limbo.", GRIS),
+                texto("desc.ancestralcraft.colocar_en_altar", colorTexto, Component.translatable("color.ancestralcraft." + color)),
+                texto("desc.ancestralcraft.del_palacio_de_la_fortaleza_del_limbo", GRIS),
                 vacio(),
-                texto("Con los 4 sellos colocados se abre", MORADO),
-                texto("el pasadizo secreto tras el trono.", MORADO),
+                texto("desc.ancestralcraft.con_los_4_sellos_colocados_se_abre", MORADO),
+                texto("desc.ancestralcraft.el_pasadizo_secreto_tras_el_trono", MORADO),
                 vacio(),
-                texto("Receta: 4 Esencias " + plural(color) + ", 4 Cenizas", GRIS),
-                texto("del Limbo y 1 Ceniza de Alma.", GRIS)
-        ));
-        return new ItemLore(lineas);
-    }
-
-    private static String plural(String color) {
-        return switch (color) {
-            case "Negro" -> "Negras";
-            case "Blanco" -> "Blancas";
-            case "Rojo" -> "Rojas";
-            default -> "Amarillas";
-        };
+                texto("desc.ancestralcraft.receta_sello", GRIS, Component.translatable("item.ancestralcraft." + esencia)),
+                texto("desc.ancestralcraft.receta_sello_2", GRIS)
+        );
     }
 }

@@ -1,0 +1,32 @@
+{
+  "parent": "ancestralcraft:limbo/cazador_hidras",
+  "display": {
+    "icon": {
+      "id": "ancestralcraft:espada_limbo"
+    },
+    "title": {
+      "translate": "advancement.ancestralcraft.limbo.espada_limbo"
+    },
+    "description": {
+      "translate": "advancement.ancestralcraft.limbo.espada_limbo.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "espada": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ancestralcraft:espada_limbo"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
