@@ -155,6 +155,66 @@
         "sounds/ancestralcraft/fantasma/golpe1",
         "sounds/ancestralcraft/fantasma/golpe2"
       ]
+    },
+    "ancestralcraft.hidra.rugido": {
+      "category": "hostile",
+      "subtitle": "subtitles.ancestralcraft.hidra.rugido",
+      "sounds": [
+        "sounds/ancestralcraft/hidra/rugido1",
+        "sounds/ancestralcraft/hidra/rugido2"
+      ]
+    },
+    "ancestralcraft.hidra.dano": {
+      "category": "hostile",
+      "subtitle": "subtitles.ancestralcraft.hidra.dano",
+      "sounds": [
+        "sounds/ancestralcraft/hidra/dano1",
+        "sounds/ancestralcraft/hidra/dano2"
+      ]
+    },
+    "ancestralcraft.hidra.muerte": {
+      "category": "hostile",
+      "subtitle": "subtitles.ancestralcraft.hidra.muerte",
+      "sounds": [
+        "sounds/ancestralcraft/hidra/muerte1"
+      ]
+    },
+    "ancestralcraft.hidra.aleteo": {
+      "category": "hostile",
+      "subtitle": "subtitles.ancestralcraft.hidra.aleteo",
+      "sounds": [
+        "sounds/ancestralcraft/hidra/aleteo1",
+        "sounds/ancestralcraft/hidra/aleteo2"
+      ]
+    },
+    "ancestralcraft.hidra.aliento": {
+      "category": "hostile",
+      "subtitle": "subtitles.ancestralcraft.hidra.aliento",
+      "sounds": [
+        "sounds/ancestralcraft/hidra/aliento1",
+        "sounds/ancestralcraft/hidra/aliento2"
+      ]
+    },
+    "ancestralcraft.hidra.mordida": {
+      "category": "hostile",
+      "subtitle": "subtitles.ancestralcraft.hidra.mordida",
+      "sounds": [
+        "sounds/ancestralcraft/hidra/mordida1",
+        "sounds/ancestralcraft/hidra/mordida2"
+      ]
+    },
+    "ancestralcraft.musica.hidra": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/ancestralcraft/musica/hidra1",
+          "stream": true
+        },
+        {
+          "name": "sounds/ancestralcraft/musica/hidra2",
+          "stream": true
+        }
+      ]
     }
   }
 }

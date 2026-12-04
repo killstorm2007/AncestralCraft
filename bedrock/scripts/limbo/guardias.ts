@@ -1,5 +1,7 @@
 /** La guardia de la atalaya: caballeros, colosos y gárgolas dormidas. */
 import { Dimension, Entity, GameMode, Player, system, world } from "@minecraft/server";
+import { peleaActiva } from "../hidra/arena";
+import { enArena } from "../hidra/reglasArena";
 import { ponerPosadero } from "../mobs/gargola";
 import { alma } from "../particulas";
 import { registrar } from "../registro";
@@ -53,6 +55,7 @@ function poner(p: Player, tipo: string, nivel: number | "plaza", minimo: number,
 }
 
 function guardar(p: Player, conGargolas: boolean): void {
+  if (peleaActiva() && enArena(aJava(p.location))) return;
   const d = p.dimension;
   const nivel = nivelDe(aJava(p.location));
   const y = nivel === "plaza" ? ATALAYA.base : ATALAYA.base + nivel * ATALAYA.subida;

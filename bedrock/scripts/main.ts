@@ -17,13 +17,16 @@ import "./limbo/aparicion";
 import "./limbo/guardias";
 import "./limbo/altares";
 import "./espadas/espadas";
+import "./hidra/hidra";
+import "./hidra/ataques";
+import "./hidra/arena";
 import "./libros/libros";
 import "./pruebas/pruebaPaleta";
 import "./pruebas/pruebaEnd";
 import "./pruebas/pruebaBolsa";
 import "./pruebas/pruebaMobs";
 
-export const VERSION = "0.6.0";
+export const VERSION = "1.0.0";
 
 system.run(() => {
   const iniciados = iniciarTodo();

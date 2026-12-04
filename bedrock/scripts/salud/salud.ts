@@ -41,11 +41,15 @@ export function aplicarSalud(p: Player, motivo: MotivoCambio = "cambio", forzar 
   p.triggerEvent(`ancestralcraft:salud_${maxima}`);
   p.setDynamicProperty(CLAVE_APLICADA, maxima);
   // El grupo nuevo puede rellenar la vida: se corrige un tick después.
-  system.run(() => {
+  const ajustar = (intentos: number) => {
     if (!p.isValid) return;
     const h = p.getComponent(EntityComponentTypes.Health);
-    h?.setCurrentValue(vidaActualTras(motivo, anterior, maxima));
-  });
+    if (!h) return;
+    const nueva = vidaActualTras(motivo, anterior, maxima);
+    if (h.effectiveMax < nueva && intentos > 0) system.runTimeout(() => ajustar(intentos - 1), 1);
+    else h.setCurrentValue(Math.min(nueva, h.effectiveMax));
+  };
+  system.run(() => ajustar(10));
 }
 
 /** Resistencia al empuje según la armadura (grupos ancestralcraft:empuje_N de player.json). */

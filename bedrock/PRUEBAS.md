@@ -152,3 +152,22 @@ Usa un mundo de prueba, en dificultad distinta de Pacífico. Haz **LP** antes qu
 - [x] **C3** - «Tu camino»: marca lo que llevas encima o los sitios del Limbo que pisas, resalta el siguiente y al tocar un paso muestra su pista. — Verificado por el usuario (2026-12-03)
 - [ ] **T3** - La armadura del Limbo dice «-30% de daño» con un solo símbolo, y «Tu camino» pide tocar un paso (arreglado tras la 0.6.0).
 - [ ] **LR5** - En el Limbo no se ven endermen ni frutas de coro tiradas.
+
+## La Hidra (plan 5, 0.7.0)
+
+Con el Limbo al 100 %, en dificultad distinta de Pacífico. `/scriptevent ancestralcraft:hidra iniciar` (o `reiniciar`) estando en la cima.
+
+- [x] **H1** - En supervivencia, pisa el sello central: baja la Hidra, se cierran los barrotes, suenan rugido y música y sale la barra de vida. — Verificado por el usuario (2026-12-04)
+- [x] **H2** - El modelo se ve bien (tamaño, textura, 8 cabezas) y cada cabeza se puede golpear donde se ve. — Verificado por el usuario (2026-12-04)
+- [ ] **H3** - Al cortar una cabeza desaparece; si no la quemas en 10 s renace y la Hidra se cura. Mechero, carga ígnea, flecha en llamas y Aspecto Ígneo la queman.
+- [ ] **H4** - Con las cabezas vivas el cuerpo casi no recibe daño; con pocas, bastante más.
+- [ ] **H5** - Fase 1: garras, mordidas y aliento. Fase 2: vuela, lanza bolas y baja en picado. Fase 3: coletazo y aliento de todas.
+- [ ] **H6** - Espada Ancestral: doble daño a las cabezas. Del Limbo: además quema el muñón. Tajo y cabezas espectrales también.
+- [ ] **H7** - Al morir: escamas, cabeza de trofeo, experiencia, barrotes abiertos, «Tu camino» marcado y 10 minutos sin volver a salir.
+- [ ] **H8** - Si todos mueren o se van, a los 30 s se retira. Sal del mundo a media pelea y vuelve: una sola Hidra o la arena abierta.
+- [ ] **H9** - La cabeza de trofeo se coloca mirando hacia ti y se puede recoger.
+- [ ] **H10** - Con un amigo: aguanta más y ambos pueden golpearla.
+- [ ] **H11** - La barra de la Hidra tiene tres tramos (rojo, morado, azul) que se vacían de derecha a izquierda; al acabar una fase destella y queda agrietado; el rojo late en la fase 3. No debe verse texto «hidra:...».
+- [ ] **H12** - Las barras del Wither y del dragón se ven como siempre. Probar la de la Hidra también con otro jugador y en táctil.
+- [x] **H13** - Al quemar la octava cabeza la Hidra muere al instante y suelta el botín; cortadas sin quemar, renacen. — Verificado por el usuario (2026-12-04)
+- [x] **L3** - Escaleras de las torres y de la subida a la atalaya: se sube sin saltar al final. Tras el trono no se puede caer junto a la llegada del pozo. El Limbo se rehace solo al cargar. — Verificado por el usuario (2026-12-04)

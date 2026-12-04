@@ -1,6 +1,8 @@
 /** Fantasmas que aparecen alrededor de los jugadores del Limbo. */
 import { Dimension, GameMode, Player, system, world } from "@minecraft/server";
 import { alma } from "../particulas";
+import { peleaActiva } from "../hidra/arena";
+import { enArena } from "../hidra/reglasArena";
 import { registrar } from "../registro";
 import { limboListo } from "./colocacion";
 import { aJava, enCaja, Punto } from "./constantes";
@@ -52,7 +54,7 @@ function generar(p: Player, tipo: string, cerca: Punto | undefined): Punto | und
 
 function intentar(p: Player): void {
   const j = aJava(p.location);
-  if (zonaSegura(j.x, j.z)) return;
+  if (zonaSegura(j.x, j.z) || (peleaActiva() && enArena(j))) return;
   const n = cercanos(p.dimension, p.location);
   if (n >= MAX_CERCANOS || azar(4) !== 0) return;
   const tipo = elegirTipo(azar(100), enCavernaFortaleza(j.x, j.z));

@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ancestralcraft:hidra_cabeza",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/hidra"
+      },
+      "geometry": {
+        "default": "geometry.ancestralcraft.hidra_cabeza"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

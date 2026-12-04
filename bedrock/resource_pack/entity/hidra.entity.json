@@ -1,0 +1,52 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ancestralcraft:hidra",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/hidra"
+      },
+      "geometry": {
+        "default": "geometry.ancestralcraft.hidra"
+      },
+      "render_controllers": [
+        "controller.render.ancestralcraft.hidra"
+      ],
+      "animations": {
+        "reposo": "animation.ancestralcraft.hidra.reposo",
+        "caminar": "animation.ancestralcraft.hidra.caminar",
+        "volar": "animation.ancestralcraft.hidra.volar",
+        "muerte": "animation.ancestralcraft.hidra.muerte",
+        "cuellos": "animation.ancestralcraft.hidra.cuellos",
+        "garra": "animation.ancestralcraft.hidra.garra",
+        "mordida": "animation.ancestralcraft.hidra.mordida",
+        "aliento": "animation.ancestralcraft.hidra.aliento",
+        "coletazo": "animation.ancestralcraft.hidra.coletazo",
+        "rugido": "animation.ancestralcraft.hidra.rugido"
+      },
+      "scripts": {
+        "scale": "3.0",
+        "animate": [
+          {
+            "reposo": "q.is_alive && !q.property('ancestralcraft:volando')"
+          },
+          {
+            "volar": "q.is_alive && q.property('ancestralcraft:volando')"
+          },
+          {
+            "caminar": "q.is_alive && !q.property('ancestralcraft:volando') && q.modified_move_speed > 0.01"
+          },
+          {
+            "cuellos": "q.is_alive"
+          },
+          {
+            "muerte": "!q.is_alive"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -2,6 +2,7 @@
 import {
   Entity, EntityComponentTypes, EntityDamageCause, EquipmentSlot, GameMode, ItemStack, Player, system, Vector3, world,
 } from "@minecraft/server";
+import { esParteDeHidra, golpearCabeza, golpearCuerpo, HIDRA } from "../hidra/hidra";
 import { registrar } from "../registro";
 import {
   Blanco, cortable, enPelea, ESPADAS, ESPERA_CABEZAS, ESPERA_TAJO, puntosDelTajo, tocaTajo, VELOCIDAD_TAJO,
@@ -33,7 +34,12 @@ function blanco(e: Entity): Blanco {
  * Daña saltándose la inmunidad breve que deja un golpe: si el juego ignora el daño, se resta la vida a mano.
  * Sin esto la habilidad no hace nada justo después de pegar.
  */
-function danar(dueno: Player, objetivo: Entity, dano: number): void {
+function danar(dueno: Player, objetivo: Entity, dano: number, arma: string): void {
+  if (esParteDeHidra(objetivo.typeId)) {
+    if (objetivo.typeId === HIDRA) golpearCuerpo(objetivo, dano);
+    else golpearCabeza(objetivo, dano, arma);
+    return;
+  }
   const vida = objetivo.getComponent(EntityComponentTypes.Health);
   const antes = vida?.currentValue;
   objetivo.applyDamage(dano, { cause: EntityDamageCause.entityAttack, damagingEntity: dueno });
@@ -98,7 +104,7 @@ function tajo(p: Player, espada: Espada): void {
       for (const e of d.getEntities({ location: pos, maxDistance: espada.ancho + 2 })) {
         if (e.id === p.id || golpeados.has(e.id) || !tocaTajo(puntos, e.location) || !cortable(blanco(e))) continue;
         golpeados.add(e.id);
-        danar(p, e, espada.dano);
+        danar(p, e, espada.dano, espada.limbo ? "ancestralcraft:espada_limbo" : "ancestralcraft:espada_ancestral");
       }
       d.spawnParticle(espada.limbo ? "minecraft:blue_flame_particle" : "minecraft:witchspell_emitter", pos);
       if (muro) acabar(id);
@@ -155,7 +161,7 @@ function cabezas(p: Player): void {
           const hacia = suma(c.presa.location, { x: 0, y: 1, z: 0 });
           const lejos = distancia(aqui, hacia);
           if (lejos <= 1) {
-            danar(p, c.presa, 5);
+            danar(p, c.presa, 5, "ancestralcraft:espada_limbo");
             d.playSound("mob.enderdragon.hit", aqui, { volume: 0.5, pitch: 1.5 });
             c.presa = undefined;
             continue;

@@ -1,0 +1,77 @@
+{
+  "namespace": "hud",
+  "boss_health_panel": {
+    "controls": [
+      {
+        "normal": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "boss_bars"
+            },
+            {
+              "binding_name": "#bossName",
+              "binding_type": "collection",
+              "binding_collection_name": "boss_bars"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((#bossName - 'hidra:') = #bossName)",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "boss_name@boss_name_panel": {}
+            },
+            {
+              "progress_bar_for_collections@common.progress_bar_for_collections": {
+                "offset": [
+                  0,
+                  10
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "hidra": {
+          "type": "image",
+          "size": [
+            240,
+            18
+          ],
+          "anchor_from": "top_middle",
+          "anchor_to": "top_middle",
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "boss_bars"
+            },
+            {
+              "binding_name": "#bossName",
+              "binding_type": "collection",
+              "binding_collection_name": "boss_bars"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "('textures/ui/hidra/' + (#bossName - 'hidra:'))",
+              "target_property_name": "#texture"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#bossName - 'hidra:') = #bossName))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

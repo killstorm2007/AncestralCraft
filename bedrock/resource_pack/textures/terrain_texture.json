@@ -6,6 +6,9 @@
   "texture_data": {
     "ancestralcraft:bloque_ancestral": {
       "textures": "textures/blocks/bloque_ancestral"
+    },
+    "ancestralcraft:cabeza_hidra": {
+      "textures": "textures/blocks/cabeza_hidra"
     }
   }
 }

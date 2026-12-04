@@ -1,0 +1,69 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.ancestralcraft.hidra": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "cabeza_1": "math.mod(math.floor(q.property('ancestralcraft:cortadas_a') / 1), 2) == 0"
+        },
+        {
+          "mandibula_1": "math.mod(math.floor(q.property('ancestralcraft:cortadas_a') / 1), 2) == 0"
+        },
+        {
+          "cabeza_2": "math.mod(math.floor(q.property('ancestralcraft:cortadas_a') / 2), 2) == 0"
+        },
+        {
+          "mandibula_2": "math.mod(math.floor(q.property('ancestralcraft:cortadas_a') / 2), 2) == 0"
+        },
+        {
+          "cabeza_3": "math.mod(math.floor(q.property('ancestralcraft:cortadas_a') / 4), 2) == 0"
+        },
+        {
+          "mandibula_3": "math.mod(math.floor(q.property('ancestralcraft:cortadas_a') / 4), 2) == 0"
+        },
+        {
+          "cabeza_4": "math.mod(math.floor(q.property('ancestralcraft:cortadas_a') / 8), 2) == 0"
+        },
+        {
+          "mandibula_4": "math.mod(math.floor(q.property('ancestralcraft:cortadas_a') / 8), 2) == 0"
+        },
+        {
+          "cabeza_5": "math.mod(math.floor(q.property('ancestralcraft:cortadas_b') / 1), 2) == 0"
+        },
+        {
+          "mandibula_5": "math.mod(math.floor(q.property('ancestralcraft:cortadas_b') / 1), 2) == 0"
+        },
+        {
+          "cabeza_6": "math.mod(math.floor(q.property('ancestralcraft:cortadas_b') / 2), 2) == 0"
+        },
+        {
+          "mandibula_6": "math.mod(math.floor(q.property('ancestralcraft:cortadas_b') / 2), 2) == 0"
+        },
+        {
+          "cabeza_7": "math.mod(math.floor(q.property('ancestralcraft:cortadas_b') / 4), 2) == 0"
+        },
+        {
+          "mandibula_7": "math.mod(math.floor(q.property('ancestralcraft:cortadas_b') / 4), 2) == 0"
+        },
+        {
+          "cabeza_8": "math.mod(math.floor(q.property('ancestralcraft:cortadas_b') / 8), 2) == 0"
+        },
+        {
+          "mandibula_8": "math.mod(math.floor(q.property('ancestralcraft:cortadas_b') / 8), 2) == 0"
+        }
+      ]
+    }
+  }
+}

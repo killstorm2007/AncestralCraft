@@ -5,8 +5,8 @@
     "description": "pack.description",
     "uuid": "61dcd862-7682-4390-80b2-e909cff460c3",
     "version": [
-      0,
-      6, 0
+      1,
+      0, 0
     ],
     "min_engine_version": [
       1,
@@ -19,8 +19,8 @@
       "type": "data",
       "uuid": "27990d14-aa84-46c6-abae-f2b3458f159d",
       "version": [
-        0,
-        6, 0
+        1,
+        0, 0
       ]
     },
     {
@@ -29,8 +29,8 @@
       "uuid": "4f301120-c735-40f2-abc1-5c4c1f8922cb",
       "entry": "scripts/main.js",
       "version": [
-        0,
-        6, 0
+        1,
+        0, 0
       ]
     }
   ],
@@ -46,8 +46,8 @@
     {
       "uuid": "ad5bb69a-20ec-4a85-8490-1c1614b0bb80",
       "version": [
-        0,
-        6, 0
+        1,
+        0, 0
       ]
     }
   ]

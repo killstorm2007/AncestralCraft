@@ -13,6 +13,7 @@ import anvil
 import bloques
 import malla
 import mcstructure
+import parches
 
 BEDROCK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REGIONES = os.path.join(os.path.dirname(BEDROCK), "run", "limbo_bedrock", "dimensions", "ancestralcraft",
@@ -207,6 +208,38 @@ def categoria(java):
     return malla.SOLIDO
 
 
+def arreglar(volumen, paleta, global_de):
+    """Aplica parches.py sobre el volumen ya leído."""
+    def indice(x, y, z):
+        return ((x - X0) * PROF + z - Z0) * ALTO + y
+
+    def bloque(x, y, z):
+        if not (X0 <= x < X0 + ANCHO and Z0 <= z < Z0 + PROF and 0 <= y < ALTO):
+            return "minecraft:air"
+        nombre, estados = paleta[volumen[indice(x, y, z)]]
+        cara = {v: k for k, v in bloques.ESCALERA.items()}.get(estados.get("weirdo_direction"))
+        if nombre.endswith("_stairs"):
+            return "%s[facing=%s,half=%s]" % (nombre, cara, "top" if estados.get("upside_down_bit") else "bottom")
+        # Nombres de Java para lo que parches.py necesita distinguir.
+        return nombre.replace("_candle", "candle").replace("vertical_half", "slab")
+
+    peldanos = {i for i, (n, e) in enumerate(paleta) if n.endswith("_stairs") and not e.get("upside_down_bit")}
+    cambios = {}
+    for g in peldanos:
+        i = volumen.find(g)
+        while i >= 0:
+            columna, y = divmod(i, ALTO)
+            x, z = divmod(columna, PROF)
+            r = parches.ultimo_peldano(bloque, x + X0, y, z + Z0)
+            if r:
+                cambios[r[0]] = r[1]
+            i = volumen.find(g, i + 1)
+    cambios.update(parches.barandas_del_pozo())
+    for p, estado in cambios.items():
+        volumen[indice(*p)] = global_de(estado)
+    print(f"escaleras arregladas: {len(cambios)} bloques", flush=True)
+
+
 def leer_piezas(mundo):
     """Recorre la caja: devuelve la paleta global, las piezas y la rejilla para caminar."""
     paleta, claves, mojados = [], {}, set()
@@ -248,6 +281,7 @@ def leer_piezas(mundo):
             for z in range(P):
                 a = ((x0 - X0 + x) * PROF + z0 - Z0 + z) * ALTO + y0
                 volumen[a:a + P] = ids[x * P * P + z:x * P * P + z + P * P:P]
+    arreglar(volumen, paleta, global_de)
     # Para caminar y para enterrar se mira el volumen entero.
     rejilla.datos = volumen.translate(bytes(categorias.get(i, 0) for i in range(256)))
     naturales = {i for i, (n, _) in enumerate(paleta) if n in NATURALES - {"minecraft:air"}}

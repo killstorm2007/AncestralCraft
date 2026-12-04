@@ -1,6 +1,6 @@
 {
   "name": "ancestralcraft-bedrock",
-  "version": "0.6.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,11 +10,12 @@
     "test": "tsc -p . && vitest run && python -m unittest discover -s tools -p \"test_*.py\"",
     "generar:salud": "python tools/generar_salud.py tools/player_vanilla.json behavior_pack/entities/player.json",
     "generar:objetos": "python tools/generar_objetos.py",
-    "generar": "npm run generar:objetos && npm run generar:salud && npm run generar:recetas && npm run generar:botin && npm run generar:mobs && npm run generar:espadas && npm run generar:textos",
+    "generar": "npm run generar:objetos && npm run generar:salud && npm run generar:recetas && npm run generar:botin && npm run generar:mobs && npm run generar:espadas && npm run generar:textos && npm run generar:hidra",
     "generar:recetas": "python tools/convertir_recetas.py",
     "generar:botin": "python tools/generar_botin.py",
     "generar:mobs": "python tools/generar_mobs.py",
     "generar:espadas": "python tools/generar_espadas.py",
+    "generar:hidra": "python tools/generar_hidra.py",
     "generar:textos": "python tools/extraer_textos.py",
     "convertir:limbo": "python tools/convertir_limbo.py"
   },
