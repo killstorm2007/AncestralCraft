@@ -1,0 +1,22 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.ancestralcraft.tajo.girar": {
+      "loop": true,
+      "bones": {
+        "luna": {
+          "rotation": [
+            "q.target_x_rotation",
+            0,
+            12
+          ],
+          "scale": [
+            "q.property('ancestralcraft:limbo') ? 1.333 : 1",
+            1,
+            "q.property('ancestralcraft:limbo') ? 1.333 : 1"
+          ]
+        }
+      }
+    }
+  }
+}

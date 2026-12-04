@@ -1,0 +1,42 @@
+{
+  "format_version": "1.20.30",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ancestralcraft:plantilla_mejora_limbo"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "CRC",
+      "BPN",
+      "CYC"
+    ],
+    "key": {
+      "B": {
+        "item": "ancestralcraft:esencia_blanca"
+      },
+      "C": {
+        "item": "ancestralcraft:ceniza_limbo"
+      },
+      "N": {
+        "item": "ancestralcraft:esencia_negra"
+      },
+      "P": {
+        "item": "minecraft:netherite_upgrade_smithing_template"
+      },
+      "R": {
+        "item": "ancestralcraft:esencia_roja"
+      },
+      "Y": {
+        "item": "ancestralcraft:esencia_amarilla"
+      }
+    },
+    "result": {
+      "item": "ancestralcraft:plantilla_mejora_limbo"
+    },
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    }
+  }
+}

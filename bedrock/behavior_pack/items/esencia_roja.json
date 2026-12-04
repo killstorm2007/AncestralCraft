@@ -1,0 +1,20 @@
+{
+  "format_version": "1.26.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ancestralcraft:esencia_roja",
+      "menu_category": {
+        "category": "items",
+        "group": "ancestralcraft:itemGroup.name.objetos"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ancestralcraft:esencia_roja",
+      "minecraft:display_name": {
+        "value": "item.ancestralcraft:esencia_roja"
+      },
+      "minecraft:max_stack_size": 64,
+      "minecraft:rarity": "uncommon"
+    }
+  }
+}

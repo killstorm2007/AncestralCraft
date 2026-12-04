@@ -1,0 +1,262 @@
+{
+  "objetos": [
+    {
+      "id": "codice",
+      "tipo": "libro",
+      "pila": 1,
+      "rareza": "uncommon",
+      "resistente_fuego": false,
+      "icono": "textures/items/book_written",
+      "clave_nombre": "codice.ancestralcraft.titulo"
+    },
+    {
+      "id": "casco_ancestral",
+      "tipo": "armadura",
+      "pila": 1,
+      "rareza": "rare",
+      "ranura": "head",
+      "set": "ancestral",
+      "defensa": 4,
+      "durabilidad": 3300,
+      "encantabilidad": 20,
+      "resistente_fuego": false
+    },
+    {
+      "id": "pechera_ancestral",
+      "tipo": "armadura",
+      "pila": 1,
+      "rareza": "rare",
+      "ranura": "chest",
+      "set": "ancestral",
+      "defensa": 10,
+      "durabilidad": 4800,
+      "encantabilidad": 20,
+      "resistente_fuego": false
+    },
+    {
+      "id": "pantalones_ancestrales",
+      "tipo": "armadura",
+      "pila": 1,
+      "rareza": "rare",
+      "ranura": "legs",
+      "set": "ancestral",
+      "defensa": 8,
+      "durabilidad": 4500,
+      "encantabilidad": 20,
+      "resistente_fuego": false
+    },
+    {
+      "id": "botas_ancestrales",
+      "tipo": "armadura",
+      "pila": 1,
+      "rareza": "rare",
+      "ranura": "feet",
+      "set": "ancestral",
+      "defensa": 4,
+      "durabilidad": 3900,
+      "encantabilidad": 20,
+      "resistente_fuego": false
+    },
+    {
+      "id": "casco_limbo",
+      "tipo": "armadura",
+      "pila": 1,
+      "rareza": "rare",
+      "ranura": "head",
+      "set": "limbo",
+      "defensa": 6,
+      "durabilidad": 5500,
+      "encantabilidad": 25,
+      "resistente_fuego": true
+    },
+    {
+      "id": "pechera_limbo",
+      "tipo": "armadura",
+      "pila": 1,
+      "rareza": "rare",
+      "ranura": "chest",
+      "set": "limbo",
+      "defensa": 12,
+      "durabilidad": 8000,
+      "encantabilidad": 25,
+      "resistente_fuego": true
+    },
+    {
+      "id": "pantalones_limbo",
+      "tipo": "armadura",
+      "pila": 1,
+      "rareza": "rare",
+      "ranura": "legs",
+      "set": "limbo",
+      "defensa": 10,
+      "durabilidad": 7500,
+      "encantabilidad": 25,
+      "resistente_fuego": true
+    },
+    {
+      "id": "botas_limbo",
+      "tipo": "armadura",
+      "pila": 1,
+      "rareza": "rare",
+      "ranura": "feet",
+      "set": "limbo",
+      "defensa": 6,
+      "durabilidad": 6500,
+      "encantabilidad": 25,
+      "resistente_fuego": true
+    },
+    {
+      "id": "piedra_ancestral",
+      "tipo": "simple",
+      "pila": 64,
+      "rareza": "rare"
+    },
+    {
+      "id": "lingote_ancestral",
+      "tipo": "simple",
+      "pila": 64,
+      "rareza": "epic",
+      "material_herreria": true
+    },
+    {
+      "id": "esencia_roja",
+      "tipo": "simple",
+      "pila": 64,
+      "rareza": "uncommon"
+    },
+    {
+      "id": "esencia_amarilla",
+      "tipo": "simple",
+      "pila": 64,
+      "rareza": "uncommon"
+    },
+    {
+      "id": "esencia_blanca",
+      "tipo": "simple",
+      "pila": 64,
+      "rareza": "uncommon"
+    },
+    {
+      "id": "esencia_negra",
+      "tipo": "simple",
+      "pila": 64,
+      "rareza": "uncommon"
+    },
+    {
+      "id": "corazon_rojo",
+      "tipo": "usable",
+      "pila": 64,
+      "rareza": "epic"
+    },
+    {
+      "id": "corazon_del_limbo",
+      "tipo": "comida",
+      "pila": 64,
+      "rareza": "epic"
+    },
+    {
+      "id": "corazon_amarillo",
+      "tipo": "comida",
+      "pila": 64,
+      "rareza": "epic"
+    },
+    {
+      "id": "bolsa_ancestral",
+      "tipo": "usable",
+      "pila": 1,
+      "rareza": "rare",
+      "resistente_fuego": true
+    },
+    {
+      "id": "ceniza_limbo",
+      "tipo": "simple",
+      "pila": 64,
+      "rareza": "uncommon"
+    },
+    {
+      "id": "totem_alma",
+      "tipo": "simple",
+      "pila": 1,
+      "rareza": "uncommon",
+      "mano_secundaria": true
+    },
+    {
+      "id": "esencia_alma",
+      "tipo": "simple",
+      "pila": 64,
+      "rareza": "uncommon"
+    },
+    {
+      "id": "ceniza_alma",
+      "tipo": "simple",
+      "pila": 64,
+      "rareza": "uncommon"
+    },
+    {
+      "id": "escama_hidra",
+      "tipo": "simple",
+      "pila": 64,
+      "rareza": "rare",
+      "resistente_fuego": true,
+      "material_herreria": true
+    },
+    {
+      "id": "plantilla_mejora_limbo",
+      "tipo": "simple",
+      "pila": 64,
+      "rareza": "uncommon",
+      "plantilla_herreria": true
+    },
+    {
+      "id": "pico_ancestral",
+      "tipo": "pico",
+      "pila": 1,
+      "rareza": "common",
+      "durabilidad": 3000,
+      "encantabilidad": 20,
+      "dano": 7,
+      "resistente_fuego": true
+    },
+    {
+      "id": "sello_negro",
+      "tipo": "simple",
+      "pila": 1,
+      "rareza": "epic"
+    },
+    {
+      "id": "sello_blanco",
+      "tipo": "simple",
+      "pila": 1,
+      "rareza": "epic"
+    },
+    {
+      "id": "sello_rojo",
+      "tipo": "simple",
+      "pila": 1,
+      "rareza": "epic"
+    },
+    {
+      "id": "sello_amarillo",
+      "tipo": "simple",
+      "pila": 1,
+      "rareza": "epic"
+    },
+    {
+      "id": "espada_ancestral", "tipo": "espada", "pila": 1, "rareza": "rare",
+      "durabilidad": 3000, "encantabilidad": 20, "dano": 10, "resistente_fuego": true,
+      "material_herreria": false
+    },
+    {
+      "id": "espada_limbo", "tipo": "espada", "pila": 1, "rareza": "epic",
+      "durabilidad": 5000, "encantabilidad": 22, "dano": 13, "resistente_fuego": true,
+      "reparar": "ancestralcraft:ceniza_limbo"
+    }
+  ],
+  "bloques": [
+    {
+      "id": "bloque_ancestral",
+      "dureza": 4,
+      "sonido": "netherite"
+    }
+  ]
+}

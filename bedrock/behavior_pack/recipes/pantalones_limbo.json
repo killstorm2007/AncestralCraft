@@ -1,0 +1,15 @@
+{
+  "format_version": "1.20.30",
+  "minecraft:recipe_smithing_transform": {
+    "description": {
+      "identifier": "ancestralcraft:pantalones_limbo"
+    },
+    "tags": [
+      "smithing_table"
+    ],
+    "template": "ancestralcraft:plantilla_mejora_limbo",
+    "base": "ancestralcraft:pantalones_ancestrales",
+    "addition": "ancestralcraft:escama_hidra",
+    "result": "ancestralcraft:pantalones_limbo"
+  }
+}

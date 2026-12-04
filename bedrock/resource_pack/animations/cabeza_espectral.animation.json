@@ -1,0 +1,24 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.ancestralcraft.cabeza_espectral.morder": {
+      "loop": true,
+      "bones": {
+        "mandibula_1": {
+          "rotation": [
+            "12 + math.sin(q.life_time * 400) * 10",
+            0,
+            0
+          ]
+        },
+        "cabeza_1": {
+          "rotation": [
+            "q.target_x_rotation",
+            0,
+            0
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "format_version": "1.20.30",
+  "minecraft:recipe_smithing_transform": {
+    "description": {
+      "identifier": "ancestralcraft:pantalones_ancestrales"
+    },
+    "tags": [
+      "smithing_table"
+    ],
+    "template": "minecraft:netherite_upgrade_smithing_template",
+    "base": "minecraft:netherite_leggings",
+    "addition": "ancestralcraft:lingote_ancestral",
+    "result": "ancestralcraft:pantalones_ancestrales"
+  }
+}

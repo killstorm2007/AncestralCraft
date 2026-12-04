@@ -1,0 +1,20 @@
+{
+  "format_version": "1.26.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ancestralcraft:ceniza_alma",
+      "menu_category": {
+        "category": "items",
+        "group": "ancestralcraft:itemGroup.name.objetos"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ancestralcraft:ceniza_alma",
+      "minecraft:display_name": {
+        "value": "item.ancestralcraft:ceniza_alma"
+      },
+      "minecraft:max_stack_size": 64,
+      "minecraft:rarity": "uncommon"
+    }
+  }
+}

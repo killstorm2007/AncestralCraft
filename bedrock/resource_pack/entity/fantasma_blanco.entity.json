@@ -1,0 +1,43 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ancestralcraft:fantasma_blanco",
+      "materials": {
+        "default": "entity_alphablend"
+      },
+      "textures": {
+        "default": "textures/entity/fantasma_blanco"
+      },
+      "geometry": {
+        "default": "geometry.ancestralcraft.fantasma_blanco"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "animations": {
+        "reposo": "animation.ancestralcraft.fantasma_blanco.idle",
+        "mover": "animation.ancestralcraft.fantasma_blanco.mover",
+        "ataque": "animation.ancestralcraft.fantasma_blanco.ataque",
+        "vida": "animation.ancestralcraft.fantasma_blanco.vida",
+        "mirar": "animation.ancestralcraft.fantasma_blanco.mirar",
+        "control_ataque": "controller.animation.ancestralcraft.fantasma_blanco.ataque"
+      },
+      "scripts": {
+        "animate": [
+          "reposo",
+          {
+            "mover": "math.min(1, q.modified_move_speed * 2.5)"
+          },
+          "vida",
+          "mirar",
+          "control_ataque"
+        ]
+      },
+      "spawn_egg": {
+        "base_color": "#E6EBF2",
+        "overlay_color": "#A4AFBC"
+      }
+    }
+  }
+}

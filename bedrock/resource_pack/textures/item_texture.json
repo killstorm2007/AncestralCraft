@@ -1,0 +1,102 @@
+{
+  "resource_pack_name": "ancestralcraft",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "ancestralcraft:codice": {
+      "textures": "textures/items/book_written"
+    },
+    "ancestralcraft:casco_ancestral": {
+      "textures": "textures/items/casco_ancestral"
+    },
+    "ancestralcraft:pechera_ancestral": {
+      "textures": "textures/items/pechera_ancestral"
+    },
+    "ancestralcraft:pantalones_ancestrales": {
+      "textures": "textures/items/pantalones_ancestrales"
+    },
+    "ancestralcraft:botas_ancestrales": {
+      "textures": "textures/items/botas_ancestrales"
+    },
+    "ancestralcraft:casco_limbo": {
+      "textures": "textures/items/casco_limbo"
+    },
+    "ancestralcraft:pechera_limbo": {
+      "textures": "textures/items/pechera_limbo"
+    },
+    "ancestralcraft:pantalones_limbo": {
+      "textures": "textures/items/pantalones_limbo"
+    },
+    "ancestralcraft:botas_limbo": {
+      "textures": "textures/items/botas_limbo"
+    },
+    "ancestralcraft:piedra_ancestral": {
+      "textures": "textures/items/piedra_ancestral"
+    },
+    "ancestralcraft:lingote_ancestral": {
+      "textures": "textures/items/lingote_ancestral"
+    },
+    "ancestralcraft:esencia_roja": {
+      "textures": "textures/items/esencia_roja"
+    },
+    "ancestralcraft:esencia_amarilla": {
+      "textures": "textures/items/esencia_amarilla"
+    },
+    "ancestralcraft:esencia_blanca": {
+      "textures": "textures/items/esencia_blanca"
+    },
+    "ancestralcraft:esencia_negra": {
+      "textures": "textures/items/esencia_negra"
+    },
+    "ancestralcraft:corazon_rojo": {
+      "textures": "textures/items/corazon_rojo"
+    },
+    "ancestralcraft:corazon_del_limbo": {
+      "textures": "textures/items/corazon_del_limbo"
+    },
+    "ancestralcraft:corazon_amarillo": {
+      "textures": "textures/items/corazon_amarillo"
+    },
+    "ancestralcraft:bolsa_ancestral": {
+      "textures": "textures/items/bolsa_ancestral"
+    },
+    "ancestralcraft:ceniza_limbo": {
+      "textures": "textures/items/ceniza_limbo"
+    },
+    "ancestralcraft:totem_alma": {
+      "textures": "textures/items/totem_alma"
+    },
+    "ancestralcraft:esencia_alma": {
+      "textures": "textures/items/esencia_alma"
+    },
+    "ancestralcraft:ceniza_alma": {
+      "textures": "textures/items/ceniza_alma"
+    },
+    "ancestralcraft:escama_hidra": {
+      "textures": "textures/items/escama_hidra"
+    },
+    "ancestralcraft:plantilla_mejora_limbo": {
+      "textures": "textures/items/plantilla_mejora_limbo"
+    },
+    "ancestralcraft:pico_ancestral": {
+      "textures": "textures/items/pico_ancestral"
+    },
+    "ancestralcraft:sello_negro": {
+      "textures": "textures/items/sello_negro"
+    },
+    "ancestralcraft:sello_blanco": {
+      "textures": "textures/items/sello_blanco"
+    },
+    "ancestralcraft:sello_rojo": {
+      "textures": "textures/items/sello_rojo"
+    },
+    "ancestralcraft:sello_amarillo": {
+      "textures": "textures/items/sello_amarillo"
+    },
+    "ancestralcraft:espada_ancestral": {
+      "textures": "textures/items/espada_ancestral"
+    },
+    "ancestralcraft:espada_limbo": {
+      "textures": "textures/items/espada_limbo"
+    }
+  }
+}

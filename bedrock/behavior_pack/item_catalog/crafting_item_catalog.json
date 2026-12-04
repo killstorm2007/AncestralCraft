@@ -1,0 +1,65 @@
+{
+  "format_version": "1.26.60",
+  "minecraft:crafting_items_catalog": {
+    "categories": [
+      {
+        "category_name": "equipment",
+        "groups": [
+          {
+            "group_identifier": {
+              "icon": "ancestralcraft:casco_ancestral",
+              "name": "ancestralcraft:itemGroup.name.equipo"
+            },
+            "items": [
+              "ancestralcraft:casco_ancestral",
+              "ancestralcraft:pechera_ancestral",
+              "ancestralcraft:pantalones_ancestrales",
+              "ancestralcraft:botas_ancestrales",
+              "ancestralcraft:casco_limbo",
+              "ancestralcraft:pechera_limbo",
+              "ancestralcraft:pantalones_limbo",
+              "ancestralcraft:botas_limbo",
+              "ancestralcraft:pico_ancestral",
+              "ancestralcraft:espada_ancestral",
+              "ancestralcraft:espada_limbo"
+            ]
+          }
+        ]
+      },
+      {
+        "category_name": "items",
+        "groups": [
+          {
+            "group_identifier": {
+              "icon": "ancestralcraft:corazon_rojo",
+              "name": "ancestralcraft:itemGroup.name.objetos"
+            },
+            "items": [
+              "ancestralcraft:codice",
+              "ancestralcraft:piedra_ancestral",
+              "ancestralcraft:lingote_ancestral",
+              "ancestralcraft:esencia_roja",
+              "ancestralcraft:esencia_amarilla",
+              "ancestralcraft:esencia_blanca",
+              "ancestralcraft:esencia_negra",
+              "ancestralcraft:corazon_rojo",
+              "ancestralcraft:corazon_del_limbo",
+              "ancestralcraft:corazon_amarillo",
+              "ancestralcraft:bolsa_ancestral",
+              "ancestralcraft:ceniza_limbo",
+              "ancestralcraft:totem_alma",
+              "ancestralcraft:esencia_alma",
+              "ancestralcraft:ceniza_alma",
+              "ancestralcraft:escama_hidra",
+              "ancestralcraft:plantilla_mejora_limbo",
+              "ancestralcraft:sello_negro",
+              "ancestralcraft:sello_blanco",
+              "ancestralcraft:sello_rojo",
+              "ancestralcraft:sello_amarillo"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

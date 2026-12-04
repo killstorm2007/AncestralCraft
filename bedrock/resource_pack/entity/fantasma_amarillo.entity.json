@@ -1,0 +1,43 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ancestralcraft:fantasma_amarillo",
+      "materials": {
+        "default": "entity_alphablend"
+      },
+      "textures": {
+        "default": "textures/entity/fantasma_amarillo"
+      },
+      "geometry": {
+        "default": "geometry.ancestralcraft.fantasma_amarillo"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "animations": {
+        "reposo": "animation.ancestralcraft.fantasma_amarillo.idle",
+        "mover": "animation.ancestralcraft.fantasma_amarillo.mover",
+        "ataque": "animation.ancestralcraft.fantasma_amarillo.ataque",
+        "vida": "animation.ancestralcraft.fantasma_amarillo.vida",
+        "mirar": "animation.ancestralcraft.fantasma_amarillo.mirar",
+        "control_ataque": "controller.animation.ancestralcraft.fantasma_amarillo.ataque"
+      },
+      "scripts": {
+        "animate": [
+          "reposo",
+          {
+            "mover": "math.min(1, q.modified_move_speed * 2.5)"
+          },
+          "vida",
+          "mirar",
+          "control_ataque"
+        ]
+      },
+      "spawn_egg": {
+        "base_color": "#E3BF4D",
+        "overlay_color": "#F4DD87"
+      }
+    }
+  }
+}

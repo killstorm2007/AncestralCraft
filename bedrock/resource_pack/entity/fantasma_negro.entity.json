@@ -1,0 +1,43 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ancestralcraft:fantasma_negro",
+      "materials": {
+        "default": "entity_alphablend"
+      },
+      "textures": {
+        "default": "textures/entity/fantasma_negro"
+      },
+      "geometry": {
+        "default": "geometry.ancestralcraft.fantasma_negro"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "animations": {
+        "reposo": "animation.ancestralcraft.fantasma_negro.idle",
+        "mover": "animation.ancestralcraft.fantasma_negro.mover",
+        "ataque": "animation.ancestralcraft.fantasma_negro.ataque",
+        "vida": "animation.ancestralcraft.fantasma_negro.vida",
+        "mirar": "animation.ancestralcraft.fantasma_negro.mirar",
+        "control_ataque": "controller.animation.ancestralcraft.fantasma_negro.ataque"
+      },
+      "scripts": {
+        "animate": [
+          "reposo",
+          {
+            "mover": "math.min(1, q.modified_move_speed * 2.5)"
+          },
+          "vida",
+          "mirar",
+          "control_ataque"
+        ]
+      },
+      "spawn_egg": {
+        "base_color": "#1B1722",
+        "overlay_color": "#68646E"
+      }
+    }
+  }
+}

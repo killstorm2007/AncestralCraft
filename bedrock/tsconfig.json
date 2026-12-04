@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "ES2022",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "lib": [
+      "ES2023"
+    ],
+    "resolveJsonModule": true
+  },
+  "include": [
+    "scripts",
+    "tests",
+    "datos"
+  ]
+}

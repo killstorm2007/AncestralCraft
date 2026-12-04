@@ -1,0 +1,30 @@
+{
+  "format_version": "1.26.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ancestralcraft:corazon_amarillo",
+      "menu_category": {
+        "category": "items",
+        "group": "ancestralcraft:itemGroup.name.objetos"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ancestralcraft:corazon_amarillo",
+      "minecraft:display_name": {
+        "value": "item.ancestralcraft:corazon_amarillo"
+      },
+      "minecraft:max_stack_size": 64,
+      "minecraft:rarity": "epic",
+      "minecraft:food": {
+        "can_always_eat": true,
+        "nutrition": 0,
+        "saturation_modifier": 0
+      },
+      "minecraft:use_modifiers": {
+        "use_duration": 1.6,
+        "movement_modifier": 0.35
+      },
+      "minecraft:use_animation": "eat"
+    }
+  }
+}

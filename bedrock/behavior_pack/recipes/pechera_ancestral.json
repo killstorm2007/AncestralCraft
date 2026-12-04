@@ -1,0 +1,15 @@
+{
+  "format_version": "1.20.30",
+  "minecraft:recipe_smithing_transform": {
+    "description": {
+      "identifier": "ancestralcraft:pechera_ancestral"
+    },
+    "tags": [
+      "smithing_table"
+    ],
+    "template": "minecraft:netherite_upgrade_smithing_template",
+    "base": "minecraft:netherite_chestplate",
+    "addition": "ancestralcraft:lingote_ancestral",
+    "result": "ancestralcraft:pechera_ancestral"
+  }
+}

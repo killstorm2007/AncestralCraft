@@ -1,0 +1,46 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "sound_effects": {
+        "tajo": "ancestralcraft.parca.tajo"
+      },
+      "identifier": "ancestralcraft:parca",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/parca"
+      },
+      "geometry": {
+        "default": "geometry.ancestralcraft.parca"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "animations": {
+        "reposo": "animation.ancestralcraft.parca.idle",
+        "mover": "animation.ancestralcraft.parca.caminar",
+        "ataque": "animation.ancestralcraft.parca.ataque",
+        "vida": "animation.ancestralcraft.parca.vida",
+        "mirar": "animation.ancestralcraft.parca.mirar",
+        "control_ataque": "controller.animation.ancestralcraft.parca.ataque"
+      },
+      "scripts": {
+        "animate": [
+          "reposo",
+          {
+            "mover": "math.min(1, q.modified_move_speed * 2.5)"
+          },
+          "vida",
+          "mirar",
+          "control_ataque"
+        ]
+      },
+      "spawn_egg": {
+        "base_color": "#2F2636",
+        "overlay_color": "#BDB9B2"
+      }
+    }
+  }
+}

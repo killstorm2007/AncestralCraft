@@ -1,0 +1,48 @@
+{
+  "format_version": "1.26.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ancestralcraft:pechera_ancestral",
+      "menu_category": {
+        "category": "equipment",
+        "group": "ancestralcraft:itemGroup.name.equipo"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ancestralcraft:pechera_ancestral",
+      "minecraft:display_name": {
+        "value": "item.ancestralcraft:pechera_ancestral"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:rarity": "rare",
+      "minecraft:wearable": {
+        "slot": "slot.armor.chest",
+        "protection": 10
+      },
+      "minecraft:durability": {
+        "max_durability": 4800
+      },
+      "minecraft:enchantable": {
+        "slot": "armor_torso",
+        "value": 20
+      },
+      "minecraft:repairable": {
+        "repair_items": [
+          {
+            "items": [
+              "ancestralcraft:lingote_ancestral"
+            ],
+            "repair_amount": "q.max_durability * 0.25"
+          }
+        ]
+      },
+      "minecraft:tags": {
+        "tags": [
+          "minecraft:is_armor",
+          "minecraft:trimmable_armors",
+          "minecraft:transformable_items"
+        ]
+      }
+    }
+  }
+}

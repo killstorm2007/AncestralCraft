@@ -1,0 +1,60 @@
+{
+  "format_version": "1.26.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ancestralcraft:pico_ancestral",
+      "menu_category": {
+        "category": "equipment",
+        "group": "ancestralcraft:itemGroup.name.equipo"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ancestralcraft:pico_ancestral",
+      "minecraft:display_name": {
+        "value": "item.ancestralcraft:pico_ancestral"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:rarity": "common",
+      "minecraft:fire_resistant": {
+        "value": true
+      },
+      "minecraft:durability": {
+        "max_durability": 3000
+      },
+      "minecraft:damage": 7,
+      "minecraft:hand_equipped": true,
+      "minecraft:enchantable": {
+        "slot": "pickaxe",
+        "value": 20
+      },
+      "minecraft:repairable": {
+        "repair_items": [
+          {
+            "items": [
+              "ancestralcraft:lingote_ancestral"
+            ],
+            "repair_amount": "q.max_durability * 0.25"
+          }
+        ]
+      },
+      "minecraft:digger": {
+        "use_efficiency": true,
+        "destroy_speeds": [
+          {
+            "block": {
+              "tags": "q.any_tag('minecraft:is_pickaxe_item_destructible')"
+            },
+            "speed": 11
+          }
+        ]
+      },
+      "minecraft:tags": {
+        "tags": [
+          "minecraft:is_pickaxe",
+          "minecraft:is_tool",
+          "minecraft:transformable_items"
+        ]
+      }
+    }
+  }
+}

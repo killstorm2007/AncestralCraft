@@ -1,0 +1,118 @@
+{
+  "entity_sounds": {
+    "entities": {
+      "ancestralcraft:fantasma_negro": {
+        "volume": 1.0,
+        "pitch": [
+          0.9,
+          1.1
+        ],
+        "events": {
+          "ambient": "ancestralcraft.fantasma.reposo",
+          "hurt": "ancestralcraft.fantasma.dano",
+          "death": "ancestralcraft.fantasma.muerte"
+        }
+      },
+      "ancestralcraft:fantasma_blanco": {
+        "volume": 1.0,
+        "pitch": [
+          0.9,
+          1.1
+        ],
+        "events": {
+          "ambient": "ancestralcraft.fantasma.reposo",
+          "hurt": "ancestralcraft.fantasma.dano",
+          "death": "ancestralcraft.fantasma.muerte"
+        }
+      },
+      "ancestralcraft:fantasma_rojo": {
+        "volume": 1.0,
+        "pitch": [
+          0.9,
+          1.1
+        ],
+        "events": {
+          "ambient": "ancestralcraft.fantasma.reposo",
+          "hurt": "ancestralcraft.fantasma.dano",
+          "death": "ancestralcraft.fantasma.muerte"
+        }
+      },
+      "ancestralcraft:fantasma_amarillo": {
+        "volume": 1.0,
+        "pitch": [
+          0.9,
+          1.1
+        ],
+        "events": {
+          "ambient": "ancestralcraft.fantasma.reposo",
+          "hurt": "ancestralcraft.fantasma.dano",
+          "death": "ancestralcraft.fantasma.muerte"
+        }
+      },
+      "ancestralcraft:caballero_espectral": {
+        "volume": 1.0,
+        "pitch": [
+          0.9,
+          1.1
+        ],
+        "events": {
+          "ambient": "ancestralcraft.caballero.reposo",
+          "hurt": "ancestralcraft.caballero.dano",
+          "death": "ancestralcraft.caballero.muerte",
+          "step": {
+            "sound": "ancestralcraft.caballero.pasos",
+            "volume": 0.5,
+            "pitch": [
+              0.9,
+              1.1
+            ]
+          }
+        }
+      },
+      "ancestralcraft:coloso": {
+        "volume": 1.0,
+        "pitch": [
+          0.9,
+          1.05
+        ],
+        "events": {
+          "ambient": "ancestralcraft.coloso.reposo",
+          "hurt": "ancestralcraft.coloso.dano",
+          "death": "ancestralcraft.coloso.muerte",
+          "step": {
+            "sound": "ancestralcraft.coloso.pasos",
+            "volume": 0.9,
+            "pitch": [
+              0.9,
+              1.1
+            ]
+          }
+        }
+      },
+      "ancestralcraft:gargola": {
+        "volume": 1.0,
+        "pitch": [
+          0.9,
+          1.1
+        ],
+        "events": {
+          "ambient": "ancestralcraft.gargola.reposo",
+          "hurt": "ancestralcraft.gargola.dano",
+          "death": "ancestralcraft.gargola.muerte"
+        }
+      },
+      "ancestralcraft:parca": {
+        "volume": 1.0,
+        "pitch": [
+          0.9,
+          1.1
+        ],
+        "events": {
+          "ambient": "ancestralcraft.parca.reposo",
+          "hurt": "ancestralcraft.parca.dano",
+          "death": "ancestralcraft.parca.muerte"
+        }
+      }
+    }
+  }
+}

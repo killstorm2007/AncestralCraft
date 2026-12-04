@@ -1,0 +1,273 @@
+{
+  "mobs": [
+    {
+      "id": "fantasma_negro",
+      "modelo": "fantasma_negro",
+      "sonidos": "fantasma",
+      "material": "entity_alphablend",
+      "huevo": [
+        "#1B1722",
+        "#68646E"
+      ],
+      "tono": [
+        0.9,
+        1.1
+      ],
+      "intervalo_ambiente": 8,
+      "persistente": false,
+      "animaciones": {
+        "reposo": "idle",
+        "mover": "mover",
+        "ataque": "ataque"
+      },
+      "vida": 40,
+      "dano": 12,
+      "velocidad": 0.22,
+      "persecucion": 1.8,
+      "vision": 24,
+      "ancho": 0.8,
+      "alto": 2.0,
+      "entre_golpes": 1,
+      "resistencia_empuje": 0,
+      "paseo": 1,
+      "mirada": 16,
+      "esencia": "ancestralcraft:esencia_negra"
+    },
+    {
+      "id": "fantasma_blanco",
+      "modelo": "fantasma_blanco",
+      "sonidos": "fantasma",
+      "material": "entity_alphablend",
+      "huevo": [
+        "#E6EBF2",
+        "#A4AFBC"
+      ],
+      "tono": [
+        0.9,
+        1.1
+      ],
+      "intervalo_ambiente": 8,
+      "persistente": false,
+      "animaciones": {
+        "reposo": "idle",
+        "mover": "mover",
+        "ataque": "ataque"
+      },
+      "vida": 40,
+      "dano": 12,
+      "velocidad": 0.22,
+      "persecucion": 1.2,
+      "vision": 32,
+      "ancho": 0.8,
+      "alto": 2.0,
+      "entre_golpes": 1,
+      "resistencia_empuje": 0,
+      "paseo": 1,
+      "mirada": 16,
+      "esencia": "ancestralcraft:esencia_blanca"
+    },
+    {
+      "id": "fantasma_rojo",
+      "modelo": "fantasma_rojo",
+      "sonidos": "fantasma",
+      "material": "entity_alphablend",
+      "huevo": [
+        "#8D1A1A",
+        "#96675D"
+      ],
+      "tono": [
+        0.9,
+        1.1
+      ],
+      "intervalo_ambiente": 8,
+      "persistente": false,
+      "animaciones": {
+        "reposo": "idle",
+        "mover": "mover",
+        "ataque": "ataque"
+      },
+      "vida": 40,
+      "dano": 12,
+      "velocidad": 0.25,
+      "persecucion": 1.5,
+      "vision": 40,
+      "ancho": 0.8,
+      "alto": 2.0,
+      "entre_golpes": 0.1,
+      "resistencia_empuje": 0,
+      "paseo": 1,
+      "mirada": 16,
+      "esencia": "ancestralcraft:esencia_roja"
+    },
+    {
+      "id": "fantasma_amarillo",
+      "modelo": "fantasma_amarillo",
+      "sonidos": "fantasma",
+      "material": "entity_alphablend",
+      "huevo": [
+        "#E3BF4D",
+        "#F4DD87"
+      ],
+      "tono": [
+        0.9,
+        1.1
+      ],
+      "intervalo_ambiente": 8,
+      "persistente": false,
+      "animaciones": {
+        "reposo": "idle",
+        "mover": "mover",
+        "ataque": "ataque"
+      },
+      "vida": 40,
+      "dano": 28,
+      "velocidad": 0.22,
+      "persecucion": 1.5,
+      "vision": 36,
+      "ancho": 0.8,
+      "alto": 2.0,
+      "entre_golpes": 1,
+      "resistencia_empuje": 0,
+      "paseo": 1,
+      "mirada": 16,
+      "esencia": "ancestralcraft:esencia_amarilla"
+    },
+    {
+      "id": "caballero_espectral",
+      "modelo": "caballero_espectral",
+      "sonidos": "caballero",
+      "material": "entity_alphatest",
+      "huevo": [
+        "#313136",
+        "#5D8177"
+      ],
+      "tono": [
+        0.9,
+        1.1
+      ],
+      "intervalo_ambiente": 4,
+      "persistente": true,
+      "animaciones": {
+        "reposo": "idle",
+        "mover": "caminar",
+        "ataque": "ataque"
+      },
+      "vida": 80,
+      "dano": 15,
+      "velocidad": 0.2,
+      "persecucion": 1.1,
+      "vision": 32,
+      "ancho": 0.9,
+      "alto": 2.4,
+      "entre_golpes": 1,
+      "resistencia_empuje": 0.8,
+      "paseo": 0.7,
+      "mirada": 12,
+      "volumen_pasos": 0.5,
+      "armadura": 12,
+      "dureza": 4
+    },
+    {
+      "id": "coloso",
+      "modelo": "caballero_espectral",
+      "sonidos": "coloso",
+      "material": "entity_alphatest",
+      "huevo": [
+        "#4E4638",
+        "#8B7E69"
+      ],
+      "tono": [
+        0.9,
+        1.05
+      ],
+      "intervalo_ambiente": 4,
+      "persistente": true,
+      "animaciones": {
+        "reposo": "idle",
+        "mover": "caminar",
+        "ataque": "ataque"
+      },
+      "vida": 160,
+      "dano": 20,
+      "velocidad": 0.17,
+      "persecucion": 1.1,
+      "vision": 32,
+      "ancho": 0.9,
+      "alto": 2.4,
+      "entre_golpes": 1,
+      "resistencia_empuje": 1,
+      "paseo": 0.7,
+      "mirada": 12,
+      "volumen_pasos": 0.9,
+      "escala": 2,
+      "armadura": 16,
+      "dureza": 4
+    },
+    {
+      "id": "gargola",
+      "modelo": "gargola",
+      "sonidos": "gargola",
+      "material": "entity_alphatest",
+      "huevo": [
+        "#55565E",
+        "#878686"
+      ],
+      "tono": [
+        0.9,
+        1.1
+      ],
+      "intervalo_ambiente": 4,
+      "persistente": true,
+      "animaciones": {
+        "reposo": "volar",
+        "ataque": "ataque"
+      },
+      "vida": 30,
+      "dano": 10,
+      "velocidad": 0.3,
+      "persecucion": 1,
+      "vision": 28,
+      "ancho": 0.9,
+      "alto": 1.4,
+      "entre_golpes": 1.5,
+      "resistencia_empuje": 0,
+      "paseo": 1,
+      "mirada": 16,
+      "armadura": 8,
+      "dureza": 0
+    },
+    {
+      "id": "parca",
+      "modelo": "parca",
+      "sonidos": "parca",
+      "material": "entity_alphatest",
+      "huevo": [
+        "#2F2636",
+        "#BDB9B2"
+      ],
+      "tono": [
+        0.9,
+        1.1
+      ],
+      "intervalo_ambiente": 6,
+      "persistente": true,
+      "animaciones": {
+        "reposo": "idle",
+        "mover": "caminar",
+        "ataque": "ataque"
+      },
+      "vida": 40,
+      "dano": 8,
+      "velocidad": 0.25,
+      "persecucion": 1.2,
+      "vision": 32,
+      "ancho": 0.8,
+      "alto": 2.4,
+      "entre_golpes": 1,
+      "resistencia_empuje": 0.5,
+      "paseo": 1,
+      "mirada": 8,
+      "alcance": 2
+    }
+  ]
+}

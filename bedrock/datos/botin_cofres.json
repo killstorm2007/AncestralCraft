@@ -1,0 +1,26 @@
+{
+  "loot_tables/chests/ancient_city.json": [
+    { "item": "ancestralcraft:corazon_amarillo", "probabilidad": 0.10 },
+    { "item": "ancestralcraft:piedra_ancestral", "probabilidad": 0.08 },
+    { "item": "ancestralcraft:ceniza_limbo", "probabilidad": 0.10 },
+    { "item": "ancestralcraft:corazon_del_limbo", "probabilidad": 0.10 }
+  ],
+  "loot_tables/chests/trial_chambers/reward.json": [
+    { "item": "ancestralcraft:corazon_rojo", "probabilidad": 0.10 },
+    { "item": "ancestralcraft:piedra_ancestral", "probabilidad": 0.08 },
+    { "item": "ancestralcraft:corazon_del_limbo", "probabilidad": 0.10 },
+    { "item": "ancestralcraft:corazon_amarillo", "probabilidad": 0.10 }
+  ],
+  "loot_tables/chests/bastion_treasure.json": [
+    { "item": "ancestralcraft:corazon_rojo", "probabilidad": 0.10 },
+    { "item": "ancestralcraft:piedra_ancestral", "probabilidad": 0.08 },
+    { "item": "ancestralcraft:ceniza_limbo", "probabilidad": 0.10 },
+    { "item": "ancestralcraft:corazon_del_limbo", "probabilidad": 0.10 },
+    { "item": "ancestralcraft:corazon_amarillo", "probabilidad": 0.10 }
+  ],
+  "loot_tables/chests/end_city_treasure.json": [
+    { "item": "ancestralcraft:corazon_rojo", "probabilidad": 0.15 },
+    { "item": "ancestralcraft:piedra_ancestral", "probabilidad": 0.15 },
+    { "item": "ancestralcraft:corazon_amarillo", "probabilidad": 0.15 }
+  ]
+}

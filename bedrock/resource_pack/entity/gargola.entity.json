@@ -1,0 +1,43 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ancestralcraft:gargola",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/gargola"
+      },
+      "geometry": {
+        "default": "geometry.ancestralcraft.gargola"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "animations": {
+        "reposo": "animation.ancestralcraft.gargola.volar",
+        "ataque": "animation.ancestralcraft.gargola.ataque",
+        "vida": "animation.ancestralcraft.gargola.vida",
+        "mirar": "animation.ancestralcraft.gargola.mirar"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "reposo": "!q.property('ancestralcraft:dormida')"
+          },
+          {
+            "vida": "!q.property('ancestralcraft:dormida')"
+          },
+          {
+            "mirar": "!q.property('ancestralcraft:dormida')"
+          }
+        ]
+      },
+      "spawn_egg": {
+        "base_color": "#55565E",
+        "overlay_color": "#878686"
+      }
+    }
+  }
+}

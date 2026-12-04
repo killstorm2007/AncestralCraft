@@ -1,0 +1,15 @@
+{
+  "format_version": "1.20.30",
+  "minecraft:recipe_smithing_transform": {
+    "description": {
+      "identifier": "ancestralcraft:espada_limbo"
+    },
+    "tags": [
+      "smithing_table"
+    ],
+    "template": "ancestralcraft:plantilla_mejora_limbo",
+    "base": "ancestralcraft:espada_ancestral",
+    "addition": "ancestralcraft:escama_hidra",
+    "result": "ancestralcraft:espada_limbo"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "format_version": "1.20.30",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ancestralcraft:bolsa_ancestral"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "NDN",
+      "DBD",
+      "NDN"
+    ],
+    "key": {
+      "B": {
+        "item": "minecraft:bundle"
+      },
+      "D": {
+        "item": "minecraft:diamond"
+      },
+      "N": {
+        "item": "minecraft:netherite_scrap"
+      }
+    },
+    "result": {
+      "item": "ancestralcraft:bolsa_ancestral"
+    },
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    }
+  }
+}

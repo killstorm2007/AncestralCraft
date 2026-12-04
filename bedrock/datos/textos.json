@@ -1,0 +1,315 @@
+{
+ "capitulos": [
+  {
+   "id": "ancestral",
+   "paginas": 2
+  },
+  {
+   "id": "corazones",
+   "paginas": 1
+  },
+  {
+   "id": "parca",
+   "paginas": 1
+  },
+  {
+   "id": "limbo",
+   "paginas": 2
+  },
+  {
+   "id": "fantasmas",
+   "paginas": 1
+  },
+  {
+   "id": "alma",
+   "paginas": 2
+  },
+  {
+   "id": "sellos",
+   "paginas": 1
+  },
+  {
+   "id": "fortaleza",
+   "paginas": 2
+  },
+  {
+   "id": "atalaya",
+   "paginas": 1
+  },
+  {
+   "id": "hidra",
+   "paginas": 2
+  },
+  {
+   "id": "espadas",
+   "paginas": 1
+  },
+  {
+   "id": "templar",
+   "paginas": 1
+  }
+ ],
+ "camino": [
+  "espada_ancestral",
+  "armadura_ancestral",
+  "limbo/desterrado",
+  "limbo/ecos",
+  "limbo/alma",
+  "limbo/cuatro_sellos",
+  "limbo/tesoro",
+  "limbo/atalaya",
+  "limbo/cazador_hidras",
+  "limbo/leyenda"
+ ],
+ "atriles": [
+  {
+   "pos": [
+    0,
+    65,
+    280
+   ],
+   "id": "leyenda",
+   "paginas": 3
+  },
+  {
+   "pos": [
+    -18,
+    65,
+    300
+   ],
+   "id": "negro",
+   "paginas": 2
+  },
+  {
+   "pos": [
+    -18,
+    65,
+    326
+   ],
+   "id": "blanco",
+   "paginas": 2
+  },
+  {
+   "pos": [
+    18,
+    65,
+    300
+   ],
+   "id": "rojo",
+   "paginas": 2
+  },
+  {
+   "pos": [
+    18,
+    65,
+    326
+   ],
+   "id": "amarillo",
+   "paginas": 2
+  },
+  {
+   "pos": [
+    2,
+    65,
+    339
+   ],
+   "id": "tesoro",
+   "paginas": 3
+  },
+  {
+   "pos": [
+    4,
+    101,
+    680
+   ],
+   "id": "atalaya",
+   "paginas": 3
+  }
+ ],
+ "renglones": {
+  "libro.ancestralcraft.leyenda.1": [
+   true,
+   false,
+   true
+  ],
+  "libro.ancestralcraft.leyenda.2": [
+   true,
+   false,
+   true
+  ],
+  "libro.ancestralcraft.leyenda.3": [
+   true,
+   false,
+   true
+  ],
+  "libro.ancestralcraft.negro.1": [
+   true,
+   false,
+   true
+  ],
+  "libro.ancestralcraft.negro.2": [
+   true,
+   false,
+   true
+  ],
+  "libro.ancestralcraft.blanco.1": [
+   true,
+   false,
+   true
+  ],
+  "libro.ancestralcraft.blanco.2": [
+   true,
+   false,
+   true
+  ],
+  "libro.ancestralcraft.rojo.1": [
+   true,
+   false,
+   true
+  ],
+  "libro.ancestralcraft.rojo.2": [
+   true,
+   false,
+   true
+  ],
+  "libro.ancestralcraft.amarillo.1": [
+   true,
+   false,
+   true
+  ],
+  "libro.ancestralcraft.amarillo.2": [
+   true,
+   false,
+   true
+  ],
+  "libro.ancestralcraft.tesoro.2": [
+   true,
+   false,
+   true
+  ],
+  "libro.ancestralcraft.atalaya.2": [
+   true,
+   false,
+   true
+  ],
+  "libro.ancestralcraft.atalaya.3": [
+   true,
+   false,
+   true
+  ],
+  "codice.ancestralcraft.ancestral.1": [
+   true,
+   false,
+   true
+  ],
+  "codice.ancestralcraft.ancestral.2": [
+   true,
+   false,
+   true,
+   true,
+   true,
+   false,
+   true
+  ],
+  "codice.ancestralcraft.corazones.1": [
+   true,
+   false,
+   true,
+   false,
+   true,
+   false,
+   true
+  ],
+  "codice.ancestralcraft.parca.1": [
+   true,
+   false,
+   true,
+   false,
+   true
+  ],
+  "codice.ancestralcraft.limbo.1": [
+   true,
+   false,
+   true,
+   true,
+   true
+  ],
+  "codice.ancestralcraft.limbo.2": [
+   true,
+   false,
+   true,
+   false,
+   true
+  ],
+  "codice.ancestralcraft.fantasmas.1": [
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   false,
+   true
+  ],
+  "codice.ancestralcraft.alma.1": [
+   true,
+   false,
+   true
+  ],
+  "codice.ancestralcraft.alma.2": [
+   true,
+   false,
+   true
+  ],
+  "codice.ancestralcraft.sellos.1": [
+   true,
+   false,
+   true,
+   true,
+   true,
+   false,
+   true
+  ],
+  "codice.ancestralcraft.fortaleza.1": [
+   true,
+   false,
+   true
+  ],
+  "codice.ancestralcraft.fortaleza.2": [
+   true,
+   false,
+   true,
+   false,
+   true
+  ],
+  "codice.ancestralcraft.atalaya.1": [
+   true,
+   false,
+   true
+  ],
+  "codice.ancestralcraft.hidra.1": [
+   true,
+   false,
+   true
+  ],
+  "codice.ancestralcraft.hidra.2": [
+   true,
+   false,
+   true,
+   false,
+   true
+  ],
+  "codice.ancestralcraft.espadas.1": [
+   true,
+   false,
+   true,
+   false,
+   true
+  ],
+  "codice.ancestralcraft.templar.1": [
+   true,
+   false,
+   true
+  ]
+ }
+}

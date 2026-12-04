@@ -1,0 +1,33 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.ancestralcraft.parca.ataque": {
+      "initial_state": "normal",
+      "states": {
+        "normal": {
+          "transitions": [
+            {
+              "ataque": "q.is_delayed_attacking"
+            }
+          ]
+        },
+        "ataque": {
+          "animations": [
+            "ataque"
+          ],
+          "transitions": [
+            {
+              "normal": "!q.is_delayed_attacking"
+            }
+          ],
+          "blend_transition": 0.1,
+          "sound_effects": [
+            {
+              "effect": "tajo"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

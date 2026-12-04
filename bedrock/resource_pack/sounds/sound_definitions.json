@@ -1,0 +1,160 @@
+{
+  "format_version": "1.20.20",
+  "sound_definitions": {
+    "ancestralcraft.fantasma.reposo": {
+      "category": "hostile",
+      "subtitle": "subtitles.ancestralcraft.fantasma.reposo",
+      "sounds": [
+        "sounds/ancestralcraft/fantasma/reposo1",
+        "sounds/ancestralcraft/fantasma/reposo2"
+      ]
+    },
+    "ancestralcraft.fantasma.dano": {
+      "category": "hostile",
+      "subtitle": "subtitles.ancestralcraft.fantasma.dano",
+      "sounds": [
+        "sounds/ancestralcraft/fantasma/dano1",
+        "sounds/ancestralcraft/fantasma/dano2"
+      ]
+    },
+    "ancestralcraft.fantasma.muerte": {
+      "category": "hostile",
+      "subtitle": "subtitles.ancestralcraft.fantasma.muerte",
+      "sounds": [
+        "sounds/ancestralcraft/fantasma/muerte1"
+      ]
+    },
+    "ancestralcraft.parca.reposo": {
+      "category": "hostile",
+      "subtitle": "subtitles.ancestralcraft.parca.reposo",
+      "sounds": [
+        "sounds/ancestralcraft/parca/reposo1",
+        "sounds/ancestralcraft/parca/reposo2"
+      ]
+    },
+    "ancestralcraft.parca.dano": {
+      "category": "hostile",
+      "subtitle": "subtitles.ancestralcraft.parca.dano",
+      "sounds": [
+        "sounds/ancestralcraft/parca/dano1",
+        "sounds/ancestralcraft/parca/dano2"
+      ]
+    },
+    "ancestralcraft.parca.muerte": {
+      "category": "hostile",
+      "subtitle": "subtitles.ancestralcraft.parca.muerte",
+      "sounds": [
+        "sounds/ancestralcraft/parca/muerte1"
+      ]
+    },
+    "ancestralcraft.parca.tajo": {
+      "category": "hostile",
+      "subtitle": "subtitles.ancestralcraft.parca.tajo",
+      "sounds": [
+        "sounds/ancestralcraft/parca/tajo1",
+        "sounds/ancestralcraft/parca/tajo2"
+      ]
+    },
+    "ancestralcraft.caballero.reposo": {
+      "category": "hostile",
+      "subtitle": "subtitles.ancestralcraft.caballero.reposo",
+      "sounds": [
+        "sounds/ancestralcraft/caballero/reposo1",
+        "sounds/ancestralcraft/caballero/reposo2"
+      ]
+    },
+    "ancestralcraft.caballero.dano": {
+      "category": "hostile",
+      "subtitle": "subtitles.ancestralcraft.caballero.dano",
+      "sounds": [
+        "sounds/ancestralcraft/caballero/dano1",
+        "sounds/ancestralcraft/caballero/dano2"
+      ]
+    },
+    "ancestralcraft.caballero.muerte": {
+      "category": "hostile",
+      "subtitle": "subtitles.ancestralcraft.caballero.muerte",
+      "sounds": [
+        "sounds/ancestralcraft/caballero/muerte1"
+      ]
+    },
+    "ancestralcraft.caballero.pasos": {
+      "category": "hostile",
+      "subtitle": "subtitles.ancestralcraft.caballero.pasos",
+      "sounds": [
+        "sounds/ancestralcraft/caballero/pasos1",
+        "sounds/ancestralcraft/caballero/pasos2"
+      ]
+    },
+    "ancestralcraft.coloso.reposo": {
+      "category": "hostile",
+      "subtitle": "subtitles.ancestralcraft.coloso.reposo",
+      "sounds": [
+        "sounds/ancestralcraft/coloso/reposo1",
+        "sounds/ancestralcraft/coloso/reposo2"
+      ]
+    },
+    "ancestralcraft.coloso.dano": {
+      "category": "hostile",
+      "subtitle": "subtitles.ancestralcraft.coloso.dano",
+      "sounds": [
+        "sounds/ancestralcraft/coloso/dano1",
+        "sounds/ancestralcraft/coloso/dano2"
+      ]
+    },
+    "ancestralcraft.coloso.muerte": {
+      "category": "hostile",
+      "subtitle": "subtitles.ancestralcraft.coloso.muerte",
+      "sounds": [
+        "sounds/ancestralcraft/coloso/muerte1"
+      ]
+    },
+    "ancestralcraft.coloso.pasos": {
+      "category": "hostile",
+      "subtitle": "subtitles.ancestralcraft.coloso.pasos",
+      "sounds": [
+        "sounds/ancestralcraft/coloso/pasos1",
+        "sounds/ancestralcraft/coloso/pasos2"
+      ]
+    },
+    "ancestralcraft.gargola.reposo": {
+      "category": "hostile",
+      "subtitle": "subtitles.ancestralcraft.gargola.reposo",
+      "sounds": [
+        "sounds/ancestralcraft/gargola/reposo1",
+        "sounds/ancestralcraft/gargola/reposo2"
+      ]
+    },
+    "ancestralcraft.gargola.dano": {
+      "category": "hostile",
+      "subtitle": "subtitles.ancestralcraft.gargola.dano",
+      "sounds": [
+        "sounds/ancestralcraft/gargola/dano1",
+        "sounds/ancestralcraft/gargola/dano2"
+      ]
+    },
+    "ancestralcraft.gargola.muerte": {
+      "category": "hostile",
+      "subtitle": "subtitles.ancestralcraft.gargola.muerte",
+      "sounds": [
+        "sounds/ancestralcraft/gargola/muerte1"
+      ]
+    },
+    "ancestralcraft.gargola.despertar": {
+      "category": "hostile",
+      "subtitle": "subtitles.ancestralcraft.gargola.despertar",
+      "sounds": [
+        "sounds/ancestralcraft/gargola/despertar1",
+        "sounds/ancestralcraft/gargola/despertar2"
+      ]
+    },
+    "ancestralcraft.fantasma.golpe": {
+      "category": "hostile",
+      "subtitle": "subtitles.ancestralcraft.fantasma.golpe",
+      "sounds": [
+        "sounds/ancestralcraft/fantasma/golpe1",
+        "sounds/ancestralcraft/fantasma/golpe2"
+      ]
+    }
+  }
+}

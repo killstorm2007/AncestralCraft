@@ -1,0 +1,29 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ancestralcraft:cabeza_espectral",
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/entity/cabeza_espectral"
+      },
+      "geometry": {
+        "default": "geometry.ancestralcraft.cabeza_espectral"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "animations": {
+        "morder": "animation.ancestralcraft.cabeza_espectral.morder"
+      },
+      "scripts": {
+        "animate": [
+          "morder"
+        ],
+        "scale": "0.8"
+      }
+    }
+  }
+}

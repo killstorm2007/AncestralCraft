@@ -1,0 +1,33 @@
+{
+  "format_version": "1.20.30",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ancestralcraft:lingote_ancestral"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "PDP",
+      "DND",
+      "PDP"
+    ],
+    "key": {
+      "D": {
+        "item": "minecraft:diamond"
+      },
+      "N": {
+        "item": "minecraft:netherite_ingot"
+      },
+      "P": {
+        "item": "ancestralcraft:piedra_ancestral"
+      }
+    },
+    "result": {
+      "item": "ancestralcraft:lingote_ancestral"
+    },
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    }
+  }
+}

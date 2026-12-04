@@ -1,0 +1,43 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ancestralcraft:coloso",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/coloso"
+      },
+      "geometry": {
+        "default": "geometry.ancestralcraft.caballero_espectral"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "animations": {
+        "reposo": "animation.ancestralcraft.caballero_espectral.idle",
+        "mover": "animation.ancestralcraft.caballero_espectral.caminar",
+        "ataque": "animation.ancestralcraft.caballero_espectral.ataque",
+        "vida": "animation.ancestralcraft.caballero_espectral.vida",
+        "mirar": "animation.ancestralcraft.caballero_espectral.mirar",
+        "control_ataque": "controller.animation.ancestralcraft.caballero_espectral.ataque"
+      },
+      "scripts": {
+        "animate": [
+          "reposo",
+          {
+            "mover": "math.min(1, q.modified_move_speed * 2.5)"
+          },
+          "vida",
+          "mirar",
+          "control_ataque"
+        ]
+      },
+      "spawn_egg": {
+        "base_color": "#4E4638",
+        "overlay_color": "#8B7E69"
+      }
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format_version": "1.20.30",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ancestralcraft:ceniza_alma"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "ACR",
+      "CEC",
+      "BCN"
+    ],
+    "key": {
+      "A": {
+        "item": "ancestralcraft:esencia_amarilla"
+      },
+      "B": {
+        "item": "ancestralcraft:esencia_blanca"
+      },
+      "C": {
+        "item": "ancestralcraft:ceniza_limbo"
+      },
+      "E": {
+        "item": "ancestralcraft:esencia_alma"
+      },
+      "N": {
+        "item": "ancestralcraft:esencia_negra"
+      },
+      "R": {
+        "item": "ancestralcraft:esencia_roja"
+      }
+    },
+    "result": {
+      "item": "ancestralcraft:ceniza_alma"
+    },
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    }
+  }
+}

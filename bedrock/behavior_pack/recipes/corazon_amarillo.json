@@ -1,0 +1,30 @@
+{
+  "format_version": "1.20.30",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ancestralcraft:corazon_amarillo"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "GGG",
+      "GCG",
+      "GGG"
+    ],
+    "key": {
+      "C": {
+        "item": "ancestralcraft:corazon_del_limbo"
+      },
+      "G": {
+        "item": "minecraft:gold_block"
+      }
+    },
+    "result": {
+      "item": "ancestralcraft:corazon_amarillo"
+    },
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    }
+  }
+}

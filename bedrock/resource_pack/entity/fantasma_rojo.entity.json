@@ -1,0 +1,43 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ancestralcraft:fantasma_rojo",
+      "materials": {
+        "default": "entity_alphablend"
+      },
+      "textures": {
+        "default": "textures/entity/fantasma_rojo"
+      },
+      "geometry": {
+        "default": "geometry.ancestralcraft.fantasma_rojo"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "animations": {
+        "reposo": "animation.ancestralcraft.fantasma_rojo.idle",
+        "mover": "animation.ancestralcraft.fantasma_rojo.mover",
+        "ataque": "animation.ancestralcraft.fantasma_rojo.ataque",
+        "vida": "animation.ancestralcraft.fantasma_rojo.vida",
+        "mirar": "animation.ancestralcraft.fantasma_rojo.mirar",
+        "control_ataque": "controller.animation.ancestralcraft.fantasma_rojo.ataque"
+      },
+      "scripts": {
+        "animate": [
+          "reposo",
+          {
+            "mover": "math.min(1, q.modified_move_speed * 2.5)"
+          },
+          "vida",
+          "mirar",
+          "control_ataque"
+        ]
+      },
+      "spawn_egg": {
+        "base_color": "#8D1A1A",
+        "overlay_color": "#96675D"
+      }
+    }
+  }
+}

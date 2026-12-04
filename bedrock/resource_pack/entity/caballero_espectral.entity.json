@@ -1,0 +1,43 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ancestralcraft:caballero_espectral",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/caballero_espectral"
+      },
+      "geometry": {
+        "default": "geometry.ancestralcraft.caballero_espectral"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "animations": {
+        "reposo": "animation.ancestralcraft.caballero_espectral.idle",
+        "mover": "animation.ancestralcraft.caballero_espectral.caminar",
+        "ataque": "animation.ancestralcraft.caballero_espectral.ataque",
+        "vida": "animation.ancestralcraft.caballero_espectral.vida",
+        "mirar": "animation.ancestralcraft.caballero_espectral.mirar",
+        "control_ataque": "controller.animation.ancestralcraft.caballero_espectral.ataque"
+      },
+      "scripts": {
+        "animate": [
+          "reposo",
+          {
+            "mover": "math.min(1, q.modified_move_speed * 2.5)"
+          },
+          "vida",
+          "mirar",
+          "control_ataque"
+        ]
+      },
+      "spawn_egg": {
+        "base_color": "#313136",
+        "overlay_color": "#5D8177"
+      }
+    }
+  }
+}

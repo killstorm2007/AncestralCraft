@@ -1,0 +1,3483 @@
+{
+ "piedra_ancestral": [
+  {
+   "rawtext": [
+    {
+     "text": "§7§o"
+    },
+    {
+     "translate": "desc.ancestralcraft.fragmento_de_una_civilizacion_olvidada"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7"
+    },
+    {
+     "translate": "desc.ancestralcraft.se_encuentra_en_cofres_de"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§f • "
+    },
+    {
+     "translate": "desc.ancestralcraft.ciudades_antiguas_bastiones_ciudades_del_end"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§f • "
+    },
+    {
+     "translate": "desc.ancestralcraft.y_camaras_de_prueba"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§a"
+    },
+    {
+     "translate": "desc.ancestralcraft.sirve_para_forjar_lingotes_ancestrales"
+    }
+   ]
+  }
+ ],
+ "lingote_ancestral": [
+  {
+   "rawtext": [
+    {
+     "text": "§7§o"
+    },
+    {
+     "translate": "desc.ancestralcraft.metal_antiguo_que_nunca_pierde_su_brillo"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7"
+    },
+    {
+     "translate": "desc.ancestralcraft.receta_4_piedras_ancestrales_4_diamantes"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7"
+    },
+    {
+     "translate": "desc.ancestralcraft.y_1_lingote_de_netherita"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§a"
+    },
+    {
+     "translate": "desc.ancestralcraft.sirve_para"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§f • "
+    },
+    {
+     "translate": "desc.ancestralcraft.mejorar_equipo_de_netherita_a_ancestral"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.mesa_de_herreria_plantilla_de_netherita"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§f • "
+    },
+    {
+     "translate": "desc.ancestralcraft.reparar_el_equipo_ancestral_y_la_armadura_de"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§f • "
+    },
+    {
+     "translate": "desc.ancestralcraft.crear_el_bloque_ancestral_9_lingotes"
+    }
+   ]
+  }
+ ],
+ "bloque_ancestral": [
+  {
+   "rawtext": [
+    {
+     "text": "§7§o"
+    },
+    {
+     "translate": "desc.ancestralcraft.nueve_lingotes_ancestrales_fundidos_en_uno"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§f • "
+    },
+    {
+     "translate": "desc.ancestralcraft.resistencia_a_explosiones_1200"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§f • "
+    },
+    {
+     "translate": "desc.ancestralcraft.los_pistones_no_pueden_moverlo"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.requiere_pico_de_diamante_o_superior"
+    }
+   ]
+  }
+ ],
+ "ceniza_limbo": [
+  {
+   "rawtext": [
+    {
+     "text": "§7§o"
+    },
+    {
+     "translate": "desc.ancestralcraft.polvo_de_las_almas_que_nunca_salieron_del_li"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7"
+    },
+    {
+     "translate": "desc.ancestralcraft.se_encuentra_en_cofres_de"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§f • "
+    },
+    {
+     "translate": "desc.ancestralcraft.ciudades_antiguas_y_bastiones"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§f • "
+    },
+    {
+     "translate": "desc.ancestralcraft.torres_de_la_fortaleza_del_limbo"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§a"
+    },
+    {
+     "translate": "desc.ancestralcraft.sirve_para_crear"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§f • "
+    },
+    {
+     "translate": "desc.ancestralcraft.ceniza_de_alma_totem_de_alma"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§f • "
+    },
+    {
+     "translate": "desc.ancestralcraft.los_4_sellos_y_la_plantilla_del_limbo"
+    }
+   ]
+  }
+ ],
+ "esencia_alma": [
+  {
+   "rawtext": [
+    {
+     "text": "§7§o"
+    },
+    {
+     "translate": "desc.ancestralcraft.un_pedazo_de_tu_propia_alma"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7"
+    },
+    {
+     "translate": "desc.ancestralcraft.se_obtiene_al_activarse_un_totem_de_alma"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7"
+    },
+    {
+     "translate": "desc.ancestralcraft.2_por_cada_uso"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§a"
+    },
+    {
+     "translate": "desc.ancestralcraft.sirve_para_crear_ceniza_de_alma"
+    }
+   ]
+  }
+ ],
+ "ceniza_alma": [
+  {
+   "rawtext": [
+    {
+     "text": "§7§o"
+    },
+    {
+     "translate": "desc.ancestralcraft.las_cuatro_esencias_fundidas_con_tu_alma"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7"
+    },
+    {
+     "translate": "desc.ancestralcraft.receta_1_esencia_de_cada_color_4_cenizas"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7"
+    },
+    {
+     "translate": "desc.ancestralcraft.del_limbo_y_1_esencia_del_alma"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§a"
+    },
+    {
+     "translate": "desc.ancestralcraft.sirve_para"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§f • "
+    },
+    {
+     "translate": "desc.ancestralcraft.crear_los_4_sellos_de_los_altares"
+    }
+   ]
+  }
+ ],
+ "cabeza_hidra": [
+  {
+   "rawtext": [
+    {
+     "text": "§7§o"
+    },
+    {
+     "translate": "desc.ancestralcraft.sus_ojos_todavia_brillan_con_fuego_del_alma"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7"
+    },
+    {
+     "translate": "desc.ancestralcraft.trofeo_la_suelta_la_hidra_del_limbo_al_morir"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7"
+    },
+    {
+     "translate": "desc.ancestralcraft.se_coloca_mirando_hacia_quien_la_pone"
+    }
+   ]
+  }
+ ],
+ "escama_hidra": [
+  {
+   "rawtext": [
+    {
+     "text": "§7§o"
+    },
+    {
+     "translate": "desc.ancestralcraft.fria_como_el_abismo_y_dura_como_la_obsidiana"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7"
+    },
+    {
+     "translate": "desc.ancestralcraft.la_suelta_la_hidra_del_limbo_jefa_de_la"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7"
+    },
+    {
+     "translate": "desc.ancestralcraft.cima_de_la_atalaya_mas_si_quemas_sus_munones"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§a"
+    },
+    {
+     "translate": "desc.ancestralcraft.sirve_para"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§f • "
+    },
+    {
+     "translate": "desc.ancestralcraft.mejorar_a_nivel_del_limbo_la_armadura_ancest"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§f • "
+    },
+    {
+     "translate": "desc.ancestralcraft.y_la_espada_ancestral"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.con_la_plantilla_del_limbo_en_la_herreria"
+    }
+   ]
+  }
+ ],
+ "plantilla_mejora_limbo": [
+  {
+   "rawtext": [
+    {
+     "text": "§7§o"
+    },
+    {
+     "translate": "desc.ancestralcraft.plantilla_de_herreria_grabada_con_runas_del"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.se_aplica_a"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f"
+    },
+    {
+     "translate": "desc.ancestralcraft.armadura_y_espada_ancestrales"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.material"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f"
+    },
+    {
+     "translate": "desc.ancestralcraft.escama_de_hidra"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.resultado"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§b"
+    },
+    {
+     "translate": "desc.ancestralcraft.equipo_del_limbo"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7"
+    },
+    {
+     "translate": "desc.ancestralcraft.receta_plantilla_de_netherita_4_cenizas"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7"
+    },
+    {
+     "translate": "desc.ancestralcraft.del_limbo_y_1_esencia_de_cada_color"
+    }
+   ]
+  }
+ ],
+ "corazon_rojo": [
+  {
+   "rawtext": [
+    {
+     "text": "§7§o"
+    },
+    {
+     "translate": "desc.ancestralcraft.late_con_una_fuerza_que_no_es_tuya"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§a"
+    },
+    {
+     "translate": "desc.ancestralcraft.al_usarlo"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§c • "
+    },
+    {
+     "translate": "desc.ancestralcraft.1_de_salud_maxima_permanente"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.limite"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f"
+    },
+    {
+     "translate": "desc.ancestralcraft.50_100_de_salud"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7"
+    },
+    {
+     "translate": "desc.ancestralcraft.se_encuentra_en_cofres_de_estructuras_raras"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7"
+    },
+    {
+     "translate": "desc.ancestralcraft.y_de_la_fortaleza_del_limbo"
+    }
+   ]
+  }
+ ],
+ "corazon_del_limbo": [
+  {
+   "rawtext": [
+    {
+     "text": "§7§o"
+    },
+    {
+     "translate": "desc.ancestralcraft.el_limbo_devuelve_lo_que_te_quito_y_lo_que_t"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§a"
+    },
+    {
+     "translate": "desc.ancestralcraft.al_comerlo"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§f • "
+    },
+    {
+     "translate": "desc.ancestralcraft.tu_salud_maxima_vuelve_a_10"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§f • "
+    },
+    {
+     "translate": "desc.ancestralcraft.recuperas_los_corazones_perdidos_en_el_agua"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§f • "
+    },
+    {
+     "translate": "desc.ancestralcraft.del_limbo_y_con_los_totems_de_alma"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§f • "
+    },
+    {
+     "translate": "desc.ancestralcraft.te_cura_por_completo"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§c"
+    },
+    {
+     "translate": "desc.ancestralcraft.tambien_elimina_los_corazones_ganados"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§c"
+    },
+    {
+     "translate": "desc.ancestralcraft.con_corazones_rojos"
+    }
+   ]
+  }
+ ],
+ "corazon_amarillo": [
+  {
+   "rawtext": [
+    {
+     "text": "§7§o"
+    },
+    {
+     "translate": "desc.ancestralcraft.un_corazon_lleno_de_energia_dorada"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§a"
+    },
+    {
+     "translate": "desc.ancestralcraft.al_comerlo"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.absorcion_v"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§e"
+    },
+    {
+     "translate": "desc.ancestralcraft.10_dorados_durante_2_00"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7"
+    },
+    {
+     "translate": "desc.ancestralcraft.receta_corazon_del_limbo_rodeado"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7"
+    },
+    {
+     "translate": "desc.ancestralcraft.de_8_bloques_de_oro"
+    }
+   ]
+  }
+ ],
+ "totem_alma": [
+  {
+   "rawtext": [
+    {
+     "text": "§7§o"
+    },
+    {
+     "translate": "desc.ancestralcraft.tu_alma_paga_el_precio_de_seguir_vivo"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§a"
+    },
+    {
+     "translate": "desc.ancestralcraft.al_morir_con_el_en_la_mano"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§f • "
+    },
+    {
+     "translate": "desc.ancestralcraft.te_salva_como_un_totem_de_la_inmortalidad"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§c • "
+    },
+    {
+     "translate": "desc.ancestralcraft.pierdes_1_de_salud_maxima_permanente"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§6 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.recibes_2_esencias_del_alma"
+    }
+   ]
+  }
+ ],
+ "pico_ancestral": [
+  {
+   "rawtext": [
+    {
+     "text": "§7§o"
+    },
+    {
+     "translate": "desc.ancestralcraft.parte_la_roca_como_si_fuera_arena"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§a"
+    },
+    {
+     "translate": "desc.ancestralcraft.habilidad"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§f • "
+    },
+    {
+     "translate": "desc.ancestralcraft.mina_un_area_de_33_en_cada_golpe"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.agachate_para_minar_un_solo_bloque"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.velocidad_de_minado"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f"
+    },
+    {
+     "translate": "desc.ancestralcraft.11_netherita_9"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.durabilidad"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f3000"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.encantabilidad"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f20"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.no_se_quema_en_fuego_ni_lava"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.se_repara_con_lingote_ancestral"
+    }
+   ]
+  }
+ ],
+ "espada_ancestral": [
+  {
+   "rawtext": [
+    {
+     "text": "§7§o"
+    },
+    {
+     "translate": "desc.ancestralcraft.su_filo_corta_incluso_lo_que_no_toca"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§a"
+    },
+    {
+     "translate": "desc.ancestralcraft.clic_derecho_tajo_ancestral"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§f • "
+    },
+    {
+     "translate": "desc.ancestralcraft.media_luna_que_atraviesa_enemigos"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.dano"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f10"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.alcance"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f"
+    },
+    {
+     "translate": "desc.ancestralcraft.12_bloques"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.espera"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f6 s"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§6 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.doble_dano_a_las_cabezas_de_la_hidra"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.durabilidad"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f3000"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.no_se_quema_en_fuego_ni_lava"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.se_repara_con_lingote_ancestral"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§d"
+    },
+    {
+     "translate": "desc.ancestralcraft.mejorala_a_espada_del_limbo_con_la"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§d"
+    },
+    {
+     "translate": "desc.ancestralcraft.plantilla_del_limbo_y_escama_de_hidra"
+    }
+   ]
+  }
+ ],
+ "espada_limbo": [
+  {
+   "rawtext": [
+    {
+     "text": "§7§o"
+    },
+    {
+     "translate": "desc.ancestralcraft.la_hidra_aun_muerde_desde_dentro_del_acero"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§a"
+    },
+    {
+     "translate": "desc.ancestralcraft.clic_derecho_tajo_del_limbo"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.dano"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f14"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.alcance"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f"
+    },
+    {
+     "translate": "desc.ancestralcraft.16_bloques"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.espera"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f6 s"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§b"
+    },
+    {
+     "translate": "desc.ancestralcraft.agachado_clic_derecho_cabezas_de_la_hidra"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§f • "
+    },
+    {
+     "translate": "desc.ancestralcraft.3_cabezas_muerden_a_los_monstruos_cercanos"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.duracion"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f10 s"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.espera"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f30 s"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§6 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.doble_dano_a_las_cabezas_de_la_hidra"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§6 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.y_quema_sus_munones_al_cortarlas"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.durabilidad"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f5000"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.no_se_quema_en_fuego_ni_lava"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.se_repara_con_ceniza_del_limbo"
+    }
+   ]
+  }
+ ],
+ "bolsa_ancestral": [
+  {
+   "rawtext": [
+    {
+     "text": "§7§o"
+    },
+    {
+     "translate": "desc.ancestralcraft.cabe_mas_dentro_que_fuera"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§a"
+    },
+    {
+     "translate": "desc.ancestralcraft.clic_derecho_para_abrirla"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.capacidad"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§6"
+    },
+    {
+     "translate": "desc.ancestralcraft.27_espacios"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§f • "
+    },
+    {
+     "translate": "desc.ancestralcraft.guarda_objetos_sin_ocupar_tu_inventario"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.no_se_quema_en_fuego_ni_lava"
+    }
+   ]
+  }
+ ],
+ "casco_ancestral": [
+  {
+   "rawtext": [
+    {
+     "text": "§7§o"
+    },
+    {
+     "translate": "desc.ancestralcraft.forjada_con_lingotes_ancestrales_sobre_nethe"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§6§l"
+    },
+    {
+     "translate": "desc.ancestralcraft.armadura_ancestral_completa_4_piezas"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.armadura"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f26"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.dureza"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f16"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.resistencia_al_empuje"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f100%"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.salud_maxima"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§c+4 (+2 ❤)"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.encantabilidad"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f20"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.durabilidad_de_esta_pieza"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f3300"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.no_se_quema_en_fuego_ni_lava"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.se_repara_con_lingote_ancestral"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§d"
+    },
+    {
+     "translate": "desc.ancestralcraft.mejorala_a_armadura_del_limbo_con_la"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§d"
+    },
+    {
+     "translate": "desc.ancestralcraft.plantilla_del_limbo_y_escama_de_hidra"
+    }
+   ]
+  }
+ ],
+ "pechera_ancestral": [
+  {
+   "rawtext": [
+    {
+     "text": "§7§o"
+    },
+    {
+     "translate": "desc.ancestralcraft.forjada_con_lingotes_ancestrales_sobre_nethe"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§6§l"
+    },
+    {
+     "translate": "desc.ancestralcraft.armadura_ancestral_completa_4_piezas"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.armadura"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f26"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.dureza"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f16"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.resistencia_al_empuje"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f100%"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.salud_maxima"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§c+4 (+2 ❤)"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.encantabilidad"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f20"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.durabilidad_de_esta_pieza"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f4800"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.no_se_quema_en_fuego_ni_lava"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.se_repara_con_lingote_ancestral"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§d"
+    },
+    {
+     "translate": "desc.ancestralcraft.mejorala_a_armadura_del_limbo_con_la"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§d"
+    },
+    {
+     "translate": "desc.ancestralcraft.plantilla_del_limbo_y_escama_de_hidra"
+    }
+   ]
+  }
+ ],
+ "pantalones_ancestrales": [
+  {
+   "rawtext": [
+    {
+     "text": "§7§o"
+    },
+    {
+     "translate": "desc.ancestralcraft.forjada_con_lingotes_ancestrales_sobre_nethe"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§6§l"
+    },
+    {
+     "translate": "desc.ancestralcraft.armadura_ancestral_completa_4_piezas"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.armadura"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f26"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.dureza"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f16"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.resistencia_al_empuje"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f100%"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.salud_maxima"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§c+4 (+2 ❤)"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.encantabilidad"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f20"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.durabilidad_de_esta_pieza"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f4500"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.no_se_quema_en_fuego_ni_lava"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.se_repara_con_lingote_ancestral"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§d"
+    },
+    {
+     "translate": "desc.ancestralcraft.mejorala_a_armadura_del_limbo_con_la"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§d"
+    },
+    {
+     "translate": "desc.ancestralcraft.plantilla_del_limbo_y_escama_de_hidra"
+    }
+   ]
+  }
+ ],
+ "botas_ancestrales": [
+  {
+   "rawtext": [
+    {
+     "text": "§7§o"
+    },
+    {
+     "translate": "desc.ancestralcraft.forjada_con_lingotes_ancestrales_sobre_nethe"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§6§l"
+    },
+    {
+     "translate": "desc.ancestralcraft.armadura_ancestral_completa_4_piezas"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.armadura"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f26"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.dureza"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f16"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.resistencia_al_empuje"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f100%"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.salud_maxima"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§c+4 (+2 ❤)"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.encantabilidad"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f20"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.durabilidad_de_esta_pieza"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f3900"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.no_se_quema_en_fuego_ni_lava"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.se_repara_con_lingote_ancestral"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§d"
+    },
+    {
+     "translate": "desc.ancestralcraft.mejorala_a_armadura_del_limbo_con_la"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§d"
+    },
+    {
+     "translate": "desc.ancestralcraft.plantilla_del_limbo_y_escama_de_hidra"
+    }
+   ]
+  }
+ ],
+ "casco_limbo": [
+  {
+   "rawtext": [
+    {
+     "text": "§7§o"
+    },
+    {
+     "translate": "desc.ancestralcraft.templada_con_escamas_de_la_hidra_del_limbo"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§b§l"
+    },
+    {
+     "translate": "desc.ancestralcraft.armadura_del_limbo_completa_4_piezas"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.armadura"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f"
+    },
+    {
+     "translate": "desc.ancestralcraft.34_maximo_efectivo_30"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.dureza"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f20"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.resistencia_al_empuje"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f100%"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.salud_maxima"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§c+8 (+4 ❤)"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.encantabilidad"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f25"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.bono_de_set"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§d"
+    },
+    {
+     "translate": "desc.ancestralcraft.30_de_dano_de_criaturas_del_limbo"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.durabilidad_de_esta_pieza"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f5500"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.no_se_quema_en_fuego_ni_lava"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.se_repara_con_lingote_ancestral"
+    }
+   ]
+  }
+ ],
+ "pechera_limbo": [
+  {
+   "rawtext": [
+    {
+     "text": "§7§o"
+    },
+    {
+     "translate": "desc.ancestralcraft.templada_con_escamas_de_la_hidra_del_limbo"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§b§l"
+    },
+    {
+     "translate": "desc.ancestralcraft.armadura_del_limbo_completa_4_piezas"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.armadura"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f"
+    },
+    {
+     "translate": "desc.ancestralcraft.34_maximo_efectivo_30"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.dureza"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f20"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.resistencia_al_empuje"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f100%"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.salud_maxima"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§c+8 (+4 ❤)"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.encantabilidad"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f25"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.bono_de_set"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§d"
+    },
+    {
+     "translate": "desc.ancestralcraft.30_de_dano_de_criaturas_del_limbo"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.durabilidad_de_esta_pieza"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f8000"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.no_se_quema_en_fuego_ni_lava"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.se_repara_con_lingote_ancestral"
+    }
+   ]
+  }
+ ],
+ "pantalones_limbo": [
+  {
+   "rawtext": [
+    {
+     "text": "§7§o"
+    },
+    {
+     "translate": "desc.ancestralcraft.templada_con_escamas_de_la_hidra_del_limbo"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§b§l"
+    },
+    {
+     "translate": "desc.ancestralcraft.armadura_del_limbo_completa_4_piezas"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.armadura"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f"
+    },
+    {
+     "translate": "desc.ancestralcraft.34_maximo_efectivo_30"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.dureza"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f20"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.resistencia_al_empuje"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f100%"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.salud_maxima"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§c+8 (+4 ❤)"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.encantabilidad"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f25"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.bono_de_set"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§d"
+    },
+    {
+     "translate": "desc.ancestralcraft.30_de_dano_de_criaturas_del_limbo"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.durabilidad_de_esta_pieza"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f7500"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.no_se_quema_en_fuego_ni_lava"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.se_repara_con_lingote_ancestral"
+    }
+   ]
+  }
+ ],
+ "botas_limbo": [
+  {
+   "rawtext": [
+    {
+     "text": "§7§o"
+    },
+    {
+     "translate": "desc.ancestralcraft.templada_con_escamas_de_la_hidra_del_limbo"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§b§l"
+    },
+    {
+     "translate": "desc.ancestralcraft.armadura_del_limbo_completa_4_piezas"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.armadura"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f"
+    },
+    {
+     "translate": "desc.ancestralcraft.34_maximo_efectivo_30"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.dureza"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f20"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.resistencia_al_empuje"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f100%"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.salud_maxima"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§c+8 (+4 ❤)"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.encantabilidad"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f25"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.bono_de_set"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§d"
+    },
+    {
+     "translate": "desc.ancestralcraft.30_de_dano_de_criaturas_del_limbo"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.durabilidad_de_esta_pieza"
+    },
+    {
+     "text": "§7: "
+    },
+    {
+     "text": "§f6500"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.no_se_quema_en_fuego_ni_lava"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7 • "
+    },
+    {
+     "translate": "desc.ancestralcraft.se_repara_con_lingote_ancestral"
+    }
+   ]
+  }
+ ],
+ "esencia_negra": [
+  {
+   "rawtext": [
+    {
+     "text": "§7§o"
+    },
+    {
+     "translate": "desc.ancestralcraft.resto_de",
+     "with": {
+      "rawtext": [
+       {
+        "translate": "entity.ancestralcraft.fantasma_negro"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7"
+    },
+    {
+     "translate": "desc.ancestralcraft.derrotar_a",
+     "with": {
+      "rawtext": [
+       {
+        "translate": "entity.ancestralcraft.fantasma_negro"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7"
+    },
+    {
+     "translate": "desc.ancestralcraft.en_la_dimension_del_limbo"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§a"
+    },
+    {
+     "translate": "desc.ancestralcraft.sirve_para_crear"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§f • "
+    },
+    {
+     "translate": "item.ancestralcraft.sello_negro"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§f • "
+    },
+    {
+     "translate": "desc.ancestralcraft.ceniza_de_alma_y_totem_de_alma"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§f • "
+    },
+    {
+     "translate": "desc.ancestralcraft.plantilla_del_limbo"
+    }
+   ]
+  }
+ ],
+ "sello_negro": [
+  {
+   "rawtext": [
+    {
+     "text": "§7§o"
+    },
+    {
+     "translate": "desc.ancestralcraft.un_sello_que_vibra_cerca_de_su_altar"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§8"
+    },
+    {
+     "translate": "desc.ancestralcraft.colocar_en_altar",
+     "with": {
+      "rawtext": [
+       {
+        "translate": "color.ancestralcraft.negro"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7"
+    },
+    {
+     "translate": "desc.ancestralcraft.del_palacio_de_la_fortaleza_del_limbo"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§d"
+    },
+    {
+     "translate": "desc.ancestralcraft.con_los_4_sellos_colocados_se_abre"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§d"
+    },
+    {
+     "translate": "desc.ancestralcraft.el_pasadizo_secreto_tras_el_trono"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7"
+    },
+    {
+     "translate": "desc.ancestralcraft.receta_sello",
+     "with": {
+      "rawtext": [
+       {
+        "translate": "item.ancestralcraft.esencia_negra"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7"
+    },
+    {
+     "translate": "desc.ancestralcraft.receta_sello_2"
+    }
+   ]
+  }
+ ],
+ "esencia_blanca": [
+  {
+   "rawtext": [
+    {
+     "text": "§7§o"
+    },
+    {
+     "translate": "desc.ancestralcraft.resto_de",
+     "with": {
+      "rawtext": [
+       {
+        "translate": "entity.ancestralcraft.fantasma_blanco"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7"
+    },
+    {
+     "translate": "desc.ancestralcraft.derrotar_a",
+     "with": {
+      "rawtext": [
+       {
+        "translate": "entity.ancestralcraft.fantasma_blanco"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7"
+    },
+    {
+     "translate": "desc.ancestralcraft.en_la_dimension_del_limbo"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§a"
+    },
+    {
+     "translate": "desc.ancestralcraft.sirve_para_crear"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§f • "
+    },
+    {
+     "translate": "item.ancestralcraft.sello_blanco"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§f • "
+    },
+    {
+     "translate": "desc.ancestralcraft.ceniza_de_alma_y_totem_de_alma"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§f • "
+    },
+    {
+     "translate": "desc.ancestralcraft.plantilla_del_limbo"
+    }
+   ]
+  }
+ ],
+ "sello_blanco": [
+  {
+   "rawtext": [
+    {
+     "text": "§7§o"
+    },
+    {
+     "translate": "desc.ancestralcraft.un_sello_que_vibra_cerca_de_su_altar"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§f"
+    },
+    {
+     "translate": "desc.ancestralcraft.colocar_en_altar",
+     "with": {
+      "rawtext": [
+       {
+        "translate": "color.ancestralcraft.blanco"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7"
+    },
+    {
+     "translate": "desc.ancestralcraft.del_palacio_de_la_fortaleza_del_limbo"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§d"
+    },
+    {
+     "translate": "desc.ancestralcraft.con_los_4_sellos_colocados_se_abre"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§d"
+    },
+    {
+     "translate": "desc.ancestralcraft.el_pasadizo_secreto_tras_el_trono"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7"
+    },
+    {
+     "translate": "desc.ancestralcraft.receta_sello",
+     "with": {
+      "rawtext": [
+       {
+        "translate": "item.ancestralcraft.esencia_blanca"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7"
+    },
+    {
+     "translate": "desc.ancestralcraft.receta_sello_2"
+    }
+   ]
+  }
+ ],
+ "esencia_roja": [
+  {
+   "rawtext": [
+    {
+     "text": "§7§o"
+    },
+    {
+     "translate": "desc.ancestralcraft.resto_de",
+     "with": {
+      "rawtext": [
+       {
+        "translate": "entity.ancestralcraft.fantasma_rojo"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7"
+    },
+    {
+     "translate": "desc.ancestralcraft.derrotar_a",
+     "with": {
+      "rawtext": [
+       {
+        "translate": "entity.ancestralcraft.fantasma_rojo"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7"
+    },
+    {
+     "translate": "desc.ancestralcraft.en_la_dimension_del_limbo"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§a"
+    },
+    {
+     "translate": "desc.ancestralcraft.sirve_para_crear"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§f • "
+    },
+    {
+     "translate": "item.ancestralcraft.sello_rojo"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§f • "
+    },
+    {
+     "translate": "desc.ancestralcraft.ceniza_de_alma_y_totem_de_alma"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§f • "
+    },
+    {
+     "translate": "desc.ancestralcraft.plantilla_del_limbo"
+    }
+   ]
+  }
+ ],
+ "sello_rojo": [
+  {
+   "rawtext": [
+    {
+     "text": "§7§o"
+    },
+    {
+     "translate": "desc.ancestralcraft.un_sello_que_vibra_cerca_de_su_altar"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§c"
+    },
+    {
+     "translate": "desc.ancestralcraft.colocar_en_altar",
+     "with": {
+      "rawtext": [
+       {
+        "translate": "color.ancestralcraft.rojo"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7"
+    },
+    {
+     "translate": "desc.ancestralcraft.del_palacio_de_la_fortaleza_del_limbo"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§d"
+    },
+    {
+     "translate": "desc.ancestralcraft.con_los_4_sellos_colocados_se_abre"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§d"
+    },
+    {
+     "translate": "desc.ancestralcraft.el_pasadizo_secreto_tras_el_trono"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7"
+    },
+    {
+     "translate": "desc.ancestralcraft.receta_sello",
+     "with": {
+      "rawtext": [
+       {
+        "translate": "item.ancestralcraft.esencia_roja"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7"
+    },
+    {
+     "translate": "desc.ancestralcraft.receta_sello_2"
+    }
+   ]
+  }
+ ],
+ "esencia_amarilla": [
+  {
+   "rawtext": [
+    {
+     "text": "§7§o"
+    },
+    {
+     "translate": "desc.ancestralcraft.resto_de",
+     "with": {
+      "rawtext": [
+       {
+        "translate": "entity.ancestralcraft.fantasma_amarillo"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7"
+    },
+    {
+     "translate": "desc.ancestralcraft.derrotar_a",
+     "with": {
+      "rawtext": [
+       {
+        "translate": "entity.ancestralcraft.fantasma_amarillo"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7"
+    },
+    {
+     "translate": "desc.ancestralcraft.en_la_dimension_del_limbo"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§a"
+    },
+    {
+     "translate": "desc.ancestralcraft.sirve_para_crear"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§f • "
+    },
+    {
+     "translate": "item.ancestralcraft.sello_amarillo"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§f • "
+    },
+    {
+     "translate": "desc.ancestralcraft.ceniza_de_alma_y_totem_de_alma"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§f • "
+    },
+    {
+     "translate": "desc.ancestralcraft.plantilla_del_limbo"
+    }
+   ]
+  }
+ ],
+ "sello_amarillo": [
+  {
+   "rawtext": [
+    {
+     "text": "§7§o"
+    },
+    {
+     "translate": "desc.ancestralcraft.un_sello_que_vibra_cerca_de_su_altar"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§e"
+    },
+    {
+     "translate": "desc.ancestralcraft.colocar_en_altar",
+     "with": {
+      "rawtext": [
+       {
+        "translate": "color.ancestralcraft.amarillo"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7"
+    },
+    {
+     "translate": "desc.ancestralcraft.del_palacio_de_la_fortaleza_del_limbo"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§d"
+    },
+    {
+     "translate": "desc.ancestralcraft.con_los_4_sellos_colocados_se_abre"
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§d"
+    },
+    {
+     "translate": "desc.ancestralcraft.el_pasadizo_secreto_tras_el_trono"
+    }
+   ]
+  },
+  {
+   "text": ""
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7"
+    },
+    {
+     "translate": "desc.ancestralcraft.receta_sello",
+     "with": {
+      "rawtext": [
+       {
+        "translate": "item.ancestralcraft.esencia_amarilla"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "rawtext": [
+    {
+     "text": "§7"
+    },
+    {
+     "translate": "desc.ancestralcraft.receta_sello_2"
+    }
+   ]
+  }
+ ]
+}

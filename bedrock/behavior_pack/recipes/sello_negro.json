@@ -1,0 +1,33 @@
+{
+  "format_version": "1.20.30",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ancestralcraft:sello_negro"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "ECE",
+      "CAC",
+      "ECE"
+    ],
+    "key": {
+      "A": {
+        "item": "ancestralcraft:ceniza_alma"
+      },
+      "C": {
+        "item": "ancestralcraft:ceniza_limbo"
+      },
+      "E": {
+        "item": "ancestralcraft:esencia_negra"
+      }
+    },
+    "result": {
+      "item": "ancestralcraft:sello_negro"
+    },
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    }
+  }
+}

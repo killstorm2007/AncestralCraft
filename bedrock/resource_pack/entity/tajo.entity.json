@@ -1,0 +1,30 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ancestralcraft:tajo",
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "textures": {
+        "ancestral": "textures/entity/tajo_ancestral",
+        "limbo": "textures/entity/tajo_limbo"
+      },
+      "geometry": {
+        "default": "geometry.ancestralcraft.tajo"
+      },
+      "render_controllers": [
+        "controller.render.ancestralcraft.tajo"
+      ],
+      "animations": {
+        "girar": "animation.ancestralcraft.tajo.girar"
+      },
+      "scripts": {
+        "animate": [
+          "girar"
+        ],
+        "scale": "1.0"
+      }
+    }
+  }
+}
