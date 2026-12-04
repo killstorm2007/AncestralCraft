@@ -130,6 +130,9 @@ public final class LimboSantuarioGenerator {
 
     private static WeakReference<ServerLevel> ultimoNivelVerificado = new WeakReference<>(null);
 
+    /** Construcción en marcha, si la hay. */
+    private static LimboObra obra;
+
     private LimboSantuarioGenerator() {
     }
 
@@ -137,36 +140,61 @@ public final class LimboSantuarioGenerator {
     // ENTRADA PÚBLICA
     // =========================================================
 
-    public static void generarSiNecesario(ServerLevel level) {
+    /**
+     * Construye el santuario poco a poco si falta, y pone al día los Limbos ya construidos.
+     * Se llama cada tick; devuelve true cuando el Limbo está listo para recibir jugadores.
+     */
+    public static boolean prepararSiNecesario(ServerLevel level) {
         if (level == ultimoNivelVerificado.get()) {
-            return;
+            return true;
         }
-
-        if (!level.getBlockState(MARCADOR).is(Blocks.REINFORCED_DEEPSLATE)) {
-            generar(level, level.getSeed() ^ 0x4C494D424FL);
-            level.setBlock(MARCADOR, Blocks.REINFORCED_DEEPSLATE.defaultBlockState(), FLAGS);
+        if (obra == null || obra.nivel() != level) {           // otro mundo: la obra anterior ya no vale
+            obra = new LimboObra(level);
+            if (!level.getBlockState(MARCADOR).is(Blocks.REINFORCED_DEEPSLATE)) {
+                planificar(level, level.getSeed() ^ 0x4C494D424FL);
+            } else {
+                obra.zona(FORTALEZA_X - MEDIO_PATIO - 40, FORTALEZA_Z - MEDIO_PATIO - 40,
+                        FORTALEZA_X + MEDIO_PATIO + 40, FORTALEZA_Z + MEDIO_PATIO + 40);
+            }
+            obra.tarea(() -> LimboDecoracion.decorarSiNecesario(level));      // también mejora los Limbos ya construidos
+            obra.tarea(() -> LimboInteriores.decorarSiNecesario(level));
         }
-
-        LimboDecoracion.decorarSiNecesario(level);          // también mejora los Limbos ya construidos
-        LimboInteriores.decorarSiNecesario(level);
-
+        if (!obra.avanzar()) {
+            return false;
+        }
+        obra = null;
         ultimoNivelVerificado = new WeakReference<>(level);
+        return true;
     }
 
-    private static void generar(ServerLevel level, long semilla) {
+    /** El santuario ya está construido y decorado en este mundo. */
+    public static boolean listo(ServerLevel level) {
+        return level == ultimoNivelVerificado.get();
+    }
+
+    /** Reparte la construcción en tareas. Comparten el azar, así que el orden decide el resultado. */
+    private static void planificar(ServerLevel level, long semilla) {
         RandomSource random = RandomSource.create(semilla);
         LimboNoise ruido = new LimboNoise(semilla);
+        int lado = RADIO_ARENA + GROSOR_MURO_ARENA + LARGO_TUNEL;
+        obra.zona(ARENA_X - lado, ARENA_Z - RADIO_ARENA - GROSOR_MURO_ARENA, ARENA_X + lado, INICIO_CORREDOR_Z);
+        obra.zona(ABISMO_X - RADIO_CAMARA - 8, INICIO_CORREDOR_Z, ABISMO_X + RADIO_CAMARA + 8, FIN_CAMINO_SUR_Z);
+        obra.zona(FORTALEZA_X - RADIO_CAVERNA_X - 6, FORTALEZA_Z - RADIO_CAVERNA_Z - 6,
+                FORTALEZA_X + RADIO_CAVERNA_X + 6, FORTALEZA_Z + RADIO_CAVERNA_Z + 6);
+        AncestralCraft.LOGGER.info("Construyendo el santuario del Limbo en segundo plano...");
 
-        construirArena(level, random);
-        construirSalidasLaterales(level, random, ruido);
-        construirCorredor(level, random);
-        construirCamaraAbismo(level, random, ruido);
-        construirFortaleza(level, random, ruido);
+        obra.tarea(() -> construirArena(level, random));
+        obra.tarea(() -> construirSalidasLaterales(level, random, ruido));
+        obra.tarea(() -> construirCorredor(level, random));
+        obra.tarea(() -> construirCamaraAbismo(level, random, ruido));
+        planificarFortaleza(level, random, ruido);
         // El corredor sur se construye después: la caverna de la fortaleza lo borraría.
-        construirCorredor(level, random, INICIO_CAMINO_SUR_Z, FIN_CAMINO_SUR_Z, false);
-        marcarEntradasRosas(level);
-
-        AncestralCraft.LOGGER.info("Santuario del Limbo construido (llegada en {}).", PUNTO_LLEGADA);
+        obra.tarea(() -> construirCorredor(level, random, INICIO_CAMINO_SUR_Z, FIN_CAMINO_SUR_Z, false));
+        obra.tarea(() -> {
+            marcarEntradasRosas(level);
+            level.setBlock(MARCADOR, Blocks.REINFORCED_DEEPSLATE.defaultBlockState(), FLAGS);
+            AncestralCraft.LOGGER.info("Santuario del Limbo construido (llegada en {}).", PUNTO_LLEGADA);
+        });
     }
 
     // =========================================================
@@ -493,74 +521,75 @@ public final class LimboSantuarioGenerator {
     // FORTALEZA GÓTICA
     // =========================================================
 
-    private static void construirFortaleza(ServerLevel level, RandomSource random, LimboNoise ruido) {
-        tallarCavernaFortaleza(level, random, ruido);
-        construirPatio(level, random);
-        construirMuralla(level, random);
+    private static void planificarFortaleza(ServerLevel level, RandomSource random, LimboNoise ruido) {
+        for (int dx = -RADIO_CAVERNA_X - 6; dx <= RADIO_CAVERNA_X + 6; dx++) {
+            final int fdx = dx;
+            obra.tarea(() -> tallarCavernaFortaleza(level, random, ruido, fdx));
+        }
+        obra.tarea(() -> construirPatio(level, random));
+        obra.tarea(() -> construirMuralla(level, random));
         for (int sx : new int[]{-1, 1}) {
             for (int sz : new int[]{-1, 1}) {
-                construirTorre(level, random, FORTALEZA_X + sx * MEDIO_PATIO, FORTALEZA_Z + sz * MEDIO_PATIO,
-                        RADIO_TORRE, ALTURA_TORRE);
+                obra.tarea(() -> construirTorre(level, random, FORTALEZA_X + sx * MEDIO_PATIO, FORTALEZA_Z + sz * MEDIO_PATIO,
+                        RADIO_TORRE, ALTURA_TORRE));
             }
         }
-        construirPuentesYTorresDelLago(level, random);
-        construirPuertaFortaleza(level, random);
-        construirGranSalon(level, random);
-        construirPalacio(level, random);
-        construirBastiones(level, random);
-        construirMatacanes(level);
-        reforzarPuerta(level, random);
-        construirTorreHomenaje(level, random);
-        construirEstatuas(level, random);
-        decorarPatio(level, random);
-        decorarLagoYPatio(level, random);
-        colgarCandelabros(level);
+        obra.tarea(() -> construirPuentesYTorresDelLago(level, random));
+        obra.tarea(() -> construirPuertaFortaleza(level, random));
+        obra.tarea(() -> construirGranSalon(level, random));
+        obra.tarea(() -> construirPalacio(level, random));
+        obra.tarea(() -> construirBastiones(level, random));
+        obra.tarea(() -> construirMatacanes(level));
+        obra.tarea(() -> reforzarPuerta(level, random));
+        obra.tarea(() -> construirTorreHomenaje(level, random));
+        obra.tarea(() -> construirEstatuas(level, random));
+        obra.tarea(() -> decorarPatio(level, random));
+        obra.tarea(() -> decorarLagoYPatio(level, random));
+        obra.tarea(() -> colgarCandelabros(level));
 
-        AncestralCraft.LOGGER.info("Fortaleza del Limbo construida en ({}, {}, {}).",
-                FORTALEZA_X, SUELO_Y, FORTALEZA_Z);
+        obra.tarea(() -> AncestralCraft.LOGGER.info("Fortaleza del Limbo construida en ({}, {}, {}).",
+                FORTALEZA_X, SUELO_Y, FORTALEZA_Z));
     }
 
-    /** Caverna gigante y abovedada donde se asienta la fortaleza. */
-    private static void tallarCavernaFortaleza(ServerLevel level, RandomSource random, LimboNoise ruido) {
-        for (int dx = -RADIO_CAVERNA_X - 6; dx <= RADIO_CAVERNA_X + 6; dx++) {
-            for (int dz = -RADIO_CAVERNA_Z - 6; dz <= RADIO_CAVERNA_Z + 6; dz++) {
-                double ex = dx / (double) RADIO_CAVERNA_X;
-                double ez = dz / (double) RADIO_CAVERNA_Z;
-                double e = ex * ex + ez * ez
-                        + ruido.getFractalNoise2D(dx * 0.05 + 300, dz * 0.05, 2, 0.5, 2.0) * 0.12;
-                if (e > 1.0) continue;
+    /** Una franja de la caverna gigante y abovedada donde se asienta la fortaleza. */
+    private static void tallarCavernaFortaleza(ServerLevel level, RandomSource random, LimboNoise ruido, int dx) {
+        for (int dz = -RADIO_CAVERNA_Z - 6; dz <= RADIO_CAVERNA_Z + 6; dz++) {
+            double ex = dx / (double) RADIO_CAVERNA_X;
+            double ez = dz / (double) RADIO_CAVERNA_Z;
+            double e = ex * ex + ez * ez
+                    + ruido.getFractalNoise2D(dx * 0.05 + 300, dz * 0.05, 2, 0.5, 2.0) * 0.12;
+            if (e > 1.0) continue;
 
-                int x = FORTALEZA_X + dx;
-                int z = FORTALEZA_Z + dz;
-                int altura = (int) Math.round(ALTURA_CAVERNA * Math.sqrt(Math.max(0.0, 1.0 - e * e)))
-                        + (int) (ruido.getNoise2D(dx * 0.1 + 500, dz * 0.1) * 4);
+            int x = FORTALEZA_X + dx;
+            int z = FORTALEZA_Z + dz;
+            int altura = (int) Math.round(ALTURA_CAVERNA * Math.sqrt(Math.max(0.0, 1.0 - e * e)))
+                    + (int) (ruido.getNoise2D(dx * 0.1 + 500, dz * 0.1) * 4);
 
-                for (int h = 1; h <= Math.max(3, altura); h++) {
-                    poner(level, x, SUELO_Y + h, z, AIRE);
+            for (int h = 1; h <= Math.max(3, altura); h++) {
+                poner(level, x, SUELO_Y + h, z, AIRE);
+            }
+            if (e < LIMITE_LAGO) {
+                // Lecho sellado de dos bloques para que el agua no se escape a cuevas inferiores.
+                int fondo = FONDO_LAGO + (int) (ruido.getNoise2D(dx * 0.08 + 900, dz * 0.08) * 2);
+                poner(level, x, fondo - 1, z, roca(random));
+                poner(level, x, fondo, z, random.nextInt(3) == 0
+                        ? Blocks.TUFF.defaultBlockState() : roca(random));
+                for (int y = fondo + 1; y <= NIVEL_LAGO; y++) {
+                    poner(level, x, y, z, AGUA);
                 }
-                if (e < LIMITE_LAGO) {
-                    // Lecho sellado de dos bloques para que el agua no se escape a cuevas inferiores.
-                    int fondo = FONDO_LAGO + (int) (ruido.getNoise2D(dx * 0.08 + 900, dz * 0.08) * 2);
-                    poner(level, x, fondo - 1, z, roca(random));
-                    poner(level, x, fondo, z, random.nextInt(3) == 0
-                            ? Blocks.TUFF.defaultBlockState() : roca(random));
-                    for (int y = fondo + 1; y <= NIVEL_LAGO; y++) {
-                        poner(level, x, y, z, AGUA);
-                    }
-                    for (int y = NIVEL_LAGO + 1; y <= SUELO_Y; y++) {
-                        poner(level, x, y, z, AIRE);
-                    }
-                } else {
-                    // Orilla maciza: contiene el lago por los lados.
-                    for (int y = FONDO_LAGO - 3; y < SUELO_Y; y++) {
-                        poner(level, x, y, z, roca(random));
-                    }
-                    poner(level, x, SUELO_Y, z, random.nextInt(5) == 0
-                            ? Blocks.DEEPSLATE.defaultBlockState()
-                            : Blocks.COBBLED_DEEPSLATE.defaultBlockState());
-                    if (random.nextInt(200) == 0) {
-                        poner(level, x, SUELO_Y + 1, z, vela(random));
-                    }
+                for (int y = NIVEL_LAGO + 1; y <= SUELO_Y; y++) {
+                    poner(level, x, y, z, AIRE);
+                }
+            } else {
+                // Orilla maciza: contiene el lago por los lados.
+                for (int y = FONDO_LAGO - 3; y < SUELO_Y; y++) {
+                    poner(level, x, y, z, roca(random));
+                }
+                poner(level, x, SUELO_Y, z, random.nextInt(5) == 0
+                        ? Blocks.DEEPSLATE.defaultBlockState()
+                        : Blocks.COBBLED_DEEPSLATE.defaultBlockState());
+                if (random.nextInt(200) == 0) {
+                    poner(level, x, SUELO_Y + 1, z, vela(random));
                 }
             }
         }

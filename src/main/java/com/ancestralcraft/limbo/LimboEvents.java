@@ -70,7 +70,9 @@ public final class LimboEvents {
                 continue;
             }
 
-            LimboSantuarioGenerator.generarSiNecesario(world);
+            if (!LimboSantuarioGenerator.prepararSiNecesario(world)) {
+                continue;
+            }
             LimboAtalayaGenerator.tick(world);
             if (LimboAtalayaGenerator.terminada(world)) {
                 LimboArenaJefe.tick(world);

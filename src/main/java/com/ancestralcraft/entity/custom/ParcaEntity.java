@@ -175,8 +175,11 @@ public class ParcaEntity extends Monster {
             return;
         }
 
-        // Construir el santuario solo si todavía no existe.
-        LimboSantuarioGenerator.generarSiNecesario(limbo);
+        // Mundo recién creado: el Limbo aún se construye. La Parca sigue aquí y lo intentará en otro tajo.
+        if (!LimboSantuarioGenerator.listo(limbo)) {
+            player.sendSystemMessage(Component.translatable("msg.ancestralcraft.limbo_formandose"), true);
+            return;
+        }
 
         // El jugador aparece en un punto aleatorio de las cavernas;
         // debe encontrar el santuario (faro rosa) para llegar a la salida.

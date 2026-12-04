@@ -17,7 +17,6 @@ import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
 import java.lang.ref.WeakReference;
-import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
@@ -72,7 +71,8 @@ public final class LimboAtalayaGenerator {
     /** Dónde se deja a quien esté en el lago mientras dura la obra: junto al pozo del cuarto del tesoro. */
     private static final net.minecraft.world.phys.Vec3 REFUGIO = new net.minecraft.world.phys.Vec3(POZO_X + 0.5, SUELO_Y + 1, 337.5);
 
-    private static final ArrayDeque<Runnable> TAREAS = new ArrayDeque<>();
+    /** Obra en marcha, si la hay. */
+    private static LimboObra obra;
     private static WeakReference<ServerLevel> nivelRevisado = new WeakReference<>(null);
     private static long semilla;
 
@@ -85,7 +85,8 @@ public final class LimboAtalayaGenerator {
 
     /** Avanza la obra unos milisegundos; la primera vez decide si hay que construir. */
     public static void tick(ServerLevel level) {
-        if (TAREAS.isEmpty()) {
+        if (obra == null || obra.nivel() != level) {           // otro mundo: la obra anterior ya no vale
+            obra = null;
             if (level == nivelRevisado.get()) {
                 return;
             }
@@ -95,11 +96,8 @@ public final class LimboAtalayaGenerator {
             }
             return;
         }
-        evacuar(level);
-        long limite = System.nanoTime() + 20_000_000L;                         // 20 ms por tick
-        while (!TAREAS.isEmpty() && System.nanoTime() < limite) {
-            TAREAS.poll().run();
-        }
+        if (obra.construyendo()) evacuar(level);
+        if (obra.avanzar()) obra = null;
     }
 
     /** Nadie puede estar en el lago mientras se talla y se construye. */
@@ -130,7 +128,7 @@ public final class LimboAtalayaGenerator {
     }
 
     private static void tarea(ServerLevel level, long sal, Consumer<RandomSource> trabajo) {
-        TAREAS.add(() -> trabajo.accept(RandomSource.create(semilla ^ sal)));
+        obra.tarea(() -> trabajo.accept(RandomSource.create(semilla ^ sal)));
     }
 
     private static void planificar(ServerLevel level) {
@@ -140,11 +138,17 @@ public final class LimboAtalayaGenerator {
             LimboArenaJefe.cancelar(level);
         }
         LimboNoise ruido = new LimboNoise(semilla);
+        obra = new LimboObra(level).zona(LAGO_X - RADIO_LAGO_X - 4, FIN_TUNEL_Z - 40, LAGO_X + RADIO_LAGO_X + 4, LAGO_Z + RADIO_LAGO_Z + 4);
         AncestralCraft.LOGGER.info("Construyendo el gran lago y la atalaya en segundo plano...");
 
         for (int dx = -RADIO_LAGO_X - 4; dx <= RADIO_LAGO_X + 4; dx++) {
             final int fdx = dx;
-            tarea(level, 1000 + dx, r -> tallarFranjaLago(level, r, ruido, fdx));
+            // Cada franja se talla por tramos: entera pasa de 80 000 bloques. El azar es el mismo para toda ella.
+            RandomSource r = RandomSource.create(semilla ^ (1000 + dx));
+            for (int dz = -RADIO_LAGO_Z - 4; dz <= RADIO_LAGO_Z + 4; dz += 16) {
+                final int desde = dz;
+                obra.tarea(() -> tallarFranjaLago(level, r, ruido, fdx, desde, Math.min(desde + 15, RADIO_LAGO_Z + 4)));
+            }
         }
         // El borde del lago tapa el final del túnel: se vuelve a abrir.
         tarea(level, 4999, r -> construirTunel(level, r));
@@ -264,9 +268,9 @@ public final class LimboAtalayaGenerator {
         return ex * ex + ez * ez + ruido.getFractalNoise2D(dx * 0.04 + 700, dz * 0.04, 2, 0.5, 2.0) * 0.1;
     }
 
-    private static void tallarFranjaLago(ServerLevel level, RandomSource random, LimboNoise ruido, int dx) {
+    private static void tallarFranjaLago(ServerLevel level, RandomSource random, LimboNoise ruido, int dx, int desde, int hasta) {
         int x = LAGO_X + dx;
-        for (int dz = -RADIO_LAGO_Z - 4; dz <= RADIO_LAGO_Z + 4; dz++) {
+        for (int dz = desde; dz <= hasta; dz++) {
             double e = elipse(dx, dz, ruido);
             if (e > 1.0) continue;
             int z = LAGO_Z + dz;
