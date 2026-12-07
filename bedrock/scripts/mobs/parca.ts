@@ -3,7 +3,7 @@ import { msg } from "../textos";
 import { almacenJugador, CLAVES_JUGADOR } from "../estado/estado";
 import { alma } from "../particulas";
 import { registrar } from "../registro";
-import { buscarLugar, debeInvocar, esCama, esPasable, Hueco, Punto } from "./reglasParca";
+import { debeInvocar, esCama, Punto } from "./reglasParca";
 
 const ID = "ancestralcraft:parca";
 
@@ -17,30 +17,8 @@ export function estaEnLimbo(p: Player): boolean {
   return almacenJugador(p).get(CLAVES_JUGADOR.enLimbo) === true;
 }
 
-function mirador(dim: Dimension): (pies: Punto) => Hueco | undefined {
-  return (pies) => {
-    try {
-      const [suelo, ...cuerpo] = [-1, 0, 1, 2].map((dy) => dim.getBlock({ x: pies.x, y: pies.y + dy, z: pies.z }));
-      if (!suelo || cuerpo.some((b) => !b)) return undefined;
-      const libre = cuerpo.map((b) => !!b && (b.isAir || esPasable(b.typeId))) as Hueco["libre"];
-      return {
-        sueloFirme: !suelo.isAir && !suelo.isLiquid && !esPasable(suelo.typeId),
-        libre,
-        liquido: cuerpo[0]?.isLiquid ?? true,
-      };
-    } catch {
-      return undefined; // fuera del mundo o sin cargar
-    }
-  };
-}
-
 function invocar(jugador: Player, dim: Dimension, cama: Punto): void {
-  const lugar = buscarLugar(cama, Math.random, mirador(dim));
-  if (!lugar) {
-    console.warn("[AncestralCraft] Parca: no hay sitio libre a 3-6 bloques de la cama.");
-    jugador.sendMessage("§8Algo intentó llegar hasta ti, pero no encontró sitio.");
-    return;
-  }
+  const lugar = cama; // aparece donde estaba la cama
   const pos = { x: lugar.x + 0.5, y: lugar.y, z: lugar.z + 0.5 };
   const parca = dim.spawnEntity(ID, pos);
   const giro = Math.atan2(jugador.location.z - pos.z, jugador.location.x - pos.x);

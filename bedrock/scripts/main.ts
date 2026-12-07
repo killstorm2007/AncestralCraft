@@ -26,7 +26,7 @@ import "./pruebas/pruebaEnd";
 import "./pruebas/pruebaBolsa";
 import "./pruebas/pruebaMobs";
 
-export const VERSION = "1.0.0";
+export const VERSION = "1.0.2";
 
 system.run(() => {
   const iniciados = iniciarTodo();
