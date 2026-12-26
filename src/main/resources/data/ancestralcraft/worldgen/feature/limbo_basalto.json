@@ -1,0 +1,117 @@
+{
+  "type": "minecraft:overlay",
+  "features": [
+    {
+      "feature": {
+        "type": "minecraft:single_block_pillar",
+        "block": {
+          "id": "minecraft:basalt",
+          "properties": {
+            "axis": "y"
+          }
+        },
+        "can_replace": {
+          "type": "minecraft:matching_block_tag",
+          "tag": "minecraft:air"
+        },
+        "direction": "up",
+        "chance_to_continue": 0.88
+      },
+      "placement": []
+    },
+    {
+      "feature": {
+        "type": "minecraft:single_block_pillar",
+        "block": {
+          "id": "minecraft:basalt",
+          "properties": {
+            "axis": "y"
+          }
+        },
+        "can_replace": {
+          "type": "minecraft:matching_block_tag",
+          "tag": "minecraft:air"
+        },
+        "direction": "up",
+        "chance_to_continue": 0.7
+      },
+      "placement": [
+        {
+          "type": "minecraft:offset",
+          "x": 1,
+          "y": 0,
+          "z": 0
+        }
+      ]
+    },
+    {
+      "feature": {
+        "type": "minecraft:single_block_pillar",
+        "block": {
+          "id": "minecraft:blackstone"
+        },
+        "can_replace": {
+          "type": "minecraft:matching_block_tag",
+          "tag": "minecraft:air"
+        },
+        "direction": "up",
+        "chance_to_continue": 0.6
+      },
+      "placement": [
+        {
+          "type": "minecraft:offset",
+          "x": 0,
+          "y": 0,
+          "z": 1
+        }
+      ]
+    },
+    {
+      "feature": {
+        "type": "minecraft:single_block_pillar",
+        "block": {
+          "id": "minecraft:basalt",
+          "properties": {
+            "axis": "y"
+          }
+        },
+        "can_replace": {
+          "type": "minecraft:matching_block_tag",
+          "tag": "minecraft:air"
+        },
+        "direction": "up",
+        "chance_to_continue": 0.55
+      },
+      "placement": [
+        {
+          "type": "minecraft:offset",
+          "x": -1,
+          "y": 0,
+          "z": 0
+        }
+      ]
+    },
+    {
+      "feature": {
+        "type": "minecraft:single_block_pillar",
+        "block": {
+          "id": "minecraft:blackstone"
+        },
+        "can_replace": {
+          "type": "minecraft:matching_block_tag",
+          "tag": "minecraft:air"
+        },
+        "direction": "up",
+        "chance_to_continue": 0.5
+      },
+      "placement": [
+        {
+          "type": "minecraft:offset",
+          "x": 0,
+          "y": 0,
+          "z": -1
+        }
+      ]
+    }
+  ]
+}

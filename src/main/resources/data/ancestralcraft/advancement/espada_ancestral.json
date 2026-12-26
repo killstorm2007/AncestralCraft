@@ -1,5 +1,5 @@
 {
-  "parent": "ancestralcraft:root",
+  "parent": "ancestralcraft:lingote_ancestral",
   "display": {
     "icon": {
       "id": "ancestralcraft:espada_ancestral"

@@ -69,7 +69,7 @@ public final class Empunadura {
     public static void brazo(ModelPart brazo, ModelPart antebrazo, float largoBrazo, float largoAntebrazo,
                              Vector3f mano, Vector3f codo) {
         Vector3f hacia = new Vector3f(mano).sub(brazo.x, brazo.y, brazo.z);
-        float d = Mth.clamp(hacia.length(), Math.abs(largoBrazo - largoAntebrazo) + 0.1F, largoBrazo + largoAntebrazo - 0.05F);
+        float d = Math.clamp(hacia.length(), Math.abs(largoBrazo - largoAntebrazo) + 0.1F, largoBrazo + largoAntebrazo - 0.05F);
         hacia.normalize();
         Vector3f fuera = new Vector3f(codo).sub(new Vector3f(hacia).mul(codo.dot(hacia))).normalize();
         float a = (largoBrazo * largoBrazo - largoAntebrazo * largoAntebrazo + d * d) / (2 * d);

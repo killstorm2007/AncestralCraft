@@ -31,6 +31,9 @@ public class CorazonRojoItem extends Item {
         boolean ganado = LimboHealthData.ganarCorazon(player);
 
         if (!ganado) {
+            if (player instanceof net.minecraft.server.level.ServerPlayer jugador) {
+                jugador.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("msg.ancestralcraft.corazones_maximo"));
+            }
             return InteractionResult.FAIL;
         }
 

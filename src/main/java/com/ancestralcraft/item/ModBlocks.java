@@ -11,7 +11,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.PushReaction;
 
@@ -22,15 +22,23 @@ public class ModBlocks {
     public static final Block BLOQUE_ANCESTRAL = registerBlock("bloque_ancestral",
             properties -> new Block(properties.strength(4f)
                     .requiresCorrectToolForDrops()
-                    .sound(SoundType.NETHERITE_BLOCK)
+                    .sound(BlockSoundSets.NETHERITE_BLOCK)
                     .explosionResistance(1200.0f)
                     .pushReaction(PushReaction.IMMOVEABLE)), Descripciones.BLOQUE_ANCESTRAL);
 
     public static final Block CABEZA_HIDRA = registerBlock("cabeza_hidra",
             properties -> new com.ancestralcraft.item.custom.CabezaHidraBlock(properties.strength(1.0f)
-                    .sound(SoundType.BONE_BLOCK)
+                    .sound(BlockSoundSets.BONE_BLOCK)
                     .noOcclusion()
                     .pushReaction(PushReaction.POPPED)), Descripciones.CABEZA_HIDRA);
+
+    /** Cristal que alumbra el valle de las almas. Se coloca en cualquier cara, como la amatista. */
+    public static final Block CRISTAL_ALMA = registerBlock("cristal_alma",
+            properties -> new net.minecraft.world.level.block.AmethystClusterBlock(11.0f, 10.0f, properties.strength(0.8f)
+                    .sound(BlockSoundSets.AMETHYST_CLUSTER)
+                    .lightLevel(estado -> 11)
+                    .noOcclusion()
+                    .pushReaction(PushReaction.POPPED)), Descripciones.CRISTAL_ALMA);
 
     private static Block registerBlock(String name, Function<BlockBehaviour.Properties, Block > function,
                                        net.minecraft.world.item.component.ItemLore descripcion) {

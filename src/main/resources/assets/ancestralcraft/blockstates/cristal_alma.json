@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "ancestralcraft:block/cristal_alma"
+    },
+    "facing=down": {
+      "model": "ancestralcraft:block/cristal_alma",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "ancestralcraft:block/cristal_alma",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "ancestralcraft:block/cristal_alma",
+      "x": 90,
+      "y": 180
+    },
+    "facing=east": {
+      "model": "ancestralcraft:block/cristal_alma",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west": {
+      "model": "ancestralcraft:block/cristal_alma",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

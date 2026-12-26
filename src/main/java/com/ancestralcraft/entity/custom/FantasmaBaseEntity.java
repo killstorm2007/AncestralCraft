@@ -101,13 +101,8 @@ public abstract class FantasmaBaseEntity extends Monster implements FantasmaAnim
                 )
         );
 
-        this.targetSelector.addGoal(
-                1
-                , new WaterAvoidingRandomStrollGoal(
-                        this,
-                        1
-                )
-        );
+        // Si les disparan desde lejos, responden.
+        this.targetSelector.addGoal(2, new net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal(this));
 
     }
 

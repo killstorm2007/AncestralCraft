@@ -30,6 +30,7 @@ public class ParcaRenderer extends MobRenderer<
                 ),
                 0.5F
         );
+        addLayer(new CapaBrillo<>(this, "parca"));
     }
 
     @Override

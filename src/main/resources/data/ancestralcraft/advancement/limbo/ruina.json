@@ -1,0 +1,26 @@
+{
+  "parent": "ancestralcraft:limbo/desterrado",
+  "display": {
+    "icon": {
+      "id": "minecraft:chest"
+    },
+    "title": {
+      "translate": "advancement.ancestralcraft.limbo.ruina"
+    },
+    "description": {
+      "translate": "advancement.ancestralcraft.limbo.ruina.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "cofre": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_tables": "ancestralcraft:chests/limbo_ruina"
+      }
+    }
+  }
+}

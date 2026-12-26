@@ -1,0 +1,32 @@
+{
+  "parent": "ancestralcraft:piedra_ancestral",
+  "display": {
+    "icon": {
+      "id": "ancestralcraft:lingote_ancestral"
+    },
+    "title": {
+      "translate": "advancement.ancestralcraft.lingote_ancestral"
+    },
+    "description": {
+      "translate": "advancement.ancestralcraft.lingote_ancestral.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "lingote": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ancestralcraft:lingote_ancestral"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

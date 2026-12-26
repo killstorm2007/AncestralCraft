@@ -1,5 +1,5 @@
 {
-  "parent": "ancestralcraft:root",
+  "parent": "ancestralcraft:lingote_ancestral",
   "display": {
     "icon": {
       "id": "ancestralcraft:pechera_ancestral"
@@ -43,5 +43,8 @@
         ]
       }
     }
+  },
+  "rewards": {
+    "experience": 100
   }
 }

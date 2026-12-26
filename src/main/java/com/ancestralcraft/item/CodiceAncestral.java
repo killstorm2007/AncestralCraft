@@ -51,7 +51,7 @@ public final class CodiceAncestral {
             new Capitulo("ancestral", 2),
             new Capitulo("corazones", 1),
             new Capitulo("parca", 1),
-            new Capitulo("limbo", 2),
+            new Capitulo("limbo", 4),
             new Capitulo("fantasmas", 1),
             new Capitulo("alma", 2),
             new Capitulo("sellos", 1),
@@ -63,7 +63,7 @@ public final class CodiceAncestral {
 
     /** Logros que marca la página «Tu camino», en el orden en que suelen conseguirse. */
     private static final List<String> CAMINO = List.of(
-            "espada_ancestral", "armadura_ancestral", "limbo/desterrado", "limbo/ecos", "limbo/alma", "limbo/cuatro_sellos",
+            "lingote_ancestral", "armadura_ancestral", "limbo/desterrado", "limbo/ecos", "limbo/alma", "limbo/cuatro_sellos",
             "limbo/tesoro", "limbo/atalaya", "limbo/cazador_hidras", "limbo/leyenda");
 
     public static void register() {

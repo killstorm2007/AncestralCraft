@@ -11,7 +11,6 @@ import com.ancestralcraft.entity.custom.FantasmaNegroEntity;
 import com.ancestralcraft.entity.custom.FantasmaRojoEntity;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -26,6 +25,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.phys.AABB;
 
 import java.util.ArrayList;
@@ -73,17 +73,25 @@ public final class LimboEvents {
             if (!LimboSantuarioGenerator.prepararSiNecesario(world)) {
                 continue;
             }
-            LimboAtalayaGenerator.tick(world);
+            // Primero el mapa de las cavernas (y las galerías de la salida); después, el lago y la atalaya.
+            if (LimboMapa.preparar(world)) {
+                LimboAtalayaGenerator.tick(world);
+            }
+            LimboGuia.tick(world);
+            LimboTumbas.tick(world, contadorTicks);
             if (LimboAtalayaGenerator.terminada(world)) {
                 LimboArenaJefe.tick(world);
             }
 
-            if (contadorTicks % 20 == 0 && LimboAtalayaGenerator.terminada(world)) {
+            // En pacífico los monstruos se borran al aparecer: solo quedarían sus lamentos.
+            boolean pacifico = world.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL;
+
+            if (!pacifico && contadorTicks % 20 == 0 && LimboAtalayaGenerator.terminada(world)) {
                 guardiasAtalaya(world);
             }
 
             if (contadorTicks % 10 == 0) {
-                LimboSantuarioGenerator.emitirFaroRosa(world);
+                LimboSalida.emitirLuz(world);
             }
 
             if (contadorTicks % INTERVALO_LIMPIEZA == 0) {
@@ -108,7 +116,7 @@ public final class LimboEvents {
 
                 revisarAgua(player);
 
-                if (contadorTicks % INTERVALO_APARICION == 0) {
+                if (!pacifico && contadorTicks % INTERVALO_APARICION == 0) {
                     intentarAparicionNatural(world, player);
                 }
 
@@ -160,22 +168,16 @@ public final class LimboEvents {
             return;
         }
 
-        BlockPos destino = overworld.getRespawnData().pos();
-
-        double x = destino.getX() + 0.5;
-        double y = destino.getY() + 1.0;
-        double z = destino.getZ() + 0.5;
-
-        player.teleportTo(
-                overworld,
-                x,
-                y,
-                z,
-                java.util.Set.of(),
-                player.getYRot(),
-                player.getXRot(),
-                true
-        );
+        // A su cama si la conserva; si no (o si reaparece en otra dimensión), a un sitio libre junto al punto inicial.
+        TeleportTransition destino = player.findRespawnPositionAndUseSpawnBlock(false, TeleportTransition.DO_NOTHING);
+        if (destino.missingRespawnBlock() || !destino.newLevel().dimension().equals(Level.OVERWORLD)) {
+            destino = TeleportTransition.createDefault(player, TeleportTransition.DO_NOTHING);
+        }
+        ServerPlayer llegado = player.teleport(destino);
+        if (llegado == null) {
+            return;
+        }
+        player = llegado;
 
         player.resetFallDistance();
         player.setDeltaMovement(0.0, 0.0, 0.0);
@@ -189,29 +191,6 @@ public final class LimboEvents {
         );
     }
 
-
-    private static boolean esRespawnSeguro(
-            ServerLevel overworld,
-            BlockPos respawn
-    ) {
-        if (!overworld.hasChunkAt(respawn)) {
-            return false;
-        }
-
-        // El punto guardado puede quedar obsoleto si se destruye la cama.
-        // Comprobamos que haya espacio para el jugador y suelo debajo.
-        BlockPos pies = respawn.above();
-        BlockPos cabeza = pies.above();
-
-        return overworld.getBlockState(respawn)
-                .isFaceSturdy(overworld, respawn, Direction.UP)
-                && overworld.getBlockState(pies).getCollisionShape(
-                overworld, pies
-        ).isEmpty()
-                && overworld.getBlockState(cabeza).getCollisionShape(
-                overworld, cabeza
-        ).isEmpty();
-    }
 
     // =========================================================
     // LIMPIEZA DE MOBS
@@ -280,7 +259,7 @@ public final class LimboEvents {
         }
 
         boolean enFortaleza = enCavernaFortaleza(player.getX(), player.getZ());
-        EntityType<? extends Mob> tipo = elegirTipo(world, enFortaleza);
+        EntityType<? extends Mob> tipo = elegirTipo(world, enFortaleza, player.blockPosition());
 
         // A veces aparecen en grupo (2 o 3 del mismo tipo), sin pasar del límite.
         int grupo = world.getRandom().nextInt(5) == 0 ? 2 + world.getRandom().nextInt(2) : 1;
@@ -295,9 +274,29 @@ public final class LimboEvents {
         }
     }
 
-    /** Negro común; blanco, rojo y amarillo más raros. En la fortaleza abundan los rojos y amarillos. */
-    private static EntityType<? extends Mob> elegirTipo(ServerLevel world, boolean enFortaleza) {
+    private static final ResourceKey<net.minecraft.world.level.biome.Biome> VALLE_ALMAS =
+            ResourceKey.create(Registries.BIOME, AncestralCraft.id("limbo_almas"));
+    private static final ResourceKey<net.minecraft.world.level.biome.Biome> OSARIO =
+            ResourceKey.create(Registries.BIOME, AncestralCraft.id("limbo_osario"));
+
+    /**
+     * Cada zona atrae un color: negros en la ceniza, blancos en el valle de las almas, amarillos en el osario
+     * y rojos en la fortaleza. Así se puede ir a buscar la esencia que falta.
+     */
+    private static EntityType<? extends Mob> elegirTipo(ServerLevel world, boolean enFortaleza, BlockPos donde) {
         int r = world.getRandom().nextInt(100);
+        if (!enFortaleza && world.getBiome(donde).is(VALLE_ALMAS)) {
+            if (r < 20) return ModEntityTypes.FANTASMA_NEGRO;
+            if (r < 70) return ModEntityTypes.FANTASMA_BLANCO;
+            if (r < 88) return ModEntityTypes.FANTASMA_ROJO;
+            return ModEntityTypes.FANTASMA_AMARILLO;
+        }
+        if (!enFortaleza && world.getBiome(donde).is(OSARIO)) {
+            if (r < 25) return ModEntityTypes.FANTASMA_NEGRO;
+            if (r < 45) return ModEntityTypes.FANTASMA_BLANCO;
+            if (r < 65) return ModEntityTypes.FANTASMA_ROJO;
+            return ModEntityTypes.FANTASMA_AMARILLO;
+        }
         if (enFortaleza) {
             if (r < 25) return ModEntityTypes.FANTASMA_NEGRO;
             if (r < 45) return ModEntityTypes.FANTASMA_BLANCO;
@@ -319,7 +318,10 @@ public final class LimboEvents {
         int iz = LimboAtalayaGenerator.ISLA_Z;
         AABB zona = new AABB(ix - 48, LimboAtalayaGenerator.BASE_ATALAYA_Y - 10, iz - 48,
                 ix + 48, LimboAtalayaGenerator.CIMA_Y + 10, iz + 48);
-        for (ServerPlayer player : world.players()) {
+        // Cada vez empieza por un jugador distinto: si el grupo se reparte por la torre, todos encuentran guardias.
+        List<ServerPlayer> jugadores = new ArrayList<>(world.players());
+        if (!jugadores.isEmpty()) java.util.Collections.rotate(jugadores, contadorTicks / 20);
+        for (ServerPlayer player : jugadores) {
             if (!zona.contains(player.position()) || player.isSpectator()) continue;
             if (LimboArenaJefe.peleaActiva(world) && LimboArenaJefe.enArena(player.position())) continue;
 

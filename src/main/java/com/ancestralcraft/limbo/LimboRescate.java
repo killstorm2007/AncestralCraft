@@ -105,6 +105,10 @@ public final class LimboRescate {
      * con pasos de como mucho 1 bloque hacia arriba. Termina al llegar a un punto que sale.
      */
     private static List<int[]> buscarCamino(MallaTransito m, int c0, int h0) {
+        return buscarCamino(m, c0, h0, nodo -> m.sale[nodo]);
+    }
+
+    private static List<int[]> buscarCamino(MallaTransito m, int c0, int h0, java.util.function.IntPredicate meta) {
         int total = m.lado * m.lado * m.alto;
         int[] dist = new int[total];
         int[] previo = new int[total];
@@ -124,7 +128,7 @@ public final class LimboRescate {
             int c = s / m.alto;
             int h = s % m.alto;
             Integer nodo = m.indice.get(MallaTransito.clave(c, h));
-            if (s != origen && nodo != null && m.sale[nodo] && lejosDelBorde(m, c)) {
+            if (s != origen && nodo != null && meta.test(nodo) && lejosDelBorde(m, c)) {
                 List<int[]> camino = new ArrayList<>();
                 for (int t = s; t != -1; t = previo[t]) camino.add(0, new int[]{t / m.alto, t % m.alto});
                 return camino;
@@ -149,6 +153,36 @@ public final class LimboRescate {
             }
         }
         return null;
+    }
+
+    /**
+     * Une la boca de una galería con las cavernas: busca el paso más barato hacia fuera ({@code lado} = -1 u
+     * oeste, 1 este) hasta un sitio desde el que se sigue andando, y lo talla de 3 de ancho. Devuelve dónde sale.
+     */
+    static BlockPos unirConCaverna(ServerLevel level, BlockPos boca, int lado) {
+        int centro = boca.getX() + lado * (RADIO - 8);
+        MallaTransito m = new MallaTransito(level, centro, boca.getZ(), RADIO, boca.getY() - MARGEN_Y, boca.getY() + MARGEN_Y);
+        List<int[]> camino = buscarCamino(m, m.columna(boca.getX(), boca.getZ()), boca.getY() - m.yMin + 1,
+                nodo -> (m.x(m.nodos.get(nodo)[0]) - boca.getX()) * lado > 6 && m.sale[nodo] && m.alcanzable[nodo]);
+        if (camino == null) {
+            AncestralCraft.LOGGER.warn("Galería de {} sin caverna cerca.", boca);
+            return boca;
+        }
+        BlockState suelo = Blocks.COBBLED_DEEPSLATE.defaultBlockState();
+        for (int[] paso : camino) {                                   // primero el hueco ancho...
+            for (int dx = -1; dx <= 1; dx++) {
+                for (int dz = -1; dz <= 1; dz++) {
+                    for (int h = 0; h <= 3; h++) vaciar(level, m.x(paso[0]) + dx, m.y(paso[1]) + h, m.z(paso[0]) + dz);
+                }
+            }
+        }
+        for (int[] paso : camino) {                                   // ...y después el piso, que el hueco pudo comerse
+            BlockPos piso = new BlockPos(m.x(paso[0]), m.y(paso[1]) - 1, m.z(paso[0]));
+            if (level.getBlockState(piso).getCollisionShape(level, piso).isEmpty()) level.setBlock(piso, suelo, 3);
+        }
+        int[] fin = camino.get(camino.size() - 1);
+        AncestralCraft.LOGGER.info("Galería de {} unida a la caverna en {} pasos.", boca, camino.size());
+        return new BlockPos(m.x(fin[0]), m.y(fin[1]), m.z(fin[0]));
     }
 
     private static boolean lejosDelBorde(MallaTransito m, int c) {
@@ -187,6 +221,7 @@ public final class LimboRescate {
                 level.sendParticles(ParticleTypes.SOUL, x + 0.5, m.y(h) + 0.6, z + 0.5, 6, 0.3, 0.4, 0.3, 0.02);
             }
         }
+        LimboMapa.actualizar(level, camino.stream().map(p -> new BlockPos(m.x(p[0]), m.y(p[1]), m.z(p[0]))).toList());
         int[] fin = camino.get(0);
         level.playSound(null, new BlockPos(m.x(fin[0]), m.y(fin[1]), m.z(fin[0])),
                 SoundEvents.SOUL_ESCAPE.value(), SoundSource.AMBIENT, 1.5F, 0.6F);

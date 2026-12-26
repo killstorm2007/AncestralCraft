@@ -183,11 +183,12 @@ public class ParcaEntity extends Monster {
 
         // El jugador aparece en un punto aleatorio de las cavernas;
         // debe encontrar el santuario (faro rosa) para llegar a la salida.
-        BlockPos destino = LimboSantuarioGenerator.buscarPuntoAleatorio(limbo, this.getRandom());
+        BlockPos destino = LimboSantuarioGenerator.destinoDestierro(limbo, player.getUUID(), this.getRandom());
 
         player.sendSystemMessage(
                 Component.translatable("msg.ancestralcraft.desterrado")
         );
+        player.sendSystemMessage(Component.translatable("msg.ancestralcraft.pista_almas"));
 
         player.teleportTo(
                 limbo,

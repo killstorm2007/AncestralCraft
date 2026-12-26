@@ -141,8 +141,8 @@ public class HidraCabezaEntity extends Entity {
     }
 
     @Override
-    public boolean is(Entity otra) {
-        return this == otra || cuerpo == otra;
+    public Entity getGraphRoot() {
+        return cuerpo == null ? super.getGraphRoot() : cuerpo;    // la cabeza es parte del cuerpo
     }
 
     @Override

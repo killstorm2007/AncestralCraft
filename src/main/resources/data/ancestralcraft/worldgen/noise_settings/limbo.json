@@ -1,5 +1,4 @@
 {
-  "default_block": "minecraft:deepslate",
   "default_fluid": "minecraft:water",
   "disable_mob_generation": true,
   "legacy_random_source": false,
@@ -82,9 +81,19 @@
           }
         },
         "right": {
-          "type": "minecraft:interpolated",
-          "cell_size_xz": 4,
-          "cell_size_y": 8,
+          "type": "minecraft:upscale",
+          "x": {
+            "cell_size": 4,
+            "mode": "interpolate_linear"
+          },
+          "y": {
+            "cell_size": 8,
+            "mode": "interpolate_linear"
+          },
+          "z": {
+            "cell_size": 4,
+            "mode": "interpolate_linear"
+          },
           "input": {
             "type": "minecraft:max",
             "left": {
@@ -180,7 +189,12 @@
       }
     },
     "ridges": 0.0,
-    "temperature": 0.0,
+    "temperature": {
+      "type": "minecraft:noise",
+      "noise": "ancestralcraft:limbo_clima",
+      "xz_scale": 0.55,
+      "y_scale": 0.0
+    },
     "vegetation": 0.0
   },
   "sea_level": 0,

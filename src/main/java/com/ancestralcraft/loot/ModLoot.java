@@ -122,6 +122,7 @@ public class ModLoot {
                                                 )
                                         );
 
+                        tableBuilder.withPool(corazon);
                         tableBuilder.withPool(corazonAmarillo);
 
                         // Piedra Ancestral

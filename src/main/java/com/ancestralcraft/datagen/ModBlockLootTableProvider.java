@@ -17,6 +17,7 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
 
         dropSelf(ModBlocks.BLOQUE_ANCESTRAL);
         dropSelf(ModBlocks.CABEZA_HIDRA);
+        dropSelf(ModBlocks.CRISTAL_ALMA);
 
     }
 }

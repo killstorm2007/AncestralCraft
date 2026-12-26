@@ -39,6 +39,18 @@ public class BolsaMenu extends ChestMenu {
         this.inventario = playerInventory;
         this.bolsaContainer = container;
         container.alCambiar = this::guardarContenido;
+        // Las casillas normales aceptan cualquier objeto: estas rechazan otras bolsas.
+        for (int i = 0; i < ESPACIOS; i++) {
+            Slot original = slots.get(i);
+            Slot casilla = new Slot(container, i, original.x, original.y, original.getSection()) {
+                @Override
+                public boolean mayPlace(ItemStack stack) {
+                    return container.canPlaceItem(getContainerSlot(), stack);
+                }
+            };
+            casilla.index = i;
+            slots.set(i, casilla);
+        }
     }
 
     /** Contenedor que rechaza otras bolsas (si no, se podría guardar infinito anidándolas). */

@@ -3,7 +3,7 @@ package com.ancestralcraft.client;
 import com.ancestralcraft.AncestralCraft;
 import com.ancestralcraft.entity.hidra.FaseHidra;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Util;
@@ -113,6 +113,6 @@ public final class BarraHidra {
     }
 
     private static void trozo(GuiGraphicsExtractor g, int x, int y, int v, int ancho, int alto) {
-        g.blit(RenderPipelines.GUI_TEXTURED, TEXTURA, x, y, 0f, v, ancho, alto, TEX_ANCHO, TEX_ALTO);
+        g.blit(GuiPipeline.TEXTURED, TEXTURA, x, y, 0f, v, ancho, alto, TEX_ANCHO, TEX_ALTO);
     }
 }

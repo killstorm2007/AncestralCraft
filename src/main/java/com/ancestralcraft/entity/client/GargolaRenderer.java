@@ -15,6 +15,7 @@ public class GargolaRenderer extends MobRenderer<GargolaEntity, GargolaRenderSta
 
     public GargolaRenderer(EntityRendererProvider.Context context) {
         super(context, new GargolaModel(context.bakeLayer(ModEntityModelLayers.GARGOLA)), 0.5F);
+        addLayer(new CapaBrillo<>(this, "gargola", estado -> !estado.dormida));
     }
 
     @Override

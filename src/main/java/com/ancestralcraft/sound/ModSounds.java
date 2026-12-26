@@ -41,6 +41,21 @@ public final class ModSounds {
             BuiltInRegistries.SOUND_EVENT, AncestralCraft.id("music.hidra"),
             SoundEvent.createVariableRangeEvent(AncestralCraft.id("music.hidra")));
 
+    // Limbo: sintetizados para el mod (docs/audio/sintetizar_limbo.py).
+    public static final SoundEvent SELLO_COLOCADO = registrar("limbo.sello");
+    public static final SoundEvent PASADIZO = registrar("limbo.pasadizo");
+    public static final SoundEvent CORAZON_PERDIDO = registrar("limbo.corazon_perdido");
+    public static final SoundEvent CORAZON_GANADO = registrar("limbo.corazon_ganado");
+
+    static {
+        // Los usan los biomas del Limbo desde sus JSON.
+        registrar("ambient.limbo.bucle");
+        registrar("ambient.limbo.eco");
+        registrar("music.limbo.ceniza");
+        registrar("music.limbo.almas");
+        registrar("music.limbo.osario");
+    }
+
     private ModSounds() {
     }
 

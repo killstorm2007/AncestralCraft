@@ -48,5 +48,8 @@
         ]
       }
     }
+  },
+  "rewards": {
+    "experience": 1000
   }
 }

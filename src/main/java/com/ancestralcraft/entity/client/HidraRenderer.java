@@ -19,6 +19,7 @@ public class HidraRenderer extends MobRenderer<HidraEntity, HidraRenderState, Hi
 
     public HidraRenderer(EntityRendererProvider.Context context) {
         super(context, new HidraModel(context.bakeLayer(ModEntityModelLayers.HIDRA)), 3.0F);
+        addLayer(new CapaBrillo<>(this, "hidra", estado -> !estado.muerta));
     }
 
     @Override
@@ -61,8 +62,8 @@ public class HidraRenderer extends MobRenderer<HidraEntity, HidraRenderState, Hi
                 double dy = ojos.y - cabeza.y;
                 double dz = ojos.z - cabeza.z;
                 float yawMundo = (float) (net.minecraft.util.Mth.atan2(dz, dx) * net.minecraft.util.Mth.RAD_TO_DEG) - 90F;
-                yaw = net.minecraft.util.Mth.clamp(net.minecraft.util.Mth.wrapDegrees(yawMundo - cuerpo), -75F, 75F);
-                pitch = net.minecraft.util.Mth.clamp((float) -(net.minecraft.util.Mth.atan2(dy, Math.sqrt(dx * dx + dz * dz))
+                yaw = Math.clamp(net.minecraft.util.Mth.wrapDegrees(yawMundo - cuerpo), -75F, 75F);
+                pitch = Math.clamp((float) -(net.minecraft.util.Mth.atan2(dy, Math.sqrt(dx * dx + dz * dz))
                         * net.minecraft.util.Mth.RAD_TO_DEG), -45F, 60F);
             }
             // Suavizado: cada cabeza gira a su ritmo (unas más rápidas que otras).

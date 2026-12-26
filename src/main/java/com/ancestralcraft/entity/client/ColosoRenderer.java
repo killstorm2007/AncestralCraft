@@ -16,6 +16,11 @@ public class ColosoRenderer extends CaballeroEspectralRenderer {
     }
 
     @Override
+    protected String brillo() {
+        return "coloso";
+    }
+
+    @Override
     public Identifier getTextureLocation(CaballeroEspectralRenderState state) {
         return TEXTURA;
     }

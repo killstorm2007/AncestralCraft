@@ -20,6 +20,9 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CandleBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import static com.ancestralcraft.limbo.LimboSantuarioGenerator.*;
 
 /**
@@ -126,7 +129,7 @@ public final class LimboAltares {
         if (vp.hasProperty(CandleBlock.LIT)) level.setBlock(velaPuerta, vp.setValue(CandleBlock.LIT, true), 3);
 
         level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, h.getX() + 0.5, h.getY() + 1.5, h.getZ() + 0.5, 30, 0.3, 0.6, 0.3, 0.02);
-        level.playSound(null, h, SoundEvents.RESPAWN_ANCHOR_CHARGE, SoundSource.BLOCKS, 1.2F, 0.7F);
+        level.playSound(null, h, com.ancestralcraft.sound.ModSounds.SELLO_COLOCADO, SoundSource.BLOCKS, 1.5F, 1.0F);
         int colocados = 0;
         for (int k = 0; k < ALTARES.length; k++) if (lleno(level, k)) colocados++;
         avisar(level, h, Component.translatable("msg.ancestralcraft.altar_arde", nombreSello(i), colocados));
@@ -142,9 +145,14 @@ public final class LimboAltares {
                 }
             }
         }
+        List<BlockPos> abiertos = new ArrayList<>();
+        for (int x = PUERTA_SECRETA_X0; x <= PUERTA_SECRETA_X1; x++) {
+            for (int z = PUERTA_SECRETA_Z0; z <= PUERTA_SECRETA_Z1; z++) abiertos.add(new BlockPos(x, SUELO_Y + 1, z));
+        }
+        LimboMapa.actualizar(level, abiertos);                        // las almas guía ya pueden pasar por aquí
         BlockPos centro = new BlockPos(10, SUELO_Y + 3, PUERTA_SECRETA_Z0);
         level.sendParticles(ParticleTypes.SCULK_SOUL, centro.getX() + 0.5, centro.getY(), centro.getZ() + 0.5, 60, 1.2, 1.5, 0.6, 0.05);
-        level.playSound(null, centro, SoundEvents.WARDEN_EMERGE, SoundSource.BLOCKS, 2.0F, 0.6F);
+        level.playSound(null, centro, com.ancestralcraft.sound.ModSounds.PASADIZO, SoundSource.BLOCKS, 3.0F, 1.0F);
         level.playSound(null, centro, SoundEvents.RESPAWN_ANCHOR_DEPLETE.value(), SoundSource.BLOCKS, 2.0F, 0.5F);
         avisar(level, centro, Component.translatable("msg.ancestralcraft.pasadizo"));
     }

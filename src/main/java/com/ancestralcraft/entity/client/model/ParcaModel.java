@@ -156,10 +156,10 @@ public class ParcaModel extends EntityModel<ParcaRenderState> {
         Vector3f alta = new Vector3f(punta).mul(p.apoyo()).add(centro);
         Vector3f baja = new Vector3f(punta).mul(-p.apoyo()).add(centro);
         // El codo izquierdo sube al alzar la guadaña y el derecho al descargarla: así no se alinean con el mango.
-        float siega = Mth.clamp((-punta.z - 0.2F) * 2F, 0F, 1F);
+        float siega = Math.clamp((-punta.z - 0.2F) * 2F, 0F, 1F);
         Empunadura.brazo(brazoDer, antebrazoDer, 6F, 5.5F, alta,
                 new Vector3f(1F, 0.6F, 0.5F).lerp(new Vector3f(0.6F, -1F, 0.2F), siega));
         Empunadura.brazo(brazoIzq, antebrazoIzq, 6F, 5.5F, baja,
-                new Vector3f(-1F, 0.6F, 0.5F).lerp(new Vector3f(-1F, -0.7F, 0.3F), Mth.clamp((p.agarre() - 5F) / 8F, 0F, 1F) * (1F - siega)));
+                new Vector3f(-1F, 0.6F, 0.5F).lerp(new Vector3f(-1F, -0.7F, 0.3F), Math.clamp((p.agarre() - 5F) / 8F, 0F, 1F) * (1F - siega)));
     }
 }

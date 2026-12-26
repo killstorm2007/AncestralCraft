@@ -35,18 +35,22 @@ public final class LimboBlockProtection {
                 (player, world, hand, hitResult) -> {
                     if (world.dimension().equals(LIMBO)
                             && player.getItemInHand(hand).getItem() instanceof BlockItem) {
-                        return InteractionResult.FAIL;
+                        // Un cofre o un atril se abren igual aunque se lleve un bloque en la mano.
+                        boolean abre = !player.isSecondaryUseActive() && world.getBlockState(hitResult.getBlockPos())
+                                .getMenuProvider(world, hitResult.getBlockPos()) != null;
+                        return abre ? InteractionResult.PASS : InteractionResult.FAIL;
                     }
 
                     return InteractionResult.PASS;
                 }
         );
 
-        // Impedir colocar bloques usando el objeto en el aire.
+        // Impedir colocar bloques (o vaciar y llenar cubos) usando el objeto en el aire.
         UseItemCallback.EVENT.register(
                 (player, world, hand) -> {
                     if (world.dimension().equals(LIMBO)
-                            && player.getItemInHand(hand).getItem() instanceof BlockItem) {
+                            && (player.getItemInHand(hand).getItem() instanceof BlockItem
+                            || player.getItemInHand(hand).getItem() instanceof net.minecraft.world.item.BucketItem)) {
                         return InteractionResult.FAIL;
                     }
 

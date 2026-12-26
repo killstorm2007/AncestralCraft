@@ -1,0 +1,93 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "loop": "ancestralcraft:ambient.limbo.bucle",
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.cave",
+        "tick_delay": 6000
+      },
+      "additions": {
+        "sound": "ancestralcraft:ambient.limbo.eco",
+        "tick_chance": 0.0035
+      }
+    },
+    "minecraft:audio/background_music": {
+      "default": {
+        "sound": "ancestralcraft:music.limbo.almas",
+        "min_delay": 1200,
+        "max_delay": 4800
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "ambient": [],
+          "axolotls": [],
+          "creature": [],
+          "misc": [],
+          "monster": [],
+          "underground_water_creature": [],
+          "water_ambient": [],
+          "water_creature": []
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:soul"
+          },
+          "probability": 0.0012
+        },
+        {
+          "particle": {
+            "type": "minecraft:ash"
+          },
+          "probability": 0.012
+        }
+      ],
+      "modifier": "append"
+    },
+    "minecraft:visual/fog_color": "#071a22"
+  },
+  "carvers": [],
+  "downfall": 0.0,
+  "effects": {
+    "water_color": "#7fd6e6"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "ancestralcraft:limbo_ore_cobbled",
+      "ancestralcraft:limbo_ore_tuff",
+      "ancestralcraft:limbo_ore_polished"
+    ],
+    [
+      "ancestralcraft:limbo_stalactites",
+      "ancestralcraft:limbo_stalagmites",
+      "ancestralcraft:limbo_ruina",
+      "ancestralcraft:limbo_basalto"
+    ],
+    [],
+    [
+      "ancestralcraft:limbo_puddles",
+      "ancestralcraft:limbo_candles_single",
+      "ancestralcraft:limbo_skulls",
+      "ancestralcraft:limbo_fuego_almas",
+      "ancestralcraft:limbo_cristales"
+    ],
+    []
+  ],
+  "has_precipitation": false,
+  "temperature": 0.5
+}

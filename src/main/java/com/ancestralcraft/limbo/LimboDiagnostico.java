@@ -1,7 +1,7 @@
 package com.ancestralcraft.limbo;
 
 import com.ancestralcraft.AncestralCraft;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
+import net.minecraft.commands.arguments.IntegerArgument;
 import com.mojang.brigadier.context.CommandContext;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.CommandSourceStack;
@@ -34,10 +34,10 @@ public final class LimboDiagnostico {
     public static void register() {
         CommandRegistrationCallback.EVENT.register((dispatcher, contexto, seleccion) -> dispatcher.register(
                 Commands.literal("ancestralcraft")
-                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                        .requires(Commands.hasPermission(net.minecraft.commands.CommandPermissionLevels.LEVEL_GAMEMASTERS))
                         .then(Commands.literal("limbo")
                                 .then(Commands.literal("trampas")
-                                        .then(Commands.argument("radio", IntegerArgumentType.integer(16, 256))
+                                        .then(Commands.argument("radio", IntegerArgument.integer(16, 256))
                                                 .executes(LimboDiagnostico::comandoTrampas)))
                                 .then(Commands.literal("rescatar")
                                         .executes(LimboDiagnostico::comandoRescatar)))));
@@ -52,7 +52,7 @@ public final class LimboDiagnostico {
     private static int comandoTrampas(CommandContext<CommandSourceStack> c) {
         ServerLevel level = c.getSource().getLevel();
         BlockPos centro = BlockPos.containing(c.getSource().getPosition());
-        int radio = IntegerArgumentType.getInteger(c, "radio");
+        int radio = IntegerArgument.getInteger(c, "radio");
         for (int x = (centro.getX() - radio) >> 4; x <= (centro.getX() + radio) >> 4; x++) {
             for (int z = (centro.getZ() - radio) >> 4; z <= (centro.getZ() + radio) >> 4; z++) {
                 level.getChunk(x, z);

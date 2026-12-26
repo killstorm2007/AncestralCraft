@@ -15,6 +15,12 @@ public class CaballeroEspectralRenderer extends MobRenderer<CaballeroEspectralEn
 
     public CaballeroEspectralRenderer(EntityRendererProvider.Context context) {
         super(context, new CaballeroEspectralModel(context.bakeLayer(ModEntityModelLayers.CABALLERO_ESPECTRAL)), 0.6F);
+        addLayer(new CapaBrillo<>(this, brillo()));
+    }
+
+    /** Textura de lo que brilla (el Coloso tiene la suya). */
+    protected String brillo() {
+        return "caballero_espectral";
     }
 
     @Override

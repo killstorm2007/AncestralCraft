@@ -6,7 +6,11 @@ import com.ancestralcraft.entity.client.*;
 import com.ancestralcraft.entity.client.model.ModEntityModelLayers;
 
 import net.fabricmc.api.ClientModInitializer;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 
 public class AncestralCraftClient implements ClientModInitializer {
 
@@ -15,42 +19,46 @@ public class AncestralCraftClient implements ClientModInitializer {
         com.ancestralcraft.client.MusicaHidraCliente.register();
         ModEntityModelLayers.registerModelLayers();
 
-        EntityRenderers.register(
+        registrar(
                 ModEntityTypes.FANTASMA_NEGRO,
                 FantasmaNegroRenderer::new
         );
 
-        EntityRenderers.register(
+        registrar(
                 ModEntityTypes.FANTASMA_BLANCO,
                 FantasmaBlancoRenderer::new
         );
 
-        EntityRenderers.register(
+        registrar(
                 ModEntityTypes.FANTASMA_ROJO,
                 FantasmaRojoRenderer::new
         );
 
-        EntityRenderers.register(
+        registrar(
                 ModEntityTypes.FANTASMA_AMARILLO,
                 FantasmaAmarilloRenderer::new
         );
 
-        EntityRenderers.register(
+        registrar(
                 ModEntityTypes.PARCA,
                 ParcaRenderer::new
         );
 
-        EntityRenderers.register(ModEntityTypes.CABALLERO_ESPECTRAL, CaballeroEspectralRenderer::new);
-        EntityRenderers.register(ModEntityTypes.GARGOLA, GargolaRenderer::new);
-        EntityRenderers.register(ModEntityTypes.COLOSO, com.ancestralcraft.entity.client.ColosoRenderer::new);
-        EntityRenderers.register(ModEntityTypes.HIDRA, com.ancestralcraft.entity.client.HidraRenderer::new);
-        EntityRenderers.register(ModEntityTypes.HIDRA_CABEZA, net.minecraft.client.renderer.entity.NoopRenderer::new);
-        EntityRenderers.register(ModEntityTypes.BOLA_ALIENTO_HIDRA, net.minecraft.client.renderer.entity.NoopRenderer::new);
-        EntityRenderers.register(ModEntityTypes.TAJO, com.ancestralcraft.entity.client.TajoRenderer::new);
-        EntityRenderers.register(ModEntityTypes.CABEZA_ESPECTRAL, com.ancestralcraft.entity.client.CabezaEspectralRenderer::new);
+        registrar(ModEntityTypes.CABALLERO_ESPECTRAL, CaballeroEspectralRenderer::new);
+        registrar(ModEntityTypes.GARGOLA, GargolaRenderer::new);
+        registrar(ModEntityTypes.COLOSO, com.ancestralcraft.entity.client.ColosoRenderer::new);
+        registrar(ModEntityTypes.HIDRA, com.ancestralcraft.entity.client.HidraRenderer::new);
+        registrar(ModEntityTypes.HIDRA_CABEZA, net.minecraft.client.renderer.entity.NoopRenderer::new);
+        registrar(ModEntityTypes.BOLA_ALIENTO_HIDRA, net.minecraft.client.renderer.entity.NoopRenderer::new);
+        registrar(ModEntityTypes.TAJO, com.ancestralcraft.entity.client.TajoRenderer::new);
+        registrar(ModEntityTypes.CABEZA_ESPECTRAL, com.ancestralcraft.entity.client.CabezaEspectralRenderer::new);
 
         AncestralCraft.LOGGER.info(
                 "Renderizadores de los fantasmas registrados."
         );
+    }
+
+    private static <T extends Entity> void registrar(EntityType<? extends T> tipo, EntityRendererProvider<T> render) {
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, tipo, render);
     }
 }

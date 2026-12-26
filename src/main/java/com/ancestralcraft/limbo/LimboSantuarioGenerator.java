@@ -4,7 +4,6 @@ import com.ancestralcraft.AncestralCraft;
 import com.ancestralcraft.limbo.util.LimboNoise;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.ItemStack;
@@ -120,9 +119,8 @@ public final class LimboSantuarioGenerator {
 
     /** Largo de los túneles laterales que salen de la arena hacia las cavernas. */
     private static final int LARGO_TUNEL = 36;
-
-    /** Partícula rosa del faro que guía hacia la salida. */
-    private static final DustParticleOptions POLVO_ROSA = new DustParticleOptions(0xFF5FC8, 3.0F);
+    /** Distancia de la arena a la boca de sus túneles laterales. */
+    static final int BOCA_ARENA = RADIO_ARENA + 1 + LARGO_TUNEL;
 
     // La Parca suelta al jugador en las cavernas, a esta distancia del abismo (la salida).
     private static final int DESTIERRO_MIN = 60;
@@ -1959,27 +1957,6 @@ public final class LimboSantuarioGenerator {
         }
     }
 
-    /**
-     * Faro de partículas rosas sobre la arena y en las bocas de los túneles.
-     * Se envía con "force" para que se vea desde lejos dentro de las cavernas.
-     */
-    public static void emitirFaroRosa(ServerLevel level) {
-        if (level.players().isEmpty()) {
-            return;
-        }
-        // Columna central sobre la arena.
-        level.sendParticles(POLVO_ROSA, true, true,
-                ARENA_X + 0.5, SUELO_Y + 30, ARENA_Z + 0.5, 40, 0.6, 22.0, 0.6, 0.0);
-        // Bocas de los túneles y entrada del corredor.
-        int fin = RADIO_ARENA + 1 + LARGO_TUNEL;
-        for (int lado : new int[]{-1, 1}) {
-            level.sendParticles(POLVO_ROSA, true, true,
-                    ARENA_X + lado * fin + 0.5, SUELO_Y + 5, ARENA_Z + 0.5, 12, 0.5, 3.0, 2.0, 0.0);
-        }
-        level.sendParticles(POLVO_ROSA, true, true,
-                ABISMO_X + 0.5, SUELO_Y + 3, ABISMO_Z + 0.5, 25, RADIO_ABISMO * 0.6, 2.0, RADIO_ABISMO * 0.6, 0.0);
-    }
-
     // =========================================================
     // DESTIERRO ALEATORIO
     // =========================================================
@@ -1989,6 +1966,11 @@ public final class LimboSantuarioGenerator {
      * Si no encuentra ninguno, devuelve la llegada de la arena.
      */
     public static BlockPos buscarPuntoAleatorio(ServerLevel level, RandomSource random) {
+        // Con el mapa listo, siempre a un sitio desde el que se llega andando a la salida.
+        BlockPos conSalida = LimboMapa.sitioAlAzar(random, LimboMapa.rutaSalida(), ABISMO_X, ABISMO_Z, DESTIERRO_MIN, DESTIERRO_MAX);
+        if (conSalida != null) {
+            return conSalida;
+        }
         for (int intento = 0; intento < 48; intento++) {
             double ang = random.nextDouble() * Math.PI * 2;
             double dist = DESTIERRO_MIN + random.nextDouble() * (DESTIERRO_MAX - DESTIERRO_MIN);
@@ -2025,6 +2007,25 @@ public final class LimboSantuarioGenerator {
             }
         }
         return PUNTO_LLEGADA;
+    }
+
+    /**
+     * Destino de un desterrado. Si tiene una tumba, cerca de ella; si la tumba está en la fortaleza, el lago
+     * o la atalaya, al principio del camino que lleva allí. Si no, a un punto al azar de las cavernas.
+     */
+    public static BlockPos destinoDestierro(ServerLevel level, java.util.UUID jugador, RandomSource random) {
+        BlockPos tumba = LimboTumbas.deJugador(level, jugador);
+        if (tumba != null) {
+            if (LimboRescate.enEstructura(tumba.getX(), tumba.getZ())) {
+                return new BlockPos(ABISMO_X, SUELO_Y + 1, INICIO_CAMINO_SUR_Z + 8);
+            }
+            // Solo donde haya camino hasta ella: puede estar en una repisa a la que no se sube desde abajo.
+            int[] ruta = LimboMapa.rutaHacia(tumba).join();
+            BlockPos cerca = LimboMapa.sitioAlAzar(random, ruta, tumba.getX(), tumba.getZ(), 16, 45);
+            if (cerca == null) cerca = LimboMapa.sitioAlAzar(random, ruta, tumba.getX(), tumba.getZ(), 3, 60);
+            return cerca != null ? cerca : tumba;
+        }
+        return buscarPuntoAleatorio(level, random);
     }
 
     // =========================================================

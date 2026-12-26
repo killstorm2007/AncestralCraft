@@ -175,7 +175,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         ModItems.TOTEM_ALMA
                 )
                         .pattern("RTA")
-                        .pattern("TCT")
+                        .pattern(" C ")
                         .pattern("NTB")
                         .define('R', ModItems.ESENCIA_ROJA)
                         .define('B', ModItems.ESENCIA_BLANCA)

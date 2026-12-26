@@ -144,8 +144,22 @@ public final class LimboHealthData {
         if (atributo != null) {
             player.setHealth((float) atributo.getValue());
         }
+        avisar(player, "msg.ancestralcraft.corazon_ganado", com.ancestralcraft.sound.ModSounds.CORAZON_GANADO,
+                net.minecraft.core.particles.ParticleTypes.HEART);
 
         return true;
+    }
+
+    /** Dice en pantalla cuántos corazones quedan: antes la salud máxima cambiaba sin explicación. */
+    private static void avisar(Player player, String clave, net.minecraft.sounds.SoundEvent sonido,
+                               net.minecraft.core.particles.SimpleParticleType particula) {
+        if (!(player instanceof net.minecraft.server.level.ServerPlayer jugador)) {
+            return;
+        }
+        int corazones = Math.round(getSaludMaximaObjetivo(player) / SALUD_POR_CORAZON);
+        jugador.sendOverlayMessage(net.minecraft.network.chat.Component.translatable(clave, corazones));
+        jugador.level().playSound(null, jugador.blockPosition(), sonido, net.minecraft.sounds.SoundSource.PLAYERS, 0.9F, 1.0F);
+        jugador.level().sendParticles(particula, jugador.getX(), jugador.getY() + 1.2, jugador.getZ(), 8, 0.4, 0.5, 0.4, 0.1);
     }
 
     /*
@@ -164,6 +178,8 @@ public final class LimboHealthData {
         );
 
         actualizarSaludMaxima(player);
+        avisar(player, "msg.ancestralcraft.corazon_perdido", com.ancestralcraft.sound.ModSounds.CORAZON_PERDIDO,
+                net.minecraft.core.particles.ParticleTypes.DAMAGE_INDICATOR);
     }
 
     /*

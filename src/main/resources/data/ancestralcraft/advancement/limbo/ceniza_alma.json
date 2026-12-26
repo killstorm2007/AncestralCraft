@@ -1,0 +1,32 @@
+{
+  "parent": "ancestralcraft:limbo/alma",
+  "display": {
+    "icon": {
+      "id": "ancestralcraft:ceniza_alma"
+    },
+    "title": {
+      "translate": "advancement.ancestralcraft.limbo.ceniza_alma"
+    },
+    "description": {
+      "translate": "advancement.ancestralcraft.limbo.ceniza_alma.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "ceniza": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ancestralcraft:ceniza_alma"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

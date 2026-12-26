@@ -44,6 +44,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.CENIZA_ALMA);
                         output.accept(ModItems.ESCAMA_HIDRA);
                         output.accept(ModBlocks.CABEZA_HIDRA);
+                        output.accept(ModBlocks.CRISTAL_ALMA);
                         output.accept(ModItems.SELLO_NEGRO);
                         output.accept(ModItems.SELLO_BLANCO);
                         output.accept(ModItems.SELLO_ROJO);

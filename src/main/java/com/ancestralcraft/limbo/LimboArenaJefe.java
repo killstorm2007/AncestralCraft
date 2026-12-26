@@ -68,7 +68,7 @@ public final class LimboArenaJefe {
     public static void register() {
         CommandRegistrationCallback.EVENT.register((dispatcher, contexto, seleccion) -> dispatcher.register(
                 Commands.literal("ancestralcraft")
-                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                        .requires(Commands.hasPermission(net.minecraft.commands.CommandPermissionLevels.LEVEL_GAMEMASTERS))
                         .then(Commands.literal("hidra")
                                 .then(Commands.literal("iniciar")
                                         .executes(c -> comandoIniciar(c, false))
@@ -115,9 +115,14 @@ public final class LimboArenaJefe {
     public static void tick(ServerLevel limbo) {
         Estado e = estado(limbo);
         if (!e.activa()) {
-            if (limbo.getGameTime() % 10 == 0 && limbo.getGameTime() >= e.finEnfriamiento()) {
+            if (limbo.getGameTime() % 10 == 0 && limbo.getDifficulty() != net.minecraft.world.Difficulty.PEACEFUL) {
+                long falta = e.finEnfriamiento() - limbo.getGameTime();
                 for (ServerPlayer p : limbo.players()) {
                     if (pisaElSello(p)) {
+                        if (falta > 0) {
+                            p.sendOverlayMessage(Component.translatable("msg.ancestralcraft.sello_duerme", (falta + 1199) / 1200));
+                            continue;
+                        }
                         iniciar(limbo);
                         return;
                     }

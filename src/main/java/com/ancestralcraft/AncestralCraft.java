@@ -35,11 +35,13 @@ public class AncestralCraft implements ModInitializer {
 		ModCreativeModeTabs.registerModCreativeTabs();
 		PicoAncestralItem.registerEvents();
 		ModBlocks.registerModBlocks();
+		com.ancestralcraft.limbo.RuinaLimboFeature.register();
 
 		LimboHealthData.register();
 		LimboEvents.register();
 		com.ancestralcraft.limbo.LimboArenaJefe.register();
 		LimboBlockProtection.register();
+		com.ancestralcraft.limbo.LimboTumbas.register();
 		com.ancestralcraft.limbo.LimboAltares.register();
 		com.ancestralcraft.limbo.LimboAtriles.register();
 		com.ancestralcraft.limbo.LimboDiagnostico.register();

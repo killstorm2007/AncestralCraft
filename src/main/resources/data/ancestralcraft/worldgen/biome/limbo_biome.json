@@ -1,7 +1,7 @@
 {
   "attributes": {
     "minecraft:audio/ambient_sounds": {
-      "loop": "minecraft:ambient.soul_sand_valley.loop",
+      "loop": "ancestralcraft:ambient.limbo.bucle",
       "mood": {
         "block_search_extent": 8,
         "offset": 2.0,
@@ -9,15 +9,15 @@
         "tick_delay": 6000
       },
       "additions": {
-        "sound": "minecraft:ambient.soul_sand_valley.additions",
-        "tick_chance": 0.0111
+        "sound": "ancestralcraft:ambient.limbo.eco",
+        "tick_chance": 0.0035
       }
     },
     "minecraft:audio/background_music": {
       "default": {
-        "max_delay": 24000,
-        "min_delay": 12000,
-        "sound": "minecraft:music.overworld.deep_dark"
+        "sound": "ancestralcraft:music.limbo.ceniza",
+        "min_delay": 1200,
+        "max_delay": 4800
       }
     },
     "minecraft:gameplay/natural_mob_spawns": {
@@ -68,7 +68,8 @@
     ],
     [
       "ancestralcraft:limbo_stalactites",
-      "ancestralcraft:limbo_stalagmites"
+      "ancestralcraft:limbo_stalagmites",
+      "ancestralcraft:limbo_ruina"
     ],
     [],
     [

@@ -1,0 +1,87 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "loop": "ancestralcraft:ambient.limbo.bucle",
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.cave",
+        "tick_delay": 6000
+      },
+      "additions": {
+        "sound": "ancestralcraft:ambient.limbo.eco",
+        "tick_chance": 0.0035
+      }
+    },
+    "minecraft:audio/background_music": {
+      "default": {
+        "sound": "ancestralcraft:music.limbo.osario",
+        "min_delay": 1200,
+        "max_delay": 4800
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "ambient": [],
+          "axolotls": [],
+          "creature": [],
+          "misc": [],
+          "monster": [],
+          "underground_water_creature": [],
+          "water_ambient": [],
+          "water_creature": []
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:white_ash"
+          },
+          "probability": 0.05
+        }
+      ],
+      "modifier": "append"
+    },
+    "minecraft:visual/fog_color": "#1d1812"
+  },
+  "carvers": [],
+  "downfall": 0.0,
+  "effects": {
+    "water_color": "#d9cfae"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "ancestralcraft:limbo_ore_cobbled",
+      "ancestralcraft:limbo_ore_tuff",
+      "ancestralcraft:limbo_ore_polished"
+    ],
+    [
+      "ancestralcraft:limbo_stalactites",
+      "ancestralcraft:limbo_stalagmites",
+      "ancestralcraft:limbo_ruina",
+      "ancestralcraft:limbo_costillas"
+    ],
+    [],
+    [
+      "ancestralcraft:limbo_puddles",
+      "ancestralcraft:limbo_candles_orange",
+      "ancestralcraft:limbo_candles_single",
+      "ancestralcraft:limbo_skulls",
+      "ancestralcraft:limbo_craneos_osario"
+    ],
+    []
+  ],
+  "has_precipitation": false,
+  "temperature": 0.5
+}

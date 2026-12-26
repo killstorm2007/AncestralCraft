@@ -1,4 +1,4 @@
-// 26.3	-999999999-01-01T00:00:00	AncestralCraft/AncestralCraft Recipe Provider
+// 26.4.1	-999999999-01-01T00:00:00	AncestralCraft/AncestralCraft Recipe Provider
 46f2a77c021093bd4a3ea42e4c9ef2403ec96008 data/ancestralcraft/advancement/recipes/building_blocks/bloque_ancestral.json
 c1dfa05cd41b411702318ee0534f2b1913d5e90e data/ancestralcraft/advancement/recipes/combat/botas_ancestrales.json
 c2c7a91d38c112313bd536334f6c03bd2e9cd285 data/ancestralcraft/advancement/recipes/combat/botas_limbo.json
@@ -42,4 +42,4 @@ b3807c917c4a3aa3d49f69e49910b79936ba7dec data/ancestralcraft/recipe/sello_amaril
 df7bdcfd7da0aab6e8db5beda283cbce9767f5c7 data/ancestralcraft/recipe/sello_blanco.json
 a7925a2f4405f098a35601079cd2a8c321739c8d data/ancestralcraft/recipe/sello_negro.json
 587166436529a8edef59c424a419ad2940a5e9fe data/ancestralcraft/recipe/sello_rojo.json
-c9564da9e86658636ba2b5fa7dcc32f021482270 data/ancestralcraft/recipe/totem_alma.json
+5fe1883a40261db3e87e619910c38c163da764c5 data/ancestralcraft/recipe/totem_alma.json

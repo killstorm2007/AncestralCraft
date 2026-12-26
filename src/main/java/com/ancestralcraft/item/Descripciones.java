@@ -157,6 +157,7 @@ public final class Descripciones {
             texto("desc.ancestralcraft.se_encuentra_en_cofres_de", GRIS),
             punto("desc.ancestralcraft.ciudades_antiguas_y_bastiones", BLANCO),
             punto("desc.ancestralcraft.torres_de_la_fortaleza_del_limbo", BLANCO),
+            punto("desc.ancestralcraft.ruinas_del_limbo", BLANCO),
             vacio(),
             texto("desc.ancestralcraft.sirve_para_crear", VERDE),
             punto("desc.ancestralcraft.ceniza_de_alma_totem_de_alma", BLANCO),
@@ -187,6 +188,13 @@ public final class Descripciones {
             vacio(),
             texto("desc.ancestralcraft.trofeo_la_suelta_la_hidra_del_limbo_al_morir", GRIS),
             texto("desc.ancestralcraft.se_coloca_mirando_hacia_quien_la_pone", GRIS)
+    );
+
+    public static final ItemLore CRISTAL_ALMA = lore(
+            ambiente("desc.ancestralcraft.brilla_con_la_ultima_luz_de_un_alma"),
+            vacio(),
+            texto("desc.ancestralcraft.en_las_ruinas_del_limbo", GRIS),
+            texto("desc.ancestralcraft.ilumina_sin_quemarse", GRIS)
     );
 
     public static final ItemLore ESCAMA_HIDRA = lore(

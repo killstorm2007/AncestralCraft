@@ -1,0 +1,65 @@
+{
+  "parent": "ancestralcraft:limbo/ruina",
+  "display": {
+    "icon": {
+      "id": "ancestralcraft:cristal_alma"
+    },
+    "title": {
+      "translate": "advancement.ancestralcraft.limbo.tres_paisajes"
+    },
+    "description": {
+      "translate": "advancement.ancestralcraft.limbo.tres_paisajes.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "limbo_biome": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "ancestralcraft:limbo_biome"
+            }
+          }
+        }
+      }
+    },
+    "limbo_almas": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "ancestralcraft:limbo_almas"
+            }
+          }
+        }
+      }
+    },
+    "limbo_osario": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "ancestralcraft:limbo_osario"
+            }
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "experience": 50
+  }
+}

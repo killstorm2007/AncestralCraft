@@ -31,6 +31,7 @@ public class FantasmaAmarilloRenderer extends MobRenderer<
                 ),
                 0.5F
         );
+        addLayer(new CapaBrillo<>(this, "fantasma_amarillo"));
     }
 
     @Override

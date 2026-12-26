@@ -186,5 +186,81 @@
       "ancestralcraft:fantasma/golpe1",
       "ancestralcraft:fantasma/golpe2"
     ]
+  },
+  "limbo.sello": {
+    "subtitle": "subtitles.ancestralcraft.limbo.sello",
+    "sounds": [
+      "ancestralcraft:limbo/sello"
+    ]
+  },
+  "limbo.pasadizo": {
+    "subtitle": "subtitles.ancestralcraft.limbo.pasadizo",
+    "sounds": [
+      "ancestralcraft:limbo/pasadizo"
+    ]
+  },
+  "limbo.corazon_perdido": {
+    "subtitle": "subtitles.ancestralcraft.limbo.corazon_perdido",
+    "sounds": [
+      "ancestralcraft:limbo/corazon_perdido"
+    ]
+  },
+  "limbo.corazon_ganado": {
+    "subtitle": "subtitles.ancestralcraft.limbo.corazon_ganado",
+    "sounds": [
+      "ancestralcraft:limbo/corazon_ganado"
+    ]
+  },
+  "ambient.limbo.bucle": {
+    "sounds": [
+      {
+        "name": "ancestralcraft:limbo/bucle",
+        "stream": true,
+        "volume": 0.55
+      }
+    ]
+  },
+  "ambient.limbo.eco": {
+    "sounds": [
+      {
+        "name": "ancestralcraft:limbo/eco1",
+        "volume": 0.7
+      },
+      {
+        "name": "ancestralcraft:limbo/eco2",
+        "volume": 0.7
+      },
+      {
+        "name": "ancestralcraft:limbo/eco3",
+        "volume": 0.7
+      }
+    ]
+  },
+  "music.limbo.ceniza": {
+    "sounds": [
+      {
+        "name": "ancestralcraft:musica/limbo_ceniza",
+        "stream": true,
+        "volume": 0.8
+      }
+    ]
+  },
+  "music.limbo.almas": {
+    "sounds": [
+      {
+        "name": "ancestralcraft:musica/limbo_almas",
+        "stream": true,
+        "volume": 0.8
+      }
+    ]
+  },
+  "music.limbo.osario": {
+    "sounds": [
+      {
+        "name": "ancestralcraft:musica/limbo_osario",
+        "stream": true,
+        "volume": 0.8
+      }
+    ]
   }
 }

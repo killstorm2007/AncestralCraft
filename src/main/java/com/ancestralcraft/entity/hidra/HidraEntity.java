@@ -288,7 +288,8 @@ public class HidraEntity extends Monster {
                 LimboAtalayaGenerator.ISLA_Z + 0.5);
         Vec3 donde = position().distanceTo(centro) < LimboAtalayaGenerator.RADIO_ZONA_JEFE ? centro : position();
         ExperienceOrb.award(server, donde, 3000);
-        int escamas = 6 + getRandom().nextInt(5) + cabezas.quemadas();
+        // En grupo aguanta más, así que también reparte más: 3 escamas por cada jugador de más.
+        int escamas = 6 + getRandom().nextInt(5) + cabezas.quemadas() + 3 * (jugadoresPelea - 1);
         soltar(server, donde, new ItemStack(ModItems.ESCAMA_HIDRA, escamas));
         soltar(server, donde, new ItemStack(com.ancestralcraft.item.ModBlocks.CABEZA_HIDRA));
     }
@@ -316,7 +317,7 @@ public class HidraEntity extends Monster {
     }
 
     @Override
-    protected void checkFallDamage(double y, boolean enSuelo, net.minecraft.world.level.block.state.BlockState estado,
+    protected void checkFallDamage(boolean enSuelo, net.minecraft.world.level.block.state.BlockState estado,
                                    net.minecraft.core.BlockPos pos) {
         // No recibe daño de caída (aterriza tras volar).
     }
